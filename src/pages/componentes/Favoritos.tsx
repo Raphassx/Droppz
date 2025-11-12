@@ -73,7 +73,7 @@ export default function Favoritos() {
       {/* HEADER */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={{   borderRadius: 10,
-    backgroundColor: '#ffffffff', padding:8, borderColor:'#eee'}}>
+    backgroundColor: '#ffffffff', padding:8, borderColor:'#eee', borderWidth:1}}>
           <Ionicons name="chevron-back" size={24} color="#111"  />
         </TouchableOpacity> 
         <Text style={styles.headerTitle}>Favorites</Text>
