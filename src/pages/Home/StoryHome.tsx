@@ -34,7 +34,7 @@ export default function StoryHome() {
   const storiesByCategory: Record<string, Story[]> = {
     hots: [
       { id: 1, name: 'Ofertas', subtitle: '🔥 Quentes', image: require('../assets/story.png') },
-      { id: 2, name: 'Top Vendas', subtitle: 'Dia', image: require('../assets/DroppzProdutosbanner.png') },
+      { id: 2, name: 'Top Vendas', subtitle: 'Dia', image: require('../assets/bannerStory.png') },
     ],
     alerts: [
       { id: 3, name: 'Alertas', subtitle: 'Promoções', image: require('../assets/story.png') },
@@ -51,7 +51,6 @@ export default function StoryHome() {
   };
 
   const stories = storiesByCategory[activeMenu] || [];
-
   const currentStory = selectedStoryIndex !== null ? stories[selectedStoryIndex] : null;
 
   // ⏱️ Controle automático com barra de progresso
@@ -157,7 +156,7 @@ export default function StoryHome() {
       <Modal visible={currentStory !== null} transparent animationType="fade" onRequestClose={handleClose}>
         {currentStory && (
           <View style={styles.fullscreen}>
-            {/* Barra de progresso (horizontal animada) */}
+            {/* Barra de progresso */}
             <View style={styles.progressContainer}>
               {stories.map((_, i) => (
                 <View key={i} style={styles.progressBarBackground}>
@@ -192,11 +191,18 @@ export default function StoryHome() {
               </TouchableOpacity>
             </View>
 
-            {/* Imagem em tela cheia com toque lateral */}
-            <View style={{ flex: 1, flexDirection: 'row' }}>
-              {/* Toque lado esquerdo - voltar */}
+            {/* Imagem principal */}
+            <Image
+              source={typeof currentStory.image === 'string' ? { uri: currentStory.image } : currentStory.image}
+              style={styles.fullscreenImage}
+              resizeMode="cover"
+            />
+
+            {/* Toques laterais (⬅️ voltar / ➡️ avançar) */}
+            <View style={styles.touchZones}>
+              {/* Esquerda - voltar */}
               <TouchableOpacity
-                style={{ flex: 1 }}
+                style={styles.touchLeft}
                 activeOpacity={1}
                 onPress={() => {
                   if (selectedStoryIndex! > 0) {
@@ -204,15 +210,9 @@ export default function StoryHome() {
                   }
                 }}
               />
-              {/* Imagem principal */}
-              <Image
-                source={typeof currentStory.image === 'string' ? { uri: currentStory.image } : currentStory.image}
-                style={styles.fullscreenImage}
-                resizeMode="cover"
-              />
-              {/* Toque lado direito - avançar */}
+              {/* Direita - avançar */}
               <TouchableOpacity
-                style={{ flex: 1 }}
+                style={styles.touchRight}
                 activeOpacity={1}
                 onPress={handleNextStory}
               />
@@ -296,10 +296,24 @@ const styles = StyleSheet.create({
     borderRadius: 2,
     overflow: 'hidden',
     flexDirection: 'row',
+    top:30,
   },
   progressBarFill: {
     backgroundColor: 'white',
     height: '100%',
     borderRadius: 2,
+  },
+
+  // 🔹 Toques laterais por cima da imagem
+  touchZones: {
+    ...StyleSheet.absoluteFillObject,
+    flexDirection: 'row',
+    zIndex: 30,
+  },
+  touchLeft: {
+    flex: 1,
+  },
+  touchRight: {
+    flex: 1,
   },
 });
