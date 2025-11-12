@@ -1,5 +1,5 @@
 // src/pages/Home/StoryHome.tsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -8,8 +8,12 @@ import {
   ScrollView,
   TouchableOpacity,
   Modal,
+  Dimensions,
+  Animated,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+
+const { width, height } = Dimensions.get('window');
 
 export default function StoryHome() {
   type Story = {
@@ -19,197 +23,139 @@ export default function StoryHome() {
     image: any;
   };
 
-  const [selectedStory, setSelectedStory] = useState<Story | null>(null);
+  const [selectedStoryIndex, setSelectedStoryIndex] = useState<number | null>(null);
   const [activeMenu, setActiveMenu] = useState('hots');
-  const [viewedStories, setViewedStories] = useState<number[]>([]); // 👈 armazena stories vistos
+  const [viewedStories, setViewedStories] = useState<number[]>([]);
+  const progress = useRef(new Animated.Value(0)).current;
+
+  const bemolIcon = require('../assets/bemol-icon.png'); // 👈 seu ícone
 
   // 🔹 stories agrupados por categoria
   const storiesByCategory: Record<string, Story[]> = {
-    alerts: [
-      {
-        id: 1,
-        name: 'Alertas',
-        subtitle: 'Promoções',
-        image: require('../assets/story.png'),
-      },
-      {
-        id: 2,
-        name: 'Avisos',
-        subtitle: 'Lançamentos',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
-      },
-    ],
     hots: [
       {
-        id: 3,
+        id: 1,
         name: 'Ofertas',
         subtitle: '🔥 Quentes',
         image: require('../assets/story.png'),
       },
       {
-        id: 4,
+        id: 2,
         name: 'Top Vendas',
         subtitle: 'Dia',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
+        image: require('../assets/DroppzProdutosbanner.png'),
+      },
+    ],
+    alerts: [
+      {
+        id: 3,
+        name: 'Alertas',
+        subtitle: 'Promoções',
+        image: require('../assets/story.png'),
       },
     ],
     news: [
       {
-        id: 5,
+        id: 4,
         name: 'Novidades',
         subtitle: '2025',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
       },
     ],
     lowprice: [
       {
-        id: 6,
+        id: 5,
         name: 'Descontos',
         subtitle: 'Menores preços',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
       },
     ],
     liked: [
       {
-        id: 7,
+        id: 6,
         name: 'Mais curtidos',
         subtitle: 'Top Likes',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
       },
     ],
   };
 
   const stories = storiesByCategory[activeMenu] || [];
 
-  // ⏱️ Fechar automaticamente o story após 9 segundos
+  // Story atual
+  const currentStory = selectedStoryIndex !== null ? stories[selectedStoryIndex] : null;
+
+  // ⏱️ Controle automático com barra de progresso
   useEffect(() => {
-    if (selectedStory) {
-      const timer = setTimeout(() => {
-        setViewedStories((prev) => [...prev, selectedStory.id]);
-        setSelectedStory(null);
-      }, 5000);
-      return () => clearTimeout(timer);
+    if (currentStory) {
+      progress.setValue(0);
+      Animated.timing(progress, {
+        toValue: 1,
+        duration: 5000,
+        useNativeDriver: false,
+      }).start(({ finished }) => {
+        if (finished) handleNextStory();
+      });
     }
-  }, [selectedStory]);
+  }, [currentStory]);
+
+  const handleNextStory = () => {
+    if (selectedStoryIndex === null) return;
+    const nextIndex = selectedStoryIndex + 1;
+
+    setViewedStories((prev) => [...prev, stories[selectedStoryIndex].id]);
+
+    if (nextIndex < stories.length) {
+      setSelectedStoryIndex(nextIndex);
+    } else {
+      setSelectedStoryIndex(null); // Fecha se acabou
+    }
+  };
+
+  const handleClose = () => setSelectedStoryIndex(null);
 
   return (
     <View>
       {/* -------------------- MENU ROW -------------------- */}
       <View style={styles.menuRow}>
-        <TouchableOpacity
-          style={styles.menuItemRow}
-          onPress={() => setActiveMenu('alerts')}
-        >
-          <Ionicons
-            name="flag"
-            size={14}
-            color={activeMenu === 'alerts' ? 'red' : '#999'}
-          />
-          <Text
-            style={[
-              styles.menuItem,
-              activeMenu === 'alerts'
-                ? styles.menuItemActive
-                : styles.menuItemGray,
-            ]}
-          >
-            {' '}
-            My Alerts
-          </Text>
-        </TouchableOpacity>
+        {Object.keys(storiesByCategory).map((key) => {
+          const labelMap: Record<string, string> = {
+            alerts: 'My Alerts',
+            hots: 'Hots',
+            news: 'News',
+            lowprice: 'Lowest Price',
+            liked: 'Most Liked',
+          };
+          const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
+            alerts: 'flag',
+            hots: 'flame',
+            news: 'alert-circle',
+            lowprice: 'pricetag-outline',
+            liked: 'heart-outline',
+          };
 
-        <TouchableOpacity
-          style={styles.menuItemRow}
-          onPress={() => setActiveMenu('hots')}
-        >
-          <Ionicons
-            name="flame"
-            size={14}
-            color={activeMenu === 'hots' ? 'red' : '#999'}
-          />
-          <Text
-            style={[
-              styles.menuItem,
-              activeMenu === 'hots'
-                ? styles.menuItemActive
-                : styles.menuItemGray,
-            ]}
-          >
-            {' '}
-            Hots
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.menuItemRow}
-          onPress={() => setActiveMenu('news')}
-        >
-          <Ionicons
-            name="alert-circle"
-            size={14}
-            color={activeMenu === 'news' ? 'red' : '#999'}
-          />
-          <Text
-            style={[
-              styles.menuItem,
-              activeMenu === 'news'
-                ? styles.menuItemActive
-                : styles.menuItemGray,
-            ]}
-          >
-            {' '}
-            News
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.menuItemRow}
-          onPress={() => setActiveMenu('lowprice')}
-        >
-          <Ionicons
-            name="pricetag-outline"
-            size={14}
-            color={activeMenu === 'lowprice' ? 'red' : '#999'}
-          />
-          <Text
-            style={[
-              styles.menuItem,
-              activeMenu === 'lowprice'
-                ? styles.menuItemActive
-                : styles.menuItemGray,
-            ]}
-          >
-            {' '}
-            lowest price
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.menuItemRow}
-          onPress={() => setActiveMenu('liked')}
-        >
-          <Ionicons
-            name="heart-outline"
-            size={14}
-            color={activeMenu === 'liked' ? 'red' : '#999'}
-          />
-          <Text
-            style={[
-              styles.menuItem,
-              activeMenu === 'liked'
-                ? styles.menuItemActive
-                : styles.menuItemGray,
-            ]}
-          >
-            {' '}
-            Most liked
-          </Text>
-        </TouchableOpacity>
+          return (
+            <TouchableOpacity
+              key={key}
+              style={styles.menuItemRow}
+              onPress={() => setActiveMenu(key)}
+            >
+              <Ionicons
+                name={iconMap[key]}
+                size={14}
+                color={activeMenu === key ? 'red' : '#999'}
+              />
+              <Text
+                style={[
+                  styles.menuItem,
+                  activeMenu === key ? styles.menuItemActive : styles.menuItemGray,
+                ]}
+              >
+                {' '}{labelMap[key]}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
 
       {/* -------------------- STORIES -------------------- */}
@@ -218,26 +164,22 @@ export default function StoryHome() {
         showsHorizontalScrollIndicator={false}
         style={styles.storyScroll}
       >
-        {stories.map((story) => {
+        {stories.map((story, index) => {
           const alreadyViewed = viewedStories.includes(story.id);
           return (
             <TouchableOpacity
               key={story.id}
               style={styles.storyItem}
-              onPress={() => setSelectedStory(story)}
+              onPress={() => setSelectedStoryIndex(index)}
             >
               <View
                 style={[
                   styles.storyCircle,
-                  alreadyViewed && styles.storyViewed, // 👈 deixa cinza se já foi visto
+                  alreadyViewed && styles.storyViewed,
                 ]}
               >
                 <Image
-                  source={
-                    typeof story.image === 'string'
-                      ? { uri: story.image }
-                      : story.image
-                  }
+                  source={typeof story.image === 'string' ? { uri: story.image } : story.image}
                   style={styles.storyImage}
                 />
               </View>
@@ -249,38 +191,55 @@ export default function StoryHome() {
       </ScrollView>
 
       {/* -------------------- STORY MODAL -------------------- */}
-      <Modal
-        visible={selectedStory !== null}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setSelectedStory(null)}
-      >
-        <View style={styles.modalContainer}>
-          {selectedStory && (
-            <>
+      <Modal visible={currentStory !== null} transparent animationType="fade" onRequestClose={handleClose}>
+        {currentStory && (
+          <View style={styles.fullscreen}>
+            {/* Barra de progresso */}
+            <View style={styles.progressContainer}>
+              {stories.map((_, i) => (
+                <View key={i} style={styles.progressBarBackground}>
+                  {i === selectedStoryIndex && (
+                    <Animated.View
+                      style={[
+                        styles.progressBarFill,
+                        { flex: progress },
+                      ]}
+                    />
+                  )}
+                  {i < (selectedStoryIndex ?? 0) && (
+                    <View style={[styles.progressBarFill, { flex: 1 }]} />
+                  )}
+                </View>
+              ))}
+            </View>
+
+            {/* Cabeçalho com ícone + nome */}
+            <View style={styles.storyHeader}>
+              <View style={styles.headerLeft}>
+                <Image source={bemolIcon} style={styles.profileIcon} />
+                <Text style={styles.storyTitle}>Bemol</Text>
+              </View>
+              <TouchableOpacity onPress={handleClose}>
+                <Ionicons name="close-circle" size={32} color="white" />
+              </TouchableOpacity>
+            </View>
+
+            {/* Imagem em tela cheia */}
+            <TouchableOpacity style={{ flex: 1 }} onPress={handleNextStory} activeOpacity={1}>
               <Image
-                source={
-                  typeof selectedStory.image === 'string'
-                    ? { uri: selectedStory.image }
-                    : selectedStory.image
-                }
-                style={styles.fullImage}
+                source={typeof currentStory.image === 'string' ? { uri: currentStory.image } : currentStory.image}
+                style={styles.fullscreenImage}
                 resizeMode="cover"
               />
-              <View style={styles.storyHeader}>
-                <Text style={styles.storyTitle}>{selectedStory.name}</Text>
-                <TouchableOpacity onPress={() => setSelectedStory(null)}>
-                  <Ionicons name="close-circle" size={32} color="white" />
-                </TouchableOpacity>
-              </View>
-            </>
-          )}
-        </View>
+            </TouchableOpacity>
+          </View>
+        )}
       </Modal>
     </View>
   );
 }
 
+// -------------------- ESTILOS --------------------
 const styles = StyleSheet.create({
   menuRow: {
     flexDirection: 'row',
@@ -304,36 +263,65 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  storyViewed: {
-    borderColor: '#aaa', // 👈 borda cinza quando visto
-  },
+  storyViewed: { borderColor: '#aaa' },
   storyImage: { width: 54, height: 54, borderRadius: 27 },
   storyText: { fontSize: 12, color: '#333', marginTop: 4 },
   storySubtitle: { fontSize: 11, color: '#999' },
 
-  modalContainer: {
+  fullscreen: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.95)',
+    backgroundColor: 'black',
+    width: width,
+    height: height,
     justifyContent: 'center',
-    alignItems: 'center',
   },
-  fullImage: {
-    width: '90%',
-    height: '70%',
-    borderRadius: 12,
+  fullscreenImage: {
+    width: '100%',
+    height: '100%',
   },
   storyHeader: {
     position: 'absolute',
-    top: 40,
-    left: 20,
-    right: 20,
+    top: 50,
+    left: 15,
+    right: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    zIndex: 10,
+  },
+  headerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  profileIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    marginRight: 8,
   },
   storyTitle: {
     color: 'white',
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
+  },
+  progressContainer: {
+    position: 'absolute',
+    top: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '98%',
+    alignSelf: 'center',
+    zIndex: 20,
+  },
+  progressBarBackground: {
+    flex: 1,
+    height: 3,
+    backgroundColor: 'rgba(255,255,255,0.3)',
+    marginHorizontal: 2,
+    borderRadius: 2,
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    backgroundColor: 'white',
   },
 });
