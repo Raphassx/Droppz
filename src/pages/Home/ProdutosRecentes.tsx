@@ -6,12 +6,20 @@ import {
   Image,
   TouchableOpacity,
   ScrollView,
+  Modal,
+  Switch,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import Slider from '@react-native-community/slider';
 
-// ⬇️ Adicionamos a prop visibleCount para controlar quantos produtos mostrar
 export default function ProdutosRecentes({ visibleCount = 6 }) {
   const [ordenacao, setOrdenacao] = useState<'recente' | 'antigo'>('recente');
+  const [modalVisible, setModalVisible] = useState(false);
+
+  // Estados do filtro modal
+  const [priceRange, setPriceRange] = useState<[number, number]>([600, 2900]);
+  const [hideClosed, setHideClosed] = useState(false);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
 
   const produtos = [
     {
@@ -23,6 +31,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 1.142',
       precoAntigo: 'R$ 1.950',
       tempo: 1,
+      fechado: false,
     },
     {
       id: 2,
@@ -33,6 +42,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 2.699',
       precoAntigo: 'R$ 3.299',
       tempo: 2,
+      fechado: false,
     },
     {
       id: 3,
@@ -43,6 +53,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 279',
       precoAntigo: 'R$ 349',
       tempo: 3,
+      fechado: true,
     },
     {
       id: 4,
@@ -53,6 +64,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 2.199',
       precoAntigo: 'R$ 2.799',
       tempo: 5,
+      fechado: false,
     },
     {
       id: 5,
@@ -63,6 +75,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 599',
       precoAntigo: 'R$ 799',
       tempo: 6,
+      fechado: false,
     },
     {
       id: 6,
@@ -73,6 +86,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 189',
       precoAntigo: 'R$ 249',
       tempo: 7,
+      fechado: false,
     },
     {
       id: 7,
@@ -83,6 +97,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 999',
       precoAntigo: 'R$ 1.299',
       tempo: 8,
+      fechado: true,
     },
     {
       id: 8,
@@ -93,6 +108,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 2.199',
       precoAntigo: 'R$ 2.899',
       tempo: 9,
+      fechado: false,
     },
     {
       id: 9,
@@ -103,8 +119,9 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 2.199',
       precoAntigo: 'R$ 2.899',
       tempo: 10,
+      fechado: false,
     },
-     {
+    {
       id: 10,
       loja: 'Ponto Frio',
       imagemLoja: require('../assets/bemol-icon.png'),
@@ -113,21 +130,41 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       preco: 'R$ 2.199',
       precoAntigo: 'R$ 2.899',
       tempo: 11,
+      fechado: false,
     },
-
   ];
 
-  // 🔹 Ordena os produtos conforme o filtro selecionado
-  const produtosOrdenados = [...produtos].sort((a, b) =>
+  // Função para extrair valor numérico do preço, ex: "R$ 1.142" => 1142
+  const extrairValor = (precoStr: string) => {
+    return Number(precoStr.replace(/[^\d]/g, ''));
+  };
+
+  // Filtra produtos pelo range de preço e hideClosed
+  const produtosFiltrados = produtos.filter((produto) => {
+    const precoNum = extrairValor(produto.preco);
+    const dentroDoRange = precoNum >= priceRange[0] && precoNum <= priceRange[1];
+    const visivelPorStatus = hideClosed ? !produto.fechado : true;
+    return dentroDoRange && visivelPorStatus;
+  });
+
+  // Ordena produtos filtrados
+  const produtosOrdenados = [...produtosFiltrados].sort((a, b) =>
     ordenacao === 'recente' ? a.tempo - b.tempo : b.tempo - a.tempo
   );
 
-  // 🔹 Corta a lista de acordo com o limite visível
+  // Pega apenas os visíveis conforme limite
   const produtosVisiveis = produtosOrdenados.slice(0, visibleCount);
 
-  // 🔹 Alterna entre recente / antigo
+  // Alterna entre recente / antigo
   const alternarOrdenacao = () => {
     setOrdenacao((prev) => (prev === 'recente' ? 'antigo' : 'recente'));
+  };
+
+  // Reseta filtros
+  const resetFilters = () => {
+    setPriceRange([600, 2900]);
+    setHideClosed(false);
+    setViewMode('list');
   };
 
   return (
@@ -138,7 +175,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
 
         <TouchableOpacity
           style={{ flexDirection: 'row', alignItems: 'center' }}
-          onPress={alternarOrdenacao}
+          onPress={() => setModalVisible(true)}
         >
           <Ionicons name="filter-outline" size={18} color="#555" />
           <Text style={styles.filterText}>
@@ -191,6 +228,128 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
           </View>
         ))}
       </ScrollView>
+
+      {/* Modal Filtros */}
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalBackground}>
+          <View style={styles.modalContainer}>
+            {/* Header do modal */}
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Filters</Text>
+              <TouchableOpacity onPress={resetFilters}>
+                <Text style={styles.clearText}>Clear</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Conteúdo do modal */}
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {/* Price */}
+              <Text style={styles.sectionTitle}>Price</Text>
+              <View style={styles.priceLabels}>
+                <Text>R$ 0</Text>
+                <Text>R${priceRange[0]}</Text>
+                <Text>R${priceRange[1]}</Text>
+                <Text>R$ 4.000</Text>
+              </View>
+
+              <View style={{ marginHorizontal: 10 }}>
+                <Slider
+                  minimumValue={0}
+                  maximumValue={4000}
+                  step={10}
+                  value={priceRange[0]}
+                  onValueChange={(val) => {
+                    if (val <= priceRange[1]) {
+                      setPriceRange([val, priceRange[1]]);
+                    }
+                  }}
+                  minimumTrackTintColor="#E74C3C"
+                  maximumTrackTintColor="#ccc"
+                />
+                <Slider
+                  minimumValue={0}
+                  maximumValue={4000}
+                  step={10}
+                  value={priceRange[1]}
+                  onValueChange={(val) => {
+                    if (val >= priceRange[0]) {
+                      setPriceRange([priceRange[0], val]);
+                    }
+                  }}
+                  minimumTrackTintColor="#E74C3C"
+                  maximumTrackTintColor="#ccc"
+                />
+              </View>
+
+              {/* Exhibition */}
+              <Text style={styles.sectionTitle}>Exhibition</Text>
+              <View style={styles.viewModeRow}>
+                <TouchableOpacity
+                  style={[
+                    styles.viewModeButton,
+                    viewMode === 'list' && styles.viewModeActive,
+                  ]}
+                  onPress={() => setViewMode('list')}
+                >
+                  <Ionicons
+                    name="list"
+                    size={24}
+                    color={viewMode === 'list' ? '#E74C3C' : '#888'}
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.viewModeButton,
+                    viewMode === 'grid' && styles.viewModeActive,
+                  ]}
+                  onPress={() => setViewMode('grid')}
+                >
+                  <Ionicons
+                    name="grid"
+                    size={24}
+                    color={viewMode === 'grid' ? '#E74C3C' : '#888'}
+                  />
+                </TouchableOpacity>
+              </View>
+
+              {/* Hide closed */}
+              <View style={styles.switchRow}>
+                <Text style={styles.switchLabel}>Hide closed</Text>
+                <Switch
+                  value={hideClosed}
+                  onValueChange={setHideClosed}
+                  trackColor={{ false: '#ccc', true: '#E74C3C' }}
+                  thumbColor="#fff"
+                />
+              </View>
+
+              {/* Personalize your experience */}
+              <View style={styles.switchRow}>
+                <Text style={styles.switchLabel}>Personalize your experience</Text>
+                <Switch
+                  value={true}
+                  disabled
+                  trackColor={{ false: '#ccc', true: '#E74C3C' }}
+                  thumbColor="#fff"
+                />
+              </View>
+            </ScrollView>
+
+            {/* Botão fechar */}
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={() => setModalVisible(false)}
+            >
+              <Text style={styles.closeButtonText}>Close</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -271,5 +430,85 @@ const styles = StyleSheet.create({
     width: 30,
     height: 35,
     resizeMode: 'contain',
+  },
+
+  // Modal styles
+  modalBackground: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.25)',
+    justifyContent: 'flex-end',
+  },
+  modalContainer: {
+    backgroundColor: '#fff',
+    maxHeight: '75%',
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    paddingHorizontal: 20,
+    paddingTop: 15,
+    paddingBottom: 20,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  modalTitle: {
+    fontWeight: '600',
+    fontSize: 18,
+    color: '#111',
+  },
+  clearText: {
+    fontWeight: '600',
+    color: '#E74C3C',
+  },
+  sectionTitle: {
+    fontWeight: '600',
+    fontSize: 16,
+    color: '#222',
+    marginBottom: 6,
+  },
+  priceLabels: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 5,
+    paddingHorizontal: 4,
+  },
+  viewModeRow: {
+    flexDirection: 'row',
+    marginBottom: 15,
+  },
+  viewModeButton: {
+    padding: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    marginRight: 10,
+  },
+  viewModeActive: {
+    borderColor: '#E74C3C',
+    backgroundColor: '#fceaea',
+  },
+  switchRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  switchLabel: {
+    fontSize: 15,
+    color: '#333',
+  },
+  closeButton: {
+    backgroundColor: '#E74C3C',
+    paddingVertical: 12,
+    borderRadius: 30,
+    marginTop: 10,
+    alignItems: 'center',
+  },
+  closeButtonText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 16,
   },
 });
