@@ -1,20 +1,32 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+// App.tsx
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+// Telas
+import Home from './src/pages/Home/Home';
+import Inicio from './src/pages/Home/Inicio';
+import Login from './src/pages/Login/Login';
+import LoginRegistrarnumber from './src/pages/Login/LoginRegistrarNumber';
+import LoginVerificarNumber from './src/pages/Login/LoginVerificarNumber';
+import StoryHome from './src/pages/Home/StoryHome';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Home"
+        screenOptions={{ headerShown: false }}
+      >
+        <Stack.Screen name="Inicio" component={Inicio} />
+        <Stack.Screen name="Home" component={Home} />
+        <Stack.Screen name="Login" component={Login} />
+        <Stack.Screen name="LoginRegistrarnumber" component={LoginRegistrarnumber} />
+        <Stack.Screen name="LoginVerificarNumber" component={LoginVerificarNumber} />
+        <Stack.Screen name="StoryHome" component={StoryHome} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
