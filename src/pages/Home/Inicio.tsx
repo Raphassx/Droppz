@@ -1,5 +1,14 @@
-import React, { useState } from 'react';
-import { View, StyleSheet, ScrollView, SafeAreaView, Animated, Text } from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  SafeAreaView,
+  Text,
+  TouchableOpacity,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+} from 'react-native';
 import StoryHome from './StoryHome';
 import ProdutosRecentes from './ProdutosRecentes';
 import MenuBottom from './MenuBottom';
@@ -9,11 +18,41 @@ import { Ionicons } from '@expo/vector-icons';
 
 export default function Inicio() {
   const [showMoreOffers, setShowMoreOffers] = useState(false);
-  const scrollY = new Animated.Value(0);
+  const scrollRef = useRef<ScrollView>(null);
+  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
 
-  const handleScroll = (event: any) => {
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const offsetY = event.nativeEvent.contentOffset.y;
-    setShowMoreOffers(offsetY > 600); // 🔹 mostra após rolar 600px (ajuste se quiser)
+    setShowMoreOffers(offsetY > 600);
+
+    // 🔹 reseta o temporizador se o usuário ainda estiver rolando
+    if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+
+    // 🔹 inicia um novo temporizador após o usuário parar de rolar
+    scrollTimeout.current = setTimeout(() => {
+      if (offsetY > 600 && scrollRef.current) {
+        scrollRef.current.scrollTo({
+          y: offsetY + 300, // rola mais 300px
+          animated: true,
+        });
+      }
+    }, 4000); // ⏱️ tempo parado antes do auto-scroll (4s)
+  };
+
+  // 🔹 garante que o timeout seja limpo ao desmontar
+  useEffect(() => {
+    return () => {
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+    };
+  }, []);
+
+  const handleMoreOffersPress = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({
+        y: 1000,
+        animated: true,
+      });
+    }
   };
 
   return (
@@ -21,7 +60,8 @@ export default function Inicio() {
       <View style={styles.container}>
         <TopoHome />
 
-        <Animated.ScrollView
+        <ScrollView
+          ref={scrollRef}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
           onScroll={handleScroll}
@@ -30,17 +70,22 @@ export default function Inicio() {
           <StoryHome />
           <BannerDestaques />
           <ProdutosRecentes />
-        </Animated.ScrollView>
+        </ScrollView>
 
-        {/* 🔹 Mensagem que aparece após rolar muito */}
+        {/* 🔹 Barra flutuante (fixa e clicável) */}
         {showMoreOffers && (
-          <View style={styles.moreOffersContainer}>
+          <TouchableOpacity
+            style={styles.moreOffersContainer}
+            onPress={handleMoreOffersPress}
+            activeOpacity={0.8}
+          >
             <Ionicons name="arrow-down" size={16} color="#000" />
             <Text style={styles.moreOffersText}>Swipe to see more offers</Text>
             <Ionicons name="arrow-down" size={16} color="#000" />
-          </View>
+          </TouchableOpacity>
         )}
 
+        {/* 🔹 Menu inferior fixo */}
         <View style={styles.menuContainer}>
           <MenuBottom />
         </View>
@@ -64,7 +109,7 @@ const styles = StyleSheet.create({
   },
   moreOffersContainer: {
     position: 'absolute',
-    bottom: 80, // 🔹 acima do menu inferior
+    bottom: 80,
     left: '10%',
     right: '10%',
     backgroundColor: '#00D8B6',
