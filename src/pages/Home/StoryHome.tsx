@@ -28,61 +28,30 @@ export default function StoryHome() {
   const [viewedStories, setViewedStories] = useState<number[]>([]);
   const progress = useRef(new Animated.Value(0)).current;
 
-  const bemolIcon = require('../assets/bemol-icon.png'); // 👈 seu ícone
+  const bemolIcon = require('../assets/bemol-icon.png');
 
   // 🔹 stories agrupados por categoria
   const storiesByCategory: Record<string, Story[]> = {
     hots: [
-      {
-        id: 1,
-        name: 'Ofertas',
-        subtitle: '🔥 Quentes',
-        image: require('../assets/story.png'),
-      },
-      {
-        id: 2,
-        name: 'Top Vendas',
-        subtitle: 'Dia',
-        image: require('../assets/DroppzProdutosbanner.png'),
-      },
+      { id: 1, name: 'Ofertas', subtitle: '🔥 Quentes', image: require('../assets/story.png') },
+      { id: 2, name: 'Top Vendas', subtitle: 'Dia', image: require('../assets/DroppzProdutosbanner.png') },
     ],
     alerts: [
-      {
-        id: 3,
-        name: 'Alertas',
-        subtitle: 'Promoções',
-        image: require('../assets/story.png'),
-      },
+      { id: 3, name: 'Alertas', subtitle: 'Promoções', image: require('../assets/story.png') },
     ],
     news: [
-      {
-        id: 4,
-        name: 'Novidades',
-        subtitle: '2025',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
-      },
+      { id: 4, name: 'Novidades', subtitle: '2025', image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg' },
     ],
     lowprice: [
-      {
-        id: 5,
-        name: 'Descontos',
-        subtitle: 'Menores preços',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
-      },
+      { id: 5, name: 'Descontos', subtitle: 'Menores preços', image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg' },
     ],
     liked: [
-      {
-        id: 6,
-        name: 'Mais curtidos',
-        subtitle: 'Top Likes',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg',
-      },
+      { id: 6, name: 'Mais curtidos', subtitle: 'Top Likes', image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Placeholder_view_vector.svg' },
     ],
   };
 
   const stories = storiesByCategory[activeMenu] || [];
 
-  // Story atual
   const currentStory = selectedStoryIndex !== null ? stories[selectedStoryIndex] : null;
 
   // ⏱️ Controle automático com barra de progresso
@@ -102,13 +71,11 @@ export default function StoryHome() {
   const handleNextStory = () => {
     if (selectedStoryIndex === null) return;
     const nextIndex = selectedStoryIndex + 1;
-
     setViewedStories((prev) => [...prev, stories[selectedStoryIndex].id]);
-
     if (nextIndex < stories.length) {
       setSelectedStoryIndex(nextIndex);
     } else {
-      setSelectedStoryIndex(null); // Fecha se acabou
+      setSelectedStoryIndex(null);
     }
   };
 
@@ -116,7 +83,7 @@ export default function StoryHome() {
 
   return (
     <View>
-      {/* -------------------- MENU ROW -------------------- */}
+      {/* -------------------- MENU -------------------- */}
       <View style={styles.menuRow}>
         {Object.keys(storiesByCategory).map((key) => {
           const labelMap: Record<string, string> = {
@@ -159,11 +126,7 @@ export default function StoryHome() {
       </View>
 
       {/* -------------------- STORIES -------------------- */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.storyScroll}
-      >
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.storyScroll}>
         {stories.map((story, index) => {
           const alreadyViewed = viewedStories.includes(story.id);
           return (
@@ -194,7 +157,7 @@ export default function StoryHome() {
       <Modal visible={currentStory !== null} transparent animationType="fade" onRequestClose={handleClose}>
         {currentStory && (
           <View style={styles.fullscreen}>
-            {/* Barra de progresso */}
+            {/* Barra de progresso (horizontal animada) */}
             <View style={styles.progressContainer}>
               {stories.map((_, i) => (
                 <View key={i} style={styles.progressBarBackground}>
@@ -202,18 +165,23 @@ export default function StoryHome() {
                     <Animated.View
                       style={[
                         styles.progressBarFill,
-                        { flex: progress },
+                        {
+                          width: progress.interpolate({
+                            inputRange: [0, 1],
+                            outputRange: ['0%', '100%'],
+                          }),
+                        },
                       ]}
                     />
                   )}
                   {i < (selectedStoryIndex ?? 0) && (
-                    <View style={[styles.progressBarFill, { flex: 1 }]} />
+                    <View style={[styles.progressBarFill, { width: '100%' }]} />
                   )}
                 </View>
               ))}
             </View>
 
-            {/* Cabeçalho com ícone + nome */}
+            {/* Cabeçalho */}
             <View style={styles.storyHeader}>
               <View style={styles.headerLeft}>
                 <Image source={bemolIcon} style={styles.profileIcon} />
@@ -224,14 +192,31 @@ export default function StoryHome() {
               </TouchableOpacity>
             </View>
 
-            {/* Imagem em tela cheia */}
-            <TouchableOpacity style={{ flex: 1 }} onPress={handleNextStory} activeOpacity={1}>
+            {/* Imagem em tela cheia com toque lateral */}
+            <View style={{ flex: 1, flexDirection: 'row' }}>
+              {/* Toque lado esquerdo - voltar */}
+              <TouchableOpacity
+                style={{ flex: 1 }}
+                activeOpacity={1}
+                onPress={() => {
+                  if (selectedStoryIndex! > 0) {
+                    setSelectedStoryIndex(selectedStoryIndex! - 1);
+                  }
+                }}
+              />
+              {/* Imagem principal */}
               <Image
                 source={typeof currentStory.image === 'string' ? { uri: currentStory.image } : currentStory.image}
                 style={styles.fullscreenImage}
                 resizeMode="cover"
               />
-            </TouchableOpacity>
+              {/* Toque lado direito - avançar */}
+              <TouchableOpacity
+                style={{ flex: 1 }}
+                activeOpacity={1}
+                onPress={handleNextStory}
+              />
+            </View>
           </View>
         )}
       </Modal>
@@ -271,17 +256,18 @@ const styles = StyleSheet.create({
   fullscreen: {
     flex: 1,
     backgroundColor: 'black',
-    width: width,
-    height: height,
+    width,
+    height,
     justifyContent: 'center',
   },
   fullscreenImage: {
+    position: 'absolute',
     width: '100%',
     height: '100%',
   },
   storyHeader: {
     position: 'absolute',
-    top: 50,
+    top: 60,
     left: 15,
     right: 15,
     flexDirection: 'row',
@@ -289,21 +275,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 10,
   },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  profileIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    marginRight: 8,
-  },
-  storyTitle: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
+  headerLeft: { flexDirection: 'row', alignItems: 'center' },
+  profileIcon: { width: 36, height: 36, borderRadius: 18, marginRight: 8 },
+  storyTitle: { color: 'white', fontSize: 16, fontWeight: 'bold' },
+
   progressContainer: {
     position: 'absolute',
     top: 20,
@@ -320,8 +295,11 @@ const styles = StyleSheet.create({
     marginHorizontal: 2,
     borderRadius: 2,
     overflow: 'hidden',
+    flexDirection: 'row',
   },
   progressBarFill: {
     backgroundColor: 'white',
+    height: '100%',
+    borderRadius: 2,
   },
 });
