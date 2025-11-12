@@ -49,13 +49,16 @@ export default function TopoHome() {
             <Ionicons name="heart-outline" size={20} color="#333" />
           </TouchableOpacity>
 
-          {/* 🔔 Notificações */}
-          <TouchableOpacity style={[styles.iconCircle, { position: 'relative' }]}>
-            <Ionicons name="notifications-outline" size={20} color="#333" />
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>9</Text>
-            </View>
-          </TouchableOpacity>
+         {/* 🔔 Notificações */}
+<TouchableOpacity
+  style={[styles.iconCircle, { position: 'relative' }]}
+  onPress={() => navigation.navigate('Notificacoes')} // 👈 abre Notificacoes.tsx
+>
+  <Ionicons name="notifications-outline" size={20} color="#333" />
+  <View style={styles.badge}>
+    <Text style={styles.badgeText}>9</Text>
+  </View>
+</TouchableOpacity>
 
           {/* 👤 Perfil */}
           <TouchableOpacity style={styles.iconCircle}>
