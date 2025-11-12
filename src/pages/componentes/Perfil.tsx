@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -16,7 +16,6 @@ export default function Perfil() {
   const navigation = useNavigation<any>();
   const [image, setImage] = useState<string | null>(null);
 
-  // Dados do perfil (poderia vir de uma API futuramente)
   const [perfil, setPerfil] = useState({
     nome: 'Diogo dos Reis Calderaro',
     nascimento: '19/06/1999',
@@ -26,7 +25,17 @@ export default function Perfil() {
     endereco: 'Rua 21, 774 - Parque Dez de Novembro',
   });
 
-  // Função para abrir galeria e alterar foto
+  // 📸 Pedir permissão para acessar galeria
+  useEffect(() => {
+    (async () => {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (status !== 'granted') {
+        alert('Precisamos de permissão para acessar suas fotos!');
+      }
+    })();
+  }, []);
+
+  // 📸 Escolher imagem
   const pickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
@@ -44,10 +53,7 @@ export default function Perfil() {
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       {/* HEADER */}
       <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
-          style={styles.backButton}
-        >
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={24} color="#111" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Profile</Text>
@@ -57,21 +63,21 @@ export default function Perfil() {
       {/* FOTO DE PERFIL */}
       <View style={styles.profileContainer}>
         <View style={styles.avatarWrapper}>
-          <Image
-            source={
-              image
-                ? { uri: image }
-                : require('../assets/profile-placeholder.png')
-            }
-            style={styles.avatar}
-          />
+          {image ? (
+            <Image source={{ uri: image }} style={styles.avatarImage} />
+          ) : (
+            <View style={styles.avatarPlaceholder}>
+              <Ionicons name="person" size={50} color="#bbb" />
+            </View>
+          )}
+
           <TouchableOpacity style={styles.cameraButton} onPress={pickImage}>
             <Ionicons name="camera" size={18} color="#fff" />
           </TouchableOpacity>
         </View>
       </View>
 
-      {/* CAMPOS DO PERFIL */}
+      {/* CAMPOS */}
       <View style={styles.formContainer}>
         <Text style={styles.label}>Name*</Text>
         <TextInput
@@ -165,25 +171,39 @@ const styles = StyleSheet.create({
   },
   avatarWrapper: {
     position: 'relative',
+    width: 110,
+    height: 110,
   },
-  avatar: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: '#ddd',
+  avatarPlaceholder: {
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    backgroundColor: '#e0e0e0',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  avatarImage: {
+    width: 110,
+    height: 110,
+    borderRadius: 55,
   },
   cameraButton: {
     position: 'absolute',
-    bottom: 4,
-    right: 4,
+    bottom: 2,
+    right: 2,
     backgroundColor: '#E74C3C',
-    borderRadius: 14,
-    width: 28,
-    height: 28,
+    borderRadius: 16,
+    width: 32,
+    height: 32,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
     borderColor: '#fff',
+    shadowColor: '#000',
+    shadowOpacity: 0.15,
+    shadowOffset: { width: 1, height: 1 },
+    shadowRadius: 3,
+    elevation: 3,
   },
 
   // CAMPOS
