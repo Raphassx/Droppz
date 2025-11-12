@@ -94,6 +94,27 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
       precoAntigo: 'R$ 2.899',
       tempo: 9,
     },
+    {
+      id: 9,
+      loja: 'Ponto Frio',
+      imagemLoja: require('../assets/bemol-icon.png'),
+      imagemProduto: require('../assets/freezer.png'),
+      nome: 'Ar Condicionado Split 9000 BTUs Inverter LG Dual Inverter',
+      preco: 'R$ 2.199',
+      precoAntigo: 'R$ 2.899',
+      tempo: 10,
+    },
+     {
+      id: 10,
+      loja: 'Ponto Frio',
+      imagemLoja: require('../assets/bemol-icon.png'),
+      imagemProduto: require('../assets/freezer.png'),
+      nome: 'Ar Condicionado Split 9000 BTUs Inverter LG Dual Inverter',
+      preco: 'R$ 2.199',
+      precoAntigo: 'R$ 2.899',
+      tempo: 11,
+    },
+
   ];
 
   // 🔹 Ordena os produtos conforme o filtro selecionado
