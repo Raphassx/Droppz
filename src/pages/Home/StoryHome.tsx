@@ -30,7 +30,6 @@ export default function StoryHome() {
 
   const bemolIcon = require('../assets/bemol-icon.png');
 
-  // 🔹 stories agrupados por categoria
   const storiesByCategory: Record<string, Story[]> = {
     hots: [
       { id: 1, name: 'Ofertas', subtitle: '🔥 Quentes', image: require('../assets/story.png') },
@@ -53,7 +52,6 @@ export default function StoryHome() {
   const stories = storiesByCategory[activeMenu] || [];
   const currentStory = selectedStoryIndex !== null ? stories[selectedStoryIndex] : null;
 
-  // ⏱️ Controle automático com barra de progresso
   useEffect(() => {
     if (currentStory) {
       progress.setValue(0);
@@ -180,11 +178,11 @@ export default function StoryHome() {
               ))}
             </View>
 
-            {/* Cabeçalho */}
+            {/* Cabeçalho com ícone e nome do story */}
             <View style={styles.storyHeader}>
               <View style={styles.headerLeft}>
                 <Image source={bemolIcon} style={styles.profileIcon} />
-                <Text style={styles.storyTitle}>Bemol</Text>
+                <Text style={styles.storyTitle}>{currentStory.name}</Text>
               </View>
               <TouchableOpacity onPress={handleClose}>
                 <Ionicons name="close-circle" size={32} color="white" />
@@ -200,7 +198,6 @@ export default function StoryHome() {
 
             {/* Toques laterais (⬅️ voltar / ➡️ avançar) */}
             <View style={styles.touchZones}>
-              {/* Esquerda - voltar */}
               <TouchableOpacity
                 style={styles.touchLeft}
                 activeOpacity={1}
@@ -210,7 +207,6 @@ export default function StoryHome() {
                   }
                 }}
               />
-              {/* Direita - avançar */}
               <TouchableOpacity
                 style={styles.touchRight}
                 activeOpacity={1}
@@ -296,7 +292,7 @@ const styles = StyleSheet.create({
     borderRadius: 2,
     overflow: 'hidden',
     flexDirection: 'row',
-    top:30,
+    top: 30,
   },
   progressBarFill: {
     backgroundColor: 'white',
@@ -304,16 +300,11 @@ const styles = StyleSheet.create({
     borderRadius: 2,
   },
 
-  // 🔹 Toques laterais por cima da imagem
   touchZones: {
     ...StyleSheet.absoluteFillObject,
     flexDirection: 'row',
     zIndex: 30,
   },
-  touchLeft: {
-    flex: 1,
-  },
-  touchRight: {
-    flex: 1,
-  },
+  touchLeft: { flex: 1 },
+  touchRight: { flex: 1 },
 });
