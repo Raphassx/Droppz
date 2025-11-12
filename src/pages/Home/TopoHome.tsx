@@ -61,9 +61,12 @@ export default function TopoHome() {
 </TouchableOpacity>
 
           {/* 👤 Perfil */}
-          <TouchableOpacity style={styles.iconCircle}>
-            <Ionicons name="person-outline" size={20} color="#333" />
-          </TouchableOpacity>
+          <TouchableOpacity
+    style={styles.iconCircle}
+    onPress={() => navigation.navigate('Perfil')} // 👈 vai para Perfil.tsx
+  >
+    <Ionicons name="person-outline" size={20} color="#333" />
+  </TouchableOpacity>
         </View>
       </View>
 
