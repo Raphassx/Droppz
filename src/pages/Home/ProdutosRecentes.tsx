@@ -54,6 +54,50 @@ export default function ProdutosRecentes() {
       precoAntigo: 'R$ 2.799',
       tempo: 5,
     },
+
+    {
+      id: 5,
+      loja: 'Casas Bahia',
+      imagemLoja: require('../assets/bemol-icon.png'),
+      imagemProduto: require('../assets/freezer.png'),
+      nome: 'Geladeira Frost Free Brastemp Duplex 375L – Branco',
+      preco: 'R$ 2.199',
+      precoAntigo: 'R$ 2.799',
+      tempo: 5,
+    },
+
+    {
+      id: 6,
+      loja: 'Casas Bahia',
+      imagemLoja: require('../assets/bemol-icon.png'),
+      imagemProduto: require('../assets/freezer.png'),
+      nome: 'Geladeira Frost Free Brastemp Duplex 375L – Branco',
+      preco: 'R$ 2.199',
+      precoAntigo: 'R$ 2.799',
+      tempo: 5,
+    },
+
+    {
+      id: 7,
+      loja: 'Casas Bahia',
+      imagemLoja: require('../assets/bemol-icon.png'),
+      imagemProduto: require('../assets/freezer.png'),
+      nome: 'Geladeira Frost Free Brastemp Duplex 375L – Branco',
+      preco: 'R$ 2.199',
+      precoAntigo: 'R$ 2.799',
+      tempo: 5,
+    },
+
+    {
+      id: 8,
+      loja: 'Casas Bahia',
+      imagemLoja: require('../assets/bemol-icon.png'),
+      imagemProduto: require('../assets/freezer.png'),
+      nome: 'Geladeira Frost Free Brastemp Duplex 375L – Branco',
+      preco: 'R$ 2.199',
+      precoAntigo: 'R$ 2.799',
+      tempo: 5,
+    },
   ];
 
   // Ordena os produtos conforme o filtro selecionado
