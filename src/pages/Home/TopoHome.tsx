@@ -44,7 +44,7 @@ export default function TopoHome() {
           {/* ❤️ Favoritos */}
           <TouchableOpacity
             style={styles.iconCircle}
-            onPress={() => navigation.navigate('Favorito')} // 👈 navega para Favorito.tsx
+            onPress={() => navigation.navigate('Favoritos')} // 👈 navega para Favorito.tsx
           >
             <Ionicons name="heart-outline" size={20} color="#333" />
           </TouchableOpacity>
