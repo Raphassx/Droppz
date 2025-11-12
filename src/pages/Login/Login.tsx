@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingHorizontal: 2,
+    paddingHorizontal: 10,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(255, 255, 255, 0.0)',
   },
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   dotContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: 10,
   },
   button: {
     width: '100%',
@@ -126,6 +126,8 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     borderRadius: 10,
     marginBottom: 15,
+   
+    
   },
   buttonText: {
     color: '#fff',
