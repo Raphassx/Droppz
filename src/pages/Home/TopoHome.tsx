@@ -1,3 +1,4 @@
+// 📁 src/pages/Home/TopoHome.tsx
 import React, { useState } from 'react';
 import {
   View,
@@ -8,14 +9,15 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native'; // 👈 import
 import MenuLateral from './menuLateral';
 
 export default function TopoHome() {
   const [menuVisible, setMenuVisible] = useState(false);
+  const navigation = useNavigation<any>(); // 👈 permite navegar
 
   return (
     <>
-      {/* -------------------- MENU LATERAL -------------------- */}
       <MenuLateral visible={menuVisible} onClose={() => setMenuVisible(false)} />
 
       {/* -------------------- HEADER -------------------- */}
@@ -40,7 +42,10 @@ export default function TopoHome() {
         {/* ÍCONES à direita */}
         <View style={styles.iconsContainer}>
           {/* ❤️ Favoritos */}
-          <TouchableOpacity style={styles.iconCircle}>
+          <TouchableOpacity
+            style={styles.iconCircle}
+            onPress={() => navigation.navigate('Favorito')} // 👈 navega para Favorito.tsx
+          >
             <Ionicons name="heart-outline" size={20} color="#333" />
           </TouchableOpacity>
 
@@ -97,7 +102,6 @@ const styles = StyleSheet.create({
   hello: { fontSize: 14, fontWeight: '600', color: '#111' },
   subtitle: { fontSize: 12, color: '#777' },
 
-  /* -------------------- ÍCONES -------------------- */
   iconsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -124,7 +128,6 @@ const styles = StyleSheet.create({
   },
   badgeText: { color: '#fff', fontSize: 9, fontWeight: 'bold' },
 
-  /* -------------------- SEARCH -------------------- */
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',

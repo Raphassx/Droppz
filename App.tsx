@@ -10,6 +10,7 @@ import Login from './src/pages/Login/Login';
 import LoginRegistrarnumber from './src/pages/Login/LoginRegistrarNumber';
 import LoginVerificarNumber from './src/pages/Login/LoginVerificarNumber';
 import StoryHome from './src/pages/Home/StoryHome';
+import Favoritos from './src/pages/componentes/Favoritos';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,6 +27,7 @@ export default function App() {
         <Stack.Screen name="LoginRegistrarnumber" component={LoginRegistrarnumber} />
         <Stack.Screen name="LoginVerificarNumber" component={LoginVerificarNumber} />
         <Stack.Screen name="StoryHome" component={StoryHome} />
+        <Stack.Screen name="Favoritos" component={Favoritos}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
