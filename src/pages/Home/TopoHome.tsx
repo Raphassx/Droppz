@@ -1,4 +1,3 @@
-// src/pages/Home/TopoHome.tsx
 import React, { useState } from 'react';
 import {
   View,
@@ -9,10 +8,10 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import MenuLateral from './menuLateral'; // 👈 importe seu menu
+import MenuLateral from './menuLateral';
 
 export default function TopoHome() {
-  const [menuVisible, setMenuVisible] = useState(false); // controle do modal
+  const [menuVisible, setMenuVisible] = useState(false);
 
   return (
     <>
@@ -38,13 +37,24 @@ export default function TopoHome() {
           </View>
         </View>
 
-        {/* Notificação */}
-        <View style={styles.headerRight}>
-          <TouchableOpacity style={styles.notificationIcon}>
-            <Ionicons name="notifications-outline" size={22} color="#333" />
+        {/* ÍCONES à direita */}
+        <View style={styles.iconsContainer}>
+          {/* ❤️ Favoritos */}
+          <TouchableOpacity style={styles.iconCircle}>
+            <Ionicons name="heart-outline" size={20} color="#333" />
+          </TouchableOpacity>
+
+          {/* 🔔 Notificações */}
+          <TouchableOpacity style={[styles.iconCircle, { position: 'relative' }]}>
+            <Ionicons name="notifications-outline" size={20} color="#333" />
             <View style={styles.badge}>
               <Text style={styles.badgeText}>9</Text>
             </View>
+          </TouchableOpacity>
+
+          {/* 👤 Perfil */}
+          <TouchableOpacity style={styles.iconCircle}>
+            <Ionicons name="person-outline" size={20} color="#333" />
           </TouchableOpacity>
         </View>
       </View>
@@ -86,20 +96,35 @@ const styles = StyleSheet.create({
   textContainer: { flexShrink: 1 },
   hello: { fontSize: 14, fontWeight: '600', color: '#111' },
   subtitle: { fontSize: 12, color: '#777' },
-  headerRight: { flexDirection: 'row', alignItems: 'center' },
-  notificationIcon: { marginRight: 12, position: 'relative' },
+
+  /* -------------------- ÍCONES -------------------- */
+  iconsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  iconCircle: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#f5f5f5',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   badge: {
     backgroundColor: 'red',
-    width: 15,
-    height: 15,
+    width: 16,
+    height: 16,
     borderRadius: 8,
     position: 'absolute',
-    top: -4,
-    right: -4,
+    top: -3,
+    right: -3,
     justifyContent: 'center',
     alignItems: 'center',
   },
   badgeText: { color: '#fff', fontSize: 9, fontWeight: 'bold' },
+
+  /* -------------------- SEARCH -------------------- */
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
