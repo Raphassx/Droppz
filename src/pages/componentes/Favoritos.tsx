@@ -72,9 +72,10 @@ export default function Favoritos() {
     <View style={styles.container}>
       {/* HEADER */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Ionicons name="chevron-back" size={24} color="#111" />
-        </TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{   borderRadius: 10,
+    backgroundColor: '#ffffffff', padding:8, borderColor:'#eee'}}>
+          <Ionicons name="chevron-back" size={24} color="#111"  />
+        </TouchableOpacity> 
         <Text style={styles.headerTitle}>Favorites</Text>
         <View style={{ width: 24 }} /> {/* espaçamento simétrico */}
       </View>
@@ -85,40 +86,47 @@ export default function Favoritos() {
         keyExtractor={(item) => item.id.toString()}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
-          <View style={styles.card}>
-            {/* Imagem do produto */}
-            <Image source={item.imagemProduto} style={styles.productImage} />
+          <View style={styles.cardWrapper}>
+            <View style={styles.card}>
+              {/* Imagem do produto */}
+              <Image source={item.imagemProduto} style={styles.productImage} />
 
-            {/* Texto e loja */}
-            <View style={styles.infoContainer}>
-              <View style={styles.lojaContainer}>
-                <Image source={item.imagemLoja} style={styles.lojaImagem} />
-                <View>
-                  <Text style={styles.lojaNome}>{item.loja}</Text>
-                  <Text style={styles.tempo}>{item.tempo}</Text>
+              {/* Texto e loja */}
+              <View style={styles.infoContainer}>
+                <View style={styles.lojaContainer}>
+                  <Image source={item.imagemLoja} style={styles.lojaImagem} />
+                  <View>
+                    <Text style={styles.lojaNome}>{item.loja}</Text>
+                    <Text style={styles.tempo}>{item.tempo}</Text>
+                  </View>
+                </View>
+
+                <Text style={styles.produtoNome}>{item.produto}</Text>
+
+                {/* Preço */}
+                <View style={styles.priceContainer}>
+                  <Text style={styles.precoAtual}>{item.precoAtual}</Text>
+                  <Text style={styles.precoAntigo}>{item.precoAntigo}</Text>
                 </View>
               </View>
 
-              <Text style={styles.produtoNome}>{item.produto}</Text>
-
-              {/* Preço */}
-              <View style={styles.priceContainer}>
-                <Text style={styles.precoAtual}>{item.precoAtual}</Text>
-                <Text style={styles.precoAntigo}>{item.precoAntigo}</Text>
-              </View>
+              {/* Ícone de favorito */}
+              <TouchableOpacity
+                style={[
+                  styles.heartButton,
+                  {
+                    backgroundColor: item.favorito ? '#E74C3C' : '#e7e7e7ff',
+                  },
+                ]}
+                onPress={() => toggleFavorito(item.id)}
+              >
+                <Ionicons
+                  name={item.favorito ? 'heart' : 'heart-outline'}
+                  size={18}
+                  color="#FFF"
+                />
+              </TouchableOpacity>
             </View>
-
-            {/* Ícone de favorito */}
-            <TouchableOpacity
-              style={styles.heartButton}
-              onPress={() => toggleFavorito(item.id)}
-            >
-              <Ionicons
-                name={item.favorito ? 'heart' : 'heart-outline'}
-                size={28}
-                color={item.favorito ? '#E74C3C' : '#CCC'}
-              />
-            </TouchableOpacity>
           </View>
         )}
       />
@@ -144,13 +152,17 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#111',
   },
+  cardWrapper: {
+    backgroundColor: '#f1f1f163', // leve cinza separando grupos
+    marginBottom: 8,
+    borderRadius: 10,
+    marginHorizontal: 10,
+  },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 15,
     paddingVertical: 10,
-    borderBottomWidth: 0.7,
-    borderColor: '#eee',
   },
   productImage: {
     width: 70,
@@ -203,6 +215,10 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   heartButton: {
-    paddingHorizontal: 5,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
