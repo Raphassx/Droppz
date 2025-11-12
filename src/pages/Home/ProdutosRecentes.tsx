@@ -1,4 +1,3 @@
-// 📁 src/pages/Home/ProdutosRecentes.tsx
 import React, { useState } from 'react';
 import {
   View,
@@ -10,7 +9,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-export default function ProdutosRecentes() {
+// ⬇️ Adicionamos a prop visibleCount para controlar quantos produtos mostrar
+export default function ProdutosRecentes({ visibleCount = 6 }) {
   const [ordenacao, setOrdenacao] = useState<'recente' | 'antigo'>('recente');
 
   const produtos = [
@@ -22,7 +22,7 @@ export default function ProdutosRecentes() {
       nome: 'Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1',
       preco: 'R$ 1.142',
       precoAntigo: 'R$ 1.950',
-      tempo: 1, // horas atrás
+      tempo: 1,
     },
     {
       id: 2,
@@ -54,58 +54,57 @@ export default function ProdutosRecentes() {
       precoAntigo: 'R$ 2.799',
       tempo: 5,
     },
-
     {
       id: 5,
       loja: 'Casas Bahia',
       imagemLoja: require('../assets/bemol-icon.png'),
       imagemProduto: require('../assets/freezer.png'),
-      nome: 'Geladeira Frost Free Brastemp Duplex 375L – Branco',
-      preco: 'R$ 2.199',
-      precoAntigo: 'R$ 2.799',
-      tempo: 5,
+      nome: 'Micro-ondas Electrolux 34L Branco',
+      preco: 'R$ 599',
+      precoAntigo: 'R$ 799',
+      tempo: 6,
     },
-
     {
       id: 6,
-      loja: 'Casas Bahia',
+      loja: 'Americanas',
       imagemLoja: require('../assets/bemol-icon.png'),
       imagemProduto: require('../assets/freezer.png'),
-      nome: 'Geladeira Frost Free Brastemp Duplex 375L – Branco',
-      preco: 'R$ 2.199',
-      precoAntigo: 'R$ 2.799',
-      tempo: 5,
+      nome: 'Liquidificador Arno Power Mix 800W 5 Velocidades',
+      preco: 'R$ 189',
+      precoAntigo: 'R$ 249',
+      tempo: 7,
     },
-
     {
       id: 7,
-      loja: 'Casas Bahia',
+      loja: 'Carrefour',
       imagemLoja: require('../assets/bemol-icon.png'),
       imagemProduto: require('../assets/freezer.png'),
-      nome: 'Geladeira Frost Free Brastemp Duplex 375L – Branco',
-      preco: 'R$ 2.199',
-      precoAntigo: 'R$ 2.799',
-      tempo: 5,
+      nome: 'Fogão 4 bocas Esmaltec com acendimento automático',
+      preco: 'R$ 999',
+      precoAntigo: 'R$ 1.299',
+      tempo: 8,
     },
-
     {
       id: 8,
-      loja: 'Casas Bahia',
+      loja: 'Ponto Frio',
       imagemLoja: require('../assets/bemol-icon.png'),
       imagemProduto: require('../assets/freezer.png'),
-      nome: 'Geladeira Frost Free Brastemp Duplex 375L – Branco',
+      nome: 'Ar Condicionado Split 9000 BTUs Inverter LG Dual Inverter',
       preco: 'R$ 2.199',
-      precoAntigo: 'R$ 2.799',
-      tempo: 5,
+      precoAntigo: 'R$ 2.899',
+      tempo: 9,
     },
   ];
 
-  // Ordena os produtos conforme o filtro selecionado
+  // 🔹 Ordena os produtos conforme o filtro selecionado
   const produtosOrdenados = [...produtos].sort((a, b) =>
     ordenacao === 'recente' ? a.tempo - b.tempo : b.tempo - a.tempo
   );
 
-  // Alterna entre recente / antigo
+  // 🔹 Corta a lista de acordo com o limite visível
+  const produtosVisiveis = produtosOrdenados.slice(0, visibleCount);
+
+  // 🔹 Alterna entre recente / antigo
   const alternarOrdenacao = () => {
     setOrdenacao((prev) => (prev === 'recente' ? 'antigo' : 'recente'));
   };
@@ -130,7 +129,7 @@ export default function ProdutosRecentes() {
 
       {/* -------------------- LISTA DE PRODUTOS -------------------- */}
       <ScrollView showsVerticalScrollIndicator={false}>
-        {produtosOrdenados.map((item) => (
+        {produtosVisiveis.map((item) => (
           <View key={item.id} style={styles.productCard}>
             <View style={styles.productHeader}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>

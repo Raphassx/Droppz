@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
+// 📁 src/pages/Home/Inicio.tsx
+import React, { useState, useRef } from 'react';
 import {
   View,
   StyleSheet,
@@ -6,8 +7,6 @@ import {
   SafeAreaView,
   Text,
   TouchableOpacity,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
 } from 'react-native';
 import StoryHome from './StoryHome';
 import ProdutosRecentes from './ProdutosRecentes';
@@ -18,42 +17,27 @@ import { Ionicons } from '@expo/vector-icons';
 
 export default function Inicio() {
   const [showMoreOffers, setShowMoreOffers] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(6);
   const scrollRef = useRef<ScrollView>(null);
-  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
 
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+  const handleScroll = (event: any) => {
     const offsetY = event.nativeEvent.contentOffset.y;
     setShowMoreOffers(offsetY > 600);
-
-    // 🔹 reseta o temporizador se o usuário ainda estiver rolando
-    if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
-
-    // 🔹 inicia um novo temporizador após o usuário parar de rolar
-    scrollTimeout.current = setTimeout(() => {
-      if (offsetY > 600 && scrollRef.current) {
-        scrollRef.current.scrollTo({
-          y: offsetY + 300, // rola mais 300px
-          animated: true,
-        });
-      }
-    }, 4000); // ⏱️ tempo parado antes do auto-scroll (4s)
   };
-
-  // 🔹 garante que o timeout seja limpo ao desmontar
-  useEffect(() => {
-    return () => {
-      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
-    };
-  }, []);
 
   const handleMoreOffersPress = () => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({
-        y: 1000,
-        animated: true,
-      });
+    if (visibleCount < 8) {
+      // 🔹 Carrega +6 produtos
+      setVisibleCount((prev) => prev + 6);
+      scrollRef.current?.scrollToEnd({ animated: true });
+    } else {
+      // 🔹 Volta ao topo se já exibiu todos
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+      setVisibleCount(6);
     }
   };
+
+  const isAtEnd = visibleCount >= 8;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -69,23 +53,31 @@ export default function Inicio() {
         >
           <StoryHome />
           <BannerDestaques />
-          <ProdutosRecentes />
+          <ProdutosRecentes visibleCount={visibleCount} />
         </ScrollView>
 
-        {/* 🔹 Barra flutuante (fixa e clicável) */}
         {showMoreOffers && (
           <TouchableOpacity
             style={styles.moreOffersContainer}
             onPress={handleMoreOffersPress}
-            activeOpacity={0.8}
+            activeOpacity={0.85}
           >
-            <Ionicons name="arrow-down" size={16} color="#000" />
-            <Text style={styles.moreOffersText}>Swipe to see more offers</Text>
-            <Ionicons name="arrow-down" size={16} color="#000" />
+            <Ionicons
+              name={isAtEnd ? 'arrow-up' : 'arrow-down'}
+              size={16}
+              color="#000"
+            />
+            <Text style={styles.moreOffersText}>
+              {isAtEnd ? 'Return to the beginning' : 'Swipe to see more offers'}
+            </Text>
+            <Ionicons
+              name={isAtEnd ? 'arrow-up' : 'arrow-down'}
+              size={16}
+              color="#000"
+            />
           </TouchableOpacity>
         )}
 
-        {/* 🔹 Menu inferior fixo */}
         <View style={styles.menuContainer}>
           <MenuBottom />
         </View>
