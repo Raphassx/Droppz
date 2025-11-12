@@ -1,10 +1,36 @@
-import React from 'react';
-import { View, Text, StyleSheet, Image, TouchableOpacity, ImageBackground } from 'react-native';
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  ImageBackground,
+  ScrollView,
+  Dimensions,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 
+const { width } = Dimensions.get('window');
+
 export default function Login() {
   const navigation = useNavigation<any>();
+  const [activeBanner, setActiveBanner] = useState(0);
+
+  const banners = [
+    require('../assets/DroppzProdutosFlyer2.png'),
+    require('../assets/DroppzProdutosFlyer2.png'), // mesmo caminho (você pode mudar depois)
+  ];
+
+  const handleScroll = (event: any) => {
+    const slide = Math.ceil(
+      event.nativeEvent.contentOffset.x / event.nativeEvent.layoutMeasurement.width
+    );
+    if (slide !== activeBanner) {
+      setActiveBanner(slide);
+    }
+  };
 
   return (
     <ImageBackground
@@ -13,14 +39,37 @@ export default function Login() {
       resizeMode="cover"
     >
       <View style={styles.container}>
-
-        {/* Banner central */}
+        {/* Carrossel de banners */}
         <View style={styles.bannerContainer}>
-          <Image
-            source={require('../assets/DroppzProdutosFlyer.png')}
-            style={styles.banner}
-            resizeMode="contain"
-          />
+          <ScrollView
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}
+          >
+            {banners.map((img, index) => (
+              <Image
+                key={index}
+                source={img}
+                style={styles.banner}
+                resizeMode="contain"
+              />
+            ))}
+          </ScrollView>
+
+          {/* Indicadores (bolinhas) */}
+          <View style={styles.dotContainer}>
+            {banners.map((_, index) => (
+              <Ionicons
+                key={index}
+                name={activeBanner === index ? 'ellipse' : 'ellipse-outline'}
+                size={11}
+                color="#00D8B6"
+                style={{ marginHorizontal: 4,marginBottom:10,paddingBottom:10 }}
+              />
+            ))}
+          </View>
         </View>
 
         {/* Botão Logar */}
@@ -33,7 +82,7 @@ export default function Login() {
 
         {/* Link Criar acesso com ícone circular */}
         <TouchableOpacity style={styles.linkContainer}>
-          <Text style={styles.linkText}>Create access  </Text>
+          <Text style={styles.linkText}>Register Later  </Text>
           <View style={styles.iconCircle}>
             <Ionicons name="arrow-forward" size={20} color="#fff" />
           </View>
@@ -51,9 +100,9 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingHorizontal: 30,
+    paddingHorizontal: 2,
     justifyContent: 'flex-end',
-    backgroundColor: 'rgba(255, 255, 255, 0.0)', // transparente para ver o fundo
+    backgroundColor: 'rgba(255, 255, 255, 0.0)',
   },
   bannerContainer: {
     flex: 1,
@@ -61,12 +110,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   banner: {
-    width: '100%',
-    
+    width: width, // largura do banner conforme tela
+    height: '93%',
+    top:45,
+   
+  },
+  dotContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 20,
   },
   button: {
     width: '100%',
-    backgroundColor: '#111',
+    backgroundColor: '#1e232c',
     paddingVertical: 18,
     borderRadius: 10,
     marginBottom: 15,
@@ -81,7 +137,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 40, // espaçamento da parte inferior
+    marginBottom: 40,
   },
   linkText: {
     color: '#00D8B6',
