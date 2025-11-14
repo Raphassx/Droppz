@@ -4,8 +4,58 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-
 const { width } = Dimensions.get("window"); // largura da tela
+
+function ProductExtraSection() {
+  return (
+    <View style={extraStyles.container}>
+
+      {/* Linha de botões */}
+      <View style={extraStyles.iconButtonsRow}>
+        <TouchableOpacity style={extraStyles.iconButton}>
+          <Ionicons name="flag-outline" size={22} color="#555" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={extraStyles.iconButtonRow}>
+          <Ionicons name="thumbs-up-outline" size={22} color="#555" />
+          <Text style={extraStyles.iconText}>2154</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={extraStyles.iconButton}>
+          <Ionicons name="thumbs-down-outline" size={22} color="#555" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={extraStyles.iconButton}>
+          <Ionicons name="logo-whatsapp" size={22} color="#2ecc71" />
+        </TouchableOpacity>
+      </View>
+
+      {/* Texto informativo */}
+      <Text style={extraStyles.infoText}>
+        The price may vary depending on the store's availability.
+      </Text>
+
+      {/* Barra inferior de navegação */}
+      <View style={extraStyles.tabBar}>
+        <TouchableOpacity style={[extraStyles.tabItem, extraStyles.tabActive]}>
+          <Ionicons name="information-circle-outline" size={18} color="#ff2d2d" />
+          <Text style={[extraStyles.tabText, extraStyles.tabTextActive]}>About</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={extraStyles.tabItem}>
+          <Ionicons name="stats-chart-outline" size={18} color="#999" />
+          <Text style={extraStyles.tabText}>Statistics</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={extraStyles.tabItem}>
+          <Ionicons name="paper-plane-outline" size={18} color="#999" />
+          <Text style={extraStyles.tabText}>Related Offers</Text>
+        </TouchableOpacity>
+      </View>
+
+    </View>
+  );
+}
 
 export default function Produto() {
   const route = useRoute();
@@ -102,19 +152,19 @@ export default function Produto() {
           </ScrollView>
 
           {/* Botão de favoritar */}
-        <TouchableOpacity
-  style={[
-    styles.heartBtn,
-    favorito && { backgroundColor: '#ff2d2d', borderColor: '#ff2d2d' },
-  ]}
-  onPress={() => setFavorito(!favorito)}
->
-  <Ionicons
-    name="heart"
-    size={18}
-    color={favorito ? "#fff" : "#999"}
-  />
-</TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.heartBtn,
+              favorito && { backgroundColor: '#ff2d2d', borderColor: '#ff2d2d' },
+            ]}
+            onPress={() => setFavorito(!favorito)}
+          >
+            <Ionicons
+              name="heart"
+              size={18}
+              color={favorito ? "#fff" : "#999"}
+            />
+          </TouchableOpacity>
 
           <View style={styles.pageIndicator}>
             <Text style={styles.pageText}>{currentIndex + 1}/3</Text>
@@ -126,21 +176,20 @@ export default function Produto() {
           <Text style={styles.lowestText}> Lowest price in the last 90 days!</Text>
         </View>
 
-      <View style={styles.progressBarContainer}>
-  <LinearGradient
-    colors={['#ff6700', '#3b82f6', '#20c997']} // laranja → azul → verde
-    start={{ x: 0, y: 0 }}
-    end={{ x: 1, y: 0 }}
-    style={styles.progressFill}
-  />
+        <View style={styles.progressBarContainer}>
+          <LinearGradient
+            colors={['#ff6700', '#3b82f6', '#20c997']} // laranja → azul → verde
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.progressFill}
+          />
 
-  {/* Bolinha indicando o progresso */}
-  <View style={[
-    styles.progressThumb, 
-    { left: `${progress * 100}%` } 
-  ]} />
-</View>
-
+          {/* Bolinha indicando o progresso */}
+          <View style={[
+            styles.progressThumb, 
+            { left: `${progress * 100}%` } 
+          ]} />
+        </View>
 
         <Text style={styles.title}>{produto.title}</Text>
 
@@ -155,6 +204,9 @@ export default function Produto() {
         <TouchableOpacity style={styles.btn}>
           <Text style={styles.btnText}>Get Promotion</Text>
         </TouchableOpacity>
+
+        {/* INSERÇÃO DO COMPONENTE EXTRA AQUI */}
+        <ProductExtraSection />
 
       </View>
     </View>
@@ -245,7 +297,6 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
 
-
   pageIndicator: {
     position: 'absolute',
     bottom: 10,
@@ -305,48 +356,117 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontSize: 16,
   },
+
   heartBtn: {
-  position: 'absolute',
-  top: 15,
-  right: 15,
-  backgroundColor: '#fff', // fundo padrão
-  borderRadius: 20,
-  padding: 6,
-  borderWidth: 1,
-  borderColor: '#ccc', // borda cinza padrão
-  justifyContent: 'center',
-  alignItems: 'center',
-},
+    position: 'absolute',
+    top: 15,
+    right: 15,
+    backgroundColor: '#fff', // fundo padrão
+    borderRadius: 20,
+    padding: 6,
+    borderWidth: 1,
+    borderColor: '#ccc', // borda cinza padrão
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 
+  progressBarContainer: {
+    height: 10,
+    width: '90%',
+    backgroundColor: '#e2e8f0',
+    borderRadius: 5,
+    overflow: 'hidden',
+    alignSelf: 'center',
+    marginTop: 8,
+    position: 'relative', // necessário para a bolinha
+  },
 
-progressBarContainer: {
-  height: 10,
-  width: '90%',
-  backgroundColor: '#e2e8f0',
-  borderRadius: 5,
-  overflow: 'hidden',
-  alignSelf: 'center',
-  marginTop: 8,
-  position: 'relative', // necessário para a bolinha
-},
+  progressFill: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 5,
+  },
 
-progressFill: {
-  width: '100%',
-  height: '100%',
-  borderRadius: 5,
-},
+  progressThumb: {
+    position: 'absolute',
+    top: -2, 
+    width: 13,
+    height: 13,
+    borderRadius: 8.5,
+    backgroundColor: '#fff', 
+    borderWidth: 2,
+    borderColor: '#ff2d2d', 
+    transform: [{ translateX: -8.5 }], 
+  },
+});
 
-progressThumb: {
-  position: 'absolute',
-  top: -2, 
-  width: 13,
-  height: 13,
-  borderRadius: 8.5,
-  backgroundColor: '#fff', 
-  borderWidth: 2,
-  borderColor: '#ff2d2d', 
-  transform: [{ translateX: -8.5 }], 
-  
-},
+const extraStyles = StyleSheet.create({
+  container: {
+    marginTop: 15,
+    paddingHorizontal: 15,
+  },
 
+  iconButtonsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+
+  iconButton: {
+    padding: 6,
+  },
+
+  iconButtonRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 6,
+  },
+
+  iconText: {
+    marginLeft: 6,
+    fontWeight: '600',
+    fontSize: 14,
+    color: '#555',
+  },
+
+  infoText: {
+    fontSize: 11,
+    color: '#999',
+    textAlign: 'center',
+    marginBottom: 15,
+  },
+
+  tabBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: '#f9f9f9',
+    borderRadius: 12,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderColor: '#eee',
+  },
+
+  tabItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  tabText: {
+    fontSize: 13,
+    color: '#999',
+    marginLeft: 5,
+  },
+
+  tabActive: {
+    backgroundColor: '#fff0f0',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+
+  tabTextActive: {
+    color: '#ff2d2d',
+    fontWeight: '700',
+  },
 });
