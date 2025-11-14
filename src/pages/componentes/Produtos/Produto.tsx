@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 
@@ -8,14 +8,24 @@ export default function Produto() {
   const navigation = useNavigation();
   const { produto } = route.params as any;
 
+  const [currentIndex, setCurrentIndex] = React.useState(0);
+
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff',paddingTop:35 }}>
+    <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: 35 }}>
 
       {/* 🔵 TOPO (NOVO) */}
       <View style={styles.topHeader}>
         {/* Botão voltar */}
-       <TouchableOpacity onPress={() => navigation.goBack()} style={{   borderRadius: 10,
-          backgroundColor: '#ffffffff', padding:8, borderColor:'#eee', borderWidth:1}}>
+        <TouchableOpacity
+          onPress={() => navigation.goBack()}
+          style={{
+            borderRadius: 10,
+            backgroundColor: '#ffffff',
+            padding: 8,
+            borderColor: '#eee',
+            borderWidth: 1
+          }}
+        >
           <Ionicons name="chevron-back" size={26} color="#222" />
         </TouchableOpacity>
 
@@ -48,9 +58,10 @@ export default function Produto() {
         </View>
       </View>
 
-      {/* 🔻 CONTEÚDO JÁ EXISTENTE DO SEU CARD */}
+      {/* 🔻 CARD PRINCIPAL */}
       <View style={styles.card}>
 
+        {/* Header loja */}
         <View style={styles.headerRow}>
           <Ionicons name="pricetag-outline" size={16} color="#3b82f6" />
 
@@ -62,19 +73,37 @@ export default function Produto() {
           <Text style={styles.categoryRight}>{produto.category}</Text>
         </View>
 
-        {/* Imagem */}
+        {/* 🎠 Carrossel de Imagens */}
         <View style={styles.imageWrapper}>
-          <Image
-            style={styles.productImage}
-            source={require('../../assets/geladeiraDroppz.png')}
-          />
+          <ScrollView
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            onScroll={(e) => {
+              const width = e.nativeEvent.layoutMeasurement.width;
+              const scrollX = e.nativeEvent.contentOffset.x;
+              const index = Math.round(scrollX / width);
+              setCurrentIndex(index);
+            }}
+            scrollEventThrottle={16}
+          >
+            <Image
+              style={styles.productImage}
+              source={require('../../assets/geladeiraDroppz.png')}
+            />
+
+            <Image
+              style={styles.productImage}
+              source={require('../../assets/geladeiraDroppzAtras.png')}
+            />
+          </ScrollView>
 
           <TouchableOpacity style={styles.heartBtn}>
             <Ionicons name="heart-outline" size={22} color="#999" />
           </TouchableOpacity>
 
           <View style={styles.pageIndicator}>
-            <Text style={styles.pageText}>1/6</Text>
+            <Text style={styles.pageText}>{currentIndex + 1}/2</Text>
           </View>
         </View>
 
@@ -123,32 +152,37 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
     marginBottom: 5,
-    
   },
+
   headerCenter: {
     flexDirection: 'row',
     alignItems: 'center',
   },
+
   storeLogo: {
     width: 32,
     height: 32,
     borderRadius: 16,
     resizeMode: 'contain',
   },
+
   promoLabel: {
     fontSize: 11,
     color: '#888',
   },
+
   storeName: {
     fontSize: 14,
     fontWeight: '600',
     color: '#222',
   },
+
   timeText: {
     fontSize: 13,
     color: '#555',
   },
 
+  /* CARD */
   card: {
     backgroundColor: '#fff',
     paddingBottom: 20,
@@ -163,26 +197,29 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingTop: 10,
   },
+
   headerInfo: { flexDirection: 'row', marginLeft: 5 },
+
   store: { fontSize: 13, fontWeight: '600' },
+
   time: { fontSize: 12, color: '#555' },
+
   categoryRight: {
     marginLeft: 'auto',
     fontSize: 12,
     color: '#777',
   },
 
+  /* 🎠 Carrossel */
   imageWrapper: {
     marginTop: 10,
     width: '100%',
     height: 260,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
 
   productImage: {
-    width: '90%',
-    height: '90%',
+    width: '100%',
+    height: '100%',
     resizeMode: 'contain',
   },
 
@@ -213,6 +250,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     marginTop: 10,
   },
+
   lowestText: { fontSize: 13, color: '#555' },
 
   progressBarContainer: {
@@ -244,7 +282,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     marginTop: 5,
   },
+
   price: { fontSize: 22, fontWeight: 'bold', color: 'red' },
+
   oldPrice: {
     marginLeft: 10,
     fontSize: 16,
@@ -260,6 +300,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginTop: 10,
   },
+
   btnText: {
     textAlign: 'center',
     color: '#fff',
