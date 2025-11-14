@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import StoryHome from './StoryHome';
 import ProdutosRecentes from './ProdutosRecentes';
+import ProdutosRecentes2 from './ProdutosRecentes2';
 import MenuBottom from './MenuBottom';
 import TopoHome from './TopoHome';
 import BannerDestaques from './BannerDestaques';
@@ -21,6 +22,8 @@ export default function Inicio() {
   const [visibleCount, setVisibleCount] = useState(6);
   const scrollRef = useRef<ScrollView>(null);
 
+  const [activeMenu, setActiveMenu] = useState('alerts');
+
   const handleScroll = (event: any) => {
     const offsetY = event.nativeEvent.contentOffset.y;
     setShowMoreOffers(offsetY > 600);
@@ -28,16 +31,14 @@ export default function Inicio() {
 
   const handleMoreOffersPress = () => {
     if (visibleCount < 8) {
-      // 🔹 Carrega +6 produtos
       setVisibleCount((prev) => prev + 6);
       scrollRef.current?.scrollToEnd({ animated: true });
     } else {
-      // 🔹 Volta ao topo se já exibiu todos
       scrollRef.current?.scrollTo({ y: 0, animated: true });
       setVisibleCount(6);
     }
   };
-const [activeMenu, setActiveMenu] = useState('alerts');
+
   const isAtEnd = visibleCount >= 8;
 
   return (
@@ -53,13 +54,37 @@ const [activeMenu, setActiveMenu] = useState('alerts');
           scrollEventThrottle={16}
         >
           <MenuProdutosPrincipal
-  activeMenu={activeMenu}
-  setActiveMenu={setActiveMenu}
-/>
+            activeMenu={activeMenu}
+            setActiveMenu={(menu) => {
+              setActiveMenu(menu);
+              scrollRef.current?.scrollTo({ y: 0, animated: true });
+            }}
+          />
 
           <StoryHome />
           <BannerDestaques />
-          <ProdutosRecentes visibleCount={visibleCount} />
+
+          {/* 🔥 RENDERIZAÇÃO CONDICIONAL */}
+          {activeMenu === 'alerts' && (
+            <ProdutosRecentes visibleCount={visibleCount} />
+          )}
+
+          {activeMenu === 'hots' && (
+            <ProdutosRecentes2 visibleCount={visibleCount} />
+          )}
+
+          {/* 🔹 Outros menus */}
+          {activeMenu === 'news' && (
+            <Text style={{ marginLeft: 15 }}>News section coming soon...</Text>
+          )}
+
+          {activeMenu === 'lowprice' && (
+            <Text style={{ marginLeft: 15 }}>Lower prices coming soon...</Text>
+          )}
+
+          {activeMenu === 'liked' && (
+            <Text style={{ marginLeft: 15 }}>Most liked items coming soon...</Text>
+          )}
         </ScrollView>
 
         {showMoreOffers && (

@@ -29,28 +29,33 @@ export default function MenuProdutosPrincipal({ activeMenu, setActiveMenu }: Pro
 
   return (
     <View style={styles.menuRow}>
-      {menuKeys.map((key) => (
-        <TouchableOpacity
-          key={key}
-          style={styles.menuItemRow}
-          onPress={() => setActiveMenu(key)}
-        >
-          <Ionicons
-            name={iconMap[key]}
-            size={14}
-            color={activeMenu === key ? 'red' : '#999'}
-          />
+      {menuKeys.map((key) => {
+        const isActive = activeMenu === key;
 
-          <Text
-            style={[
-              styles.menuItem,
-              activeMenu === key ? styles.menuItemActive : styles.menuItemGray,
-            ]}
+        return (
+          <TouchableOpacity
+            key={key}
+            style={styles.menuItemRow}
+            onPress={() => setActiveMenu(key)}
+            activeOpacity={0.6}
           >
-            {' '}{labelMap[key]}
-          </Text>
-        </TouchableOpacity>
-      ))}
+            <Ionicons
+              name={iconMap[key]}
+              size={14}
+              color={isActive ? 'red' : '#999'}
+            />
+
+            <Text
+              style={[
+                styles.menuItem,
+                isActive ? styles.menuItemActive : styles.menuItemGray,
+              ]}
+            >
+              {' '}{labelMap[key]}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
     </View>
   );
 }
@@ -62,8 +67,18 @@ const styles = StyleSheet.create({
     marginTop: 15,
     paddingHorizontal: 15,
   },
-  menuItem: { fontSize: 13 },
-  menuItemGray: { color: '#777' },
-  menuItemActive: { color: 'red', fontWeight: '700' },
-  menuItemRow: { flexDirection: 'row', alignItems: 'center' },
+  menuItem: {
+    fontSize: 13,
+  },
+  menuItemGray: {
+    color: '#777',
+  },
+  menuItemActive: {
+    color: 'red',
+    fontWeight: '700',
+  },
+  menuItemRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
 });
