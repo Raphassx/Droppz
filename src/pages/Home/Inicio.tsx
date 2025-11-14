@@ -13,6 +13,7 @@ import ProdutosRecentes from './ProdutosRecentes';
 import MenuBottom from './MenuBottom';
 import TopoHome from './TopoHome';
 import BannerDestaques from './BannerDestaques';
+import MenuProdutosPrincipal from './MenuProdutosPrincipal';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function Inicio() {
@@ -36,7 +37,7 @@ export default function Inicio() {
       setVisibleCount(6);
     }
   };
-
+const [activeMenu, setActiveMenu] = useState('alerts');
   const isAtEnd = visibleCount >= 8;
 
   return (
@@ -51,6 +52,11 @@ export default function Inicio() {
           onScroll={handleScroll}
           scrollEventThrottle={16}
         >
+          <MenuProdutosPrincipal
+  activeMenu={activeMenu}
+  setActiveMenu={setActiveMenu}
+/>
+
           <StoryHome />
           <BannerDestaques />
           <ProdutosRecentes visibleCount={visibleCount} />

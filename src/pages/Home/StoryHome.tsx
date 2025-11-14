@@ -13,9 +13,6 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-// IMPORT DO NOVO MENU
-import MenuProdutosPrincipal from './MenuProdutosPrincipal';
-
 const { width, height } = Dimensions.get('window');
 
 export default function StoryHome() {
@@ -83,12 +80,6 @@ export default function StoryHome() {
 
   return (
     <View>
-
-      {/* -------------------- MENU EXTRAÍDO -------------------- */}
-      <MenuProdutosPrincipal
-        activeMenu={activeMenu}
-        setActiveMenu={setActiveMenu}
-      />
 
       {/* -------------------- STORIES -------------------- */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.storyScroll}>
@@ -191,6 +182,7 @@ export default function StoryHome() {
 }
 
 // -------------------- ESTILOS --------------------
+// (mantidos exatamente do seu código original)
 const styles = StyleSheet.create({
   storyScroll: { marginTop: 15, paddingLeft: 10 },
   storyItem: { alignItems: 'center', marginRight: 15 },
