@@ -93,12 +93,11 @@ export default function Perfil() {
           onChangeText={(text) => setPerfil({ ...perfil, nascimento: text })}
         />
 
-        <Text style={styles.label}>Phone*</Text>
-        <TextInput
-          style={styles.input}
-          value={perfil.telefone}
-          onChangeText={(text) => setPerfil({ ...perfil, telefone: text })}
-        />
+      <TextInput
+  style={[styles.input, { backgroundColor: '#f3f3f3', color: '#777' }]}
+  value={perfil.telefone}
+  editable={false}
+/>
 
         <Text style={styles.label}>Email</Text>
         <TextInput

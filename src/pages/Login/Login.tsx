@@ -79,14 +79,16 @@ export default function Login() {
         >
           <Text style={styles.buttonText}>Log in</Text>
         </TouchableOpacity>
-
-        {/* Link Criar acesso com ícone circular */}
-        <TouchableOpacity style={styles.linkContainer}>
-          <Text style={styles.linkText}>Register Later  </Text>
-          <View style={styles.iconCircle}>
-            <Ionicons name="arrow-forward" size={20} color="#fff" />
-          </View>
-        </TouchableOpacity>
+{/* Link Criar acesso com ícone circular */}
+<TouchableOpacity
+  style={styles.linkContainer}
+  onPress={() => navigation.navigate('Inicio')} // 👈 Adiciona navegação
+>
+  <Text style={styles.linkText}>Register Later</Text>
+  <View style={styles.iconCircle}>
+    <Ionicons name="arrow-forward" size={20} color="#fff" />
+  </View>
+</TouchableOpacity>
       </View>
     </ImageBackground>
   );
