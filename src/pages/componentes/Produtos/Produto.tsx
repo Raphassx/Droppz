@@ -1,7 +1,9 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
+
+const { width } = Dimensions.get("window"); // largura da tela
 
 export default function Produto() {
   const route = useRoute();
@@ -80,16 +82,20 @@ export default function Produto() {
             pagingEnabled
             showsHorizontalScrollIndicator={false}
             onScroll={(e) => {
-              const width = e.nativeEvent.layoutMeasurement.width;
               const scrollX = e.nativeEvent.contentOffset.x;
               const index = Math.round(scrollX / width);
               setCurrentIndex(index);
             }}
             scrollEventThrottle={16}
+            style={{ width }}
           >
             <Image
               style={styles.productImage}
               source={require('../../assets/geladeiraDroppz.png')}
+            />
+             <Image
+              style={styles.productImage}
+              source={require('../../assets/geladeiraDroppzDentro.png')}
             />
 
             <Image
@@ -213,14 +219,14 @@ const styles = StyleSheet.create({
   /* 🎠 Carrossel */
   imageWrapper: {
     marginTop: 10,
-    width: '100%',
-    height: 260,
+    width: width,       // largura da tela
+    height: 260,        // altura fixa
   },
 
   productImage: {
-    width: '100%',
-    height: '100%',
-    resizeMode: 'contain',
+    width: width,       // largura da tela
+    height: "100%",
+    resizeMode: "contain",
   },
 
   heartBtn: {
