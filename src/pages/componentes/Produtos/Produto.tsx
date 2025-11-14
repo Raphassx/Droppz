@@ -11,13 +11,13 @@ export default function Produto() {
   const { produto } = route.params as any;
 
   const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [favorito, setFavorito] = React.useState(false); // estado do coração
 
   return (
     <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: 35 }}>
 
       {/* 🔵 TOPO (NOVO) */}
       <View style={styles.topHeader}>
-        {/* Botão voltar */}
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={{
@@ -31,16 +31,13 @@ export default function Produto() {
           <Ionicons name="chevron-back" size={26} color="#222" />
         </TouchableOpacity>
 
-        {/* Loja + promoção */}
         <View style={styles.headerCenter}>
           <Image
             source={require('../../assets/bemol-icon.png')}
             style={styles.storeLogo}
           />
-
           <View style={{ marginLeft: 8 }}>
             <Text style={styles.promoLabel}>Store promotion</Text>
-
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={styles.storeName}>{produto.store}</Text>
               <Ionicons
@@ -53,7 +50,6 @@ export default function Produto() {
           </View>
         </View>
 
-        {/* Tempo */}
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Ionicons name="time-outline" size={18} color="#555" />
           <Text style={styles.timeText}> 4 min</Text>
@@ -63,19 +59,15 @@ export default function Produto() {
       {/* 🔻 CARD PRINCIPAL */}
       <View style={styles.card}>
 
-        {/* Header loja */}
         <View style={styles.headerRow}>
-        
-
           <View style={styles.headerInfo}>
             <Text style={styles.store}>Portable electrics</Text>
-          
           </View>
 
           <Text style={styles.categoryRight}>
             <Ionicons name="trending-down-outline" size={18} color="#000000ff" />
-            
-            Lowest price</Text>
+            Lowest price
+          </Text>
         </View>
 
         {/* 🎠 Carrossel de Imagens */}
@@ -90,47 +82,52 @@ export default function Produto() {
               setCurrentIndex(index);
             }}
             scrollEventThrottle={16}
-            style={{ width }}
           >
             <Image
               style={styles.productImage}
               source={require('../../assets/geladeiraDroppz.png')}
             />
-             <Image
+            <Image
               style={styles.productImage}
               source={require('../../assets/geladeiraDroppzDentro.png')}
             />
-
             <Image
               style={styles.productImage}
               source={require('../../assets/geladeiraDroppzAtras.png')}
             />
           </ScrollView>
 
-          <TouchableOpacity style={styles.heartBtn}>
-            <Ionicons name="heart-outline" size={22} color="#999" />
-          </TouchableOpacity>
+          {/* Botão de favoritar */}
+        <TouchableOpacity
+  style={[
+    styles.heartBtn,
+    favorito && { backgroundColor: '#ff2d2d', borderColor: '#ff2d2d' },
+  ]}
+  onPress={() => setFavorito(!favorito)}
+>
+  <Ionicons
+    name="heart"
+    size={22}
+    color={favorito ? "#fff" : "#999"}
+  />
+</TouchableOpacity>
 
           <View style={styles.pageIndicator}>
-            <Text style={styles.pageText}>{currentIndex + 1}/2</Text>
+            <Text style={styles.pageText}>{currentIndex + 1}/3</Text>
           </View>
         </View>
 
-        {/* Lowest Price */}
         <View style={styles.lowestRow}>
           <Ionicons name="trending-down-outline" size={18} color="#20c997" />
           <Text style={styles.lowestText}> Lowest price in the last 90 days!</Text>
         </View>
 
-        {/* Barra de progresso */}
         <View style={styles.progressBarContainer}>
           <View style={styles.progressFill} />
         </View>
 
-        {/* Nome */}
         <Text style={styles.title}>{produto.title}</Text>
 
-        {/* Preços */}
         <View style={styles.pricesRow}>
           <Text style={styles.price}>R$ {produto.price.toFixed(3)}</Text>
 
@@ -139,7 +136,6 @@ export default function Produto() {
           )}
         </View>
 
-        {/* Botão */}
         <TouchableOpacity style={styles.btn}>
           <Text style={styles.btnText}>Get Promotion</Text>
         </TouchableOpacity>
@@ -148,6 +144,7 @@ export default function Produto() {
     </View>
   );
 }
+
 
 const styles = StyleSheet.create({
   /* 🔵 TOPO NOVO */
@@ -232,14 +229,6 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
 
-  heartBtn: {
-    position: 'absolute',
-    top: 15,
-    right: 15,
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 4,
-  },
 
   pageIndicator: {
     position: 'absolute',
@@ -316,4 +305,16 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontSize: 16,
   },
+  heartBtn: {
+  position: 'absolute',
+  top: 15,
+  right: 15,
+  backgroundColor: '#fff', // fundo padrão
+  borderRadius: 20,
+  padding: 6,
+  borderWidth: 1,
+  borderColor: '#ccc', // borda cinza padrão
+  justifyContent: 'center',
+  alignItems: 'center',
+},
 });
