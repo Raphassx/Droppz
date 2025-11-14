@@ -13,6 +13,9 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+// IMPORT DO NOVO MENU
+import MenuProdutosPrincipal from './MenuProdutosPrincipal';
+
 const { width, height } = Dimensions.get('window');
 
 export default function StoryHome() {
@@ -80,47 +83,12 @@ export default function StoryHome() {
 
   return (
     <View>
-      {/* -------------------- MENU -------------------- */}
-      <View style={styles.menuRow}>
-        {Object.keys(storiesByCategory).map((key) => {
-          const labelMap: Record<string, string> = {
-            alerts: 'My Alerts',
-            hots: 'Hots',
-            news: 'News',
-            lowprice: 'Lowest Price',
-            liked: 'Most Liked',
-          };
-          const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
-            alerts: 'flag',
-            hots: 'flame',
-            news: 'alert-circle',
-            lowprice: 'pricetag-outline',
-            liked: 'heart-outline',
-          };
 
-          return (
-            <TouchableOpacity
-              key={key}
-              style={styles.menuItemRow}
-              onPress={() => setActiveMenu(key)}
-            >
-              <Ionicons
-                name={iconMap[key]}
-                size={14}
-                color={activeMenu === key ? 'red' : '#999'}
-              />
-              <Text
-                style={[
-                  styles.menuItem,
-                  activeMenu === key ? styles.menuItemActive : styles.menuItemGray,
-                ]}
-              >
-                {' '}{labelMap[key]}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
+      {/* -------------------- MENU EXTRAÍDO -------------------- */}
+      <MenuProdutosPrincipal
+        activeMenu={activeMenu}
+        setActiveMenu={setActiveMenu}
+      />
 
       {/* -------------------- STORIES -------------------- */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.storyScroll}>
@@ -154,6 +122,7 @@ export default function StoryHome() {
       <Modal visible={currentStory !== null} transparent animationType="fade" onRequestClose={handleClose}>
         {currentStory && (
           <View style={styles.fullscreen}>
+
             {/* Barra de progresso */}
             <View style={styles.progressContainer}>
               {stories.map((_, i) => (
@@ -178,7 +147,7 @@ export default function StoryHome() {
               ))}
             </View>
 
-            {/* Cabeçalho com ícone e nome do story */}
+            {/* Cabeçalho */}
             <View style={styles.storyHeader}>
               <View style={styles.headerLeft}>
                 <Image source={bemolIcon} style={styles.profileIcon} />
@@ -196,7 +165,7 @@ export default function StoryHome() {
               resizeMode="cover"
             />
 
-            {/* Toques laterais (⬅️ voltar / ➡️ avançar) */}
+            {/* Toques laterais */}
             <View style={styles.touchZones}>
               <TouchableOpacity
                 style={styles.touchLeft}
@@ -213,6 +182,7 @@ export default function StoryHome() {
                 onPress={handleNextStory}
               />
             </View>
+
           </View>
         )}
       </Modal>
@@ -222,17 +192,6 @@ export default function StoryHome() {
 
 // -------------------- ESTILOS --------------------
 const styles = StyleSheet.create({
-  menuRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 15,
-    paddingHorizontal: 15,
-  },
-  menuItem: { fontSize: 13 },
-  menuItemGray: { color: '#777' },
-  menuItemActive: { color: 'red', fontWeight: '700' },
-  menuItemRow: { flexDirection: 'row', alignItems: 'center' },
-
   storyScroll: { marginTop: 15, paddingLeft: 10 },
   storyItem: { alignItems: 'center', marginRight: 15 },
   storyCircle: {
@@ -261,6 +220,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
+
   storyHeader: {
     position: 'absolute',
     top: 60,
