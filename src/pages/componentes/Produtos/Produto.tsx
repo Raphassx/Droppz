@@ -107,7 +107,7 @@ export default function Produto() {
 >
   <Ionicons
     name="heart"
-    size={22}
+    size={18}
     color={favorito ? "#fff" : "#999"}
   />
 </TouchableOpacity>
