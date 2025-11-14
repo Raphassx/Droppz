@@ -123,14 +123,18 @@ export default function Perfil() {
 
       {/* BOTÕES */}
       <View style={styles.buttonsContainer}>
-        <TouchableOpacity style={styles.cancelButton}>
-          <Text style={styles.cancelText}>Cancel</Text>
-        </TouchableOpacity>
+  <TouchableOpacity 
+    style={styles.cancelButton}
+    onPress={() => navigation.goBack()}
+  >
+    <Text style={styles.cancelText}>Cancel</Text>
+  </TouchableOpacity>
 
-        <TouchableOpacity style={styles.saveButton}>
-          <Text style={styles.saveText}>Save</Text>
-        </TouchableOpacity>
-      </View>
+  <TouchableOpacity style={styles.saveButton}>
+    <Text style={styles.saveText}>Save</Text>
+  </TouchableOpacity>
+</View>
+
     </ScrollView>
   );
 }
