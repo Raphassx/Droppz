@@ -13,7 +13,9 @@ export default function Produto() {
   const { produto } = route.params as any;
 
   const [currentIndex, setCurrentIndex] = React.useState(0);
-  const [favorito, setFavorito] = React.useState(false); // estado do coração
+  const [progress, setProgress] = React.useState(0.10); 
+
+  const [favorito, setFavorito] = React.useState(false); 
 
   return (
     <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: 35 }}>
@@ -128,10 +130,17 @@ export default function Produto() {
   <LinearGradient
     colors={['#ff6700', '#3b82f6', '#20c997']} // laranja → azul → verde
     start={{ x: 0, y: 0 }}
-    end={{ x: 1, y: 0 }} // horizontal
+    end={{ x: 1, y: 0 }}
     style={styles.progressFill}
   />
+
+  {/* Bolinha indicando o progresso */}
+  <View style={[
+    styles.progressThumb, 
+    { left: `${progress * 100}%` } 
+  ]} />
 </View>
+
 
         <Text style={styles.title}>{produto.title}</Text>
 
@@ -258,10 +267,6 @@ const styles = StyleSheet.create({
 
   lowestText: { fontSize: 13, color: '#555' },
 
- 
-
- 
-
   title: {
     fontSize: 15,
     fontWeight: '600',
@@ -312,19 +317,36 @@ const styles = StyleSheet.create({
   justifyContent: 'center',
   alignItems: 'center',
 },
+
+
 progressBarContainer: {
-  height: 5,
+  height: 10,
   width: '90%',
   backgroundColor: '#e2e8f0',
   borderRadius: 5,
   overflow: 'hidden',
   alignSelf: 'center',
   marginTop: 8,
+  position: 'relative', // necessário para a bolinha
 },
 
 progressFill: {
-  width: '100%',  // preencher toda a barra
+  width: '100%',
   height: '100%',
-  borderRadius: 5, // mantém borda arredondada
+  borderRadius: 5,
 },
+
+progressThumb: {
+  position: 'absolute',
+  top: -2, 
+  width: 13,
+  height: 13,
+  borderRadius: 8.5,
+  backgroundColor: '#fff', 
+  borderWidth: 2,
+  borderColor: '#ff2d2d', 
+  transform: [{ translateX: -8.5 }], 
+  
+},
+
 });
