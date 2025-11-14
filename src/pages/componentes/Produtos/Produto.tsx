@@ -26,7 +26,7 @@ export default function Produto() {
       <View style={styles.imageWrapper}>
         <Image
           style={styles.productImage}
-          source={require('../../../assets/geladeiraDroppz.png')}
+          source={require('../../assets/geladeiraDroppz.png')}
         />
 
         <TouchableOpacity style={styles.heartBtn}>

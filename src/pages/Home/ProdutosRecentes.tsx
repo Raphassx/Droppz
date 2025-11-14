@@ -242,12 +242,23 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
                       style={{ marginLeft: 10 }}
                     />
                   </View>
-                 <TouchableOpacity
+                <TouchableOpacity
   style={styles.seeMoreButton}
-  onPress={() => navigation.navigate("Produto", { produto: item })}
+  onPress={() =>
+    navigation.navigate("Produto", {
+      produto: {
+        store: item.loja,
+        category: item.marca,
+        title: item.nome,
+        price: parseFloat(item.preco.replace(/[R$\s.]/g, "").replace(",", ".")),
+        oldPrice: parseFloat(item.precoAntigo.replace(/[R$\s.]/g, "").replace(",", ".")),
+      },
+    })
+  }
 >
   <Text style={styles.seeMoreText}>See more ›</Text>
 </TouchableOpacity>
+
                 </View>
               </View>
             </View>
