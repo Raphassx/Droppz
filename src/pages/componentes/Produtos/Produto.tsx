@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
 
   categoryRight: {
     marginLeft: 'auto',
-    fontSize: 15,
+    fontSize: 13,
     color: '#777',
   },
 
