@@ -15,10 +15,12 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import Slider from '@react-native-community/slider';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import { useNavigation } from '@react-navigation/native';
 
 export default function ProdutosRecentes({ visibleCount = 6 }) {
   const [ordenacao, setOrdenacao] = useState<'recente' | 'antigo'>('recente');
   const [modalVisible, setModalVisible] = useState(false);
+  const navigation = useNavigation<any>();
 
   // Estados do filtro modal
   const [priceRange, setPriceRange] = useState<[number, number]>([600, 2900]);
@@ -240,9 +242,12 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
                       style={{ marginLeft: 10 }}
                     />
                   </View>
-                  <TouchableOpacity style={styles.seeMoreButton}>
-                    <Text style={styles.seeMoreText}>See more ›</Text>
-                  </TouchableOpacity>
+                 <TouchableOpacity
+  style={styles.seeMoreButton}
+  onPress={() => navigation.navigate("Produto", { produto: item })}
+>
+  <Text style={styles.seeMoreText}>See more ›</Text>
+</TouchableOpacity>
                 </View>
               </View>
             </View>

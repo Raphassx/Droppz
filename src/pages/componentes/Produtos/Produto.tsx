@@ -1,0 +1,191 @@
+import React from 'react';
+import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useRoute } from '@react-navigation/native';
+
+export default function Produto() {
+  const route = useRoute();
+  const { produto } = route.params as any;
+
+  return (
+    <View style={styles.card}>
+
+      {/* Topo loja + tempo + categoria */}
+      <View style={styles.headerRow}>
+        <Ionicons name="pricetag-outline" size={16} color="#3b82f6" />
+
+        <View style={styles.headerInfo}>
+          <Text style={styles.store}>{produto.store}</Text>
+          <Text style={styles.time}> • 4 min</Text>
+        </View>
+
+        <Text style={styles.categoryRight}>{produto.category}</Text>
+      </View>
+
+      {/* Imagem do Produto */}
+      <View style={styles.imageWrapper}>
+        <Image
+          style={styles.productImage}
+          source={require('../../../assets/geladeiraDroppz.png')}
+        />
+
+        <TouchableOpacity style={styles.heartBtn}>
+          <Ionicons name="heart-outline" size={22} color="#999" />
+        </TouchableOpacity>
+
+        <View style={styles.pageIndicator}>
+          <Text style={styles.pageText}>1/6</Text>
+        </View>
+      </View>
+
+      {/* Lowest Price */}
+      <View style={styles.lowestRow}>
+        <Ionicons name="trending-down-outline" size={18} color="#20c997" />
+        <Text style={styles.lowestText}> Lowest price in the last 90 days!</Text>
+      </View>
+
+      {/* Barra de progresso */}
+      <View style={styles.progressBarContainer}>
+        <View style={styles.progressFill} />
+      </View>
+
+      {/* Nome */}
+      <Text style={styles.title}>{produto.title}</Text>
+
+      {/* Preços */}
+      <View style={styles.pricesRow}>
+        <Text style={styles.price}>R$ {produto.price.toFixed(3)}</Text>
+
+        {produto.oldPrice > 0 && (
+          <Text style={styles.oldPrice}>R$ {produto.oldPrice.toFixed(3)}</Text>
+        )}
+      </View>
+
+      {/* Botão */}
+      <TouchableOpacity style={styles.btn}>
+        <Text style={styles.btnText}>Get Promotion</Text>
+      </TouchableOpacity>
+
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: '#fff',
+    paddingBottom: 20,
+    borderRadius: 12,
+    marginVertical: 15,
+    overflow: 'hidden',
+  },
+
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    paddingTop: 10,
+  },
+  headerInfo: { flexDirection: 'row', marginLeft: 5 },
+  store: { fontSize: 13, fontWeight: '600' },
+  time: { fontSize: 12, color: '#555' },
+  categoryRight: {
+    marginLeft: 'auto',
+    fontSize: 12,
+    color: '#777',
+  },
+
+  imageWrapper: {
+    marginTop: 10,
+    width: '100%',
+    height: 260,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  productImage: {
+    width: '90%',
+    height: '90%',
+    resizeMode: 'contain',
+  },
+
+  heartBtn: {
+    position: 'absolute',
+    top: 15,
+    right: 15,
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 4,
+  },
+
+  pageIndicator: {
+    position: 'absolute',
+    bottom: 10,
+    right: 15,
+    backgroundColor: 'rgba(0,0,0,0.2)',
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+
+  pageText: { color: '#fff', fontSize: 12 },
+
+  lowestRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    marginTop: 10,
+  },
+  lowestText: { fontSize: 13, color: '#555' },
+
+  progressBarContainer: {
+    height: 5,
+    width: '90%',
+    backgroundColor: '#e2e8f0',
+    borderRadius: 5,
+    overflow: 'hidden',
+    alignSelf: 'center',
+    marginTop: 8,
+  },
+
+  progressFill: {
+    width: '65%',
+    height: '100%',
+    backgroundColor: '#ff6700',
+  },
+
+  title: {
+    fontSize: 15,
+    fontWeight: '600',
+    paddingHorizontal: 15,
+    marginTop: 10,
+  },
+
+  pricesRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    marginTop: 5,
+  },
+  price: { fontSize: 22, fontWeight: 'bold', color: 'red' },
+  oldPrice: {
+    marginLeft: 10,
+    fontSize: 16,
+    textDecorationLine: 'line-through',
+    color: '#777',
+  },
+
+  btn: {
+    backgroundColor: '#ff2d2d',
+    width: '90%',
+    alignSelf: 'center',
+    paddingVertical: 12,
+    borderRadius: 10,
+    marginTop: 10,
+  },
+  btnText: {
+    textAlign: 'center',
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 16,
+  },
+});

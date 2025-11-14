@@ -12,6 +12,7 @@ import StoryHome from './src/pages/Home/StoryHome';
 import Favoritos from './src/pages/componentes/Favoritos';
 import Notificacoes from './src/pages/componentes/Notificacoes';
 import Perfil from './src/pages/componentes/Perfil';
+import Produto from './src/pages/componentes/Produtos/Produto';
 
 const Stack = createNativeStackNavigator();
 
@@ -31,6 +32,7 @@ export default function App() {
         <Stack.Screen name="Favoritos" component={Favoritos}/>
         <Stack.Screen name="Notificacoes" component={Notificacoes} />
         <Stack.Screen name="Perfil" component={Perfil} />
+        <Stack.Screen name="Produto" component={Produto} />
       </Stack.Navigator>
     </NavigationContainer>
   );
