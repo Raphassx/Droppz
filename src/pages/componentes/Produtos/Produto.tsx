@@ -6,6 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 const { width } = Dimensions.get("window"); // largura da tela
 
+// COMPONENTE EXTRA
 function ProductExtraSection() {
   return (
     <View style={extraStyles.container}>
@@ -57,6 +58,7 @@ function ProductExtraSection() {
   );
 }
 
+// COMPONENTE PRINCIPAL
 export default function Produto() {
   const route = useRoute();
   const navigation = useNavigation();
@@ -64,23 +66,16 @@ export default function Produto() {
 
   const [currentIndex, setCurrentIndex] = React.useState(0);
   const [progress, setProgress] = React.useState(0.10); 
-
   const [favorito, setFavorito] = React.useState(false); 
 
   return (
     <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: 35 }}>
 
-      {/* 🔵 TOPO (NOVO) */}
+      {/* 🔵 TOPO */}
       <View style={styles.topHeader}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
-          style={{
-            borderRadius: 10,
-            backgroundColor: '#ffffff',
-            padding: 8,
-            borderColor: '#eee',
-            borderWidth: 1
-          }}
+          style={styles.backButton}
         >
           <Ionicons name="chevron-back" size={26} color="#222" />
         </TouchableOpacity>
@@ -112,14 +107,13 @@ export default function Produto() {
 
       {/* 🔻 CARD PRINCIPAL */}
       <View style={styles.card}>
-
         <View style={styles.headerRow}>
           <View style={styles.headerInfo}>
             <Text style={styles.store}>Portable electrics</Text>
           </View>
 
           <Text style={styles.categoryRight}>
-            <Ionicons name="trending-down-outline" size={18} color="#000000ff" />
+            <Ionicons name="trending-down-outline" size={18} color="#000" />
             Lowest price
           </Text>
         </View>
@@ -137,18 +131,9 @@ export default function Produto() {
             }}
             scrollEventThrottle={16}
           >
-            <Image
-              style={styles.productImage}
-              source={require('../../assets/geladeiraDroppz.png')}
-            />
-            <Image
-              style={styles.productImage}
-              source={require('../../assets/geladeiraDroppzDentro.png')}
-            />
-            <Image
-              style={styles.productImage}
-              source={require('../../assets/geladeiraDroppzAtras.png')}
-            />
+            <Image style={styles.productImage} source={require('../../assets/geladeiraDroppz.png')} />
+            <Image style={styles.productImage} source={require('../../assets/geladeiraDroppzDentro.png')} />
+            <Image style={styles.productImage} source={require('../../assets/geladeiraDroppzAtras.png')} />
           </ScrollView>
 
           {/* Botão de favoritar */}
@@ -159,11 +144,7 @@ export default function Produto() {
             ]}
             onPress={() => setFavorito(!favorito)}
           >
-            <Ionicons
-              name="heart"
-              size={18}
-              color={favorito ? "#fff" : "#999"}
-            />
+            <Ionicons name="heart" size={18} color={favorito ? "#fff" : "#999"} />
           </TouchableOpacity>
 
           <View style={styles.pageIndicator}>
@@ -178,24 +159,18 @@ export default function Produto() {
 
         <View style={styles.progressBarContainer}>
           <LinearGradient
-            colors={['#ff6700', '#3b82f6', '#20c997']} // laranja → azul → verde
+            colors={['#ff6700', '#3b82f6', '#20c997']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
-            style={styles.progressFill}
+            style={[styles.progressFill, { width: `${progress * 100}%` }]}
           />
-
-          {/* Bolinha indicando o progresso */}
-          <View style={[
-            styles.progressThumb, 
-            { left: `${progress * 100}%` } 
-          ]} />
+          <View style={[styles.progressThumb, { left: `${progress * 100}%` }]} />
         </View>
 
         <Text style={styles.title}>{produto.title}</Text>
 
         <View style={styles.pricesRow}>
           <Text style={styles.price}>R$ {produto.price.toFixed(3)}</Text>
-
           {produto.oldPrice > 0 && (
             <Text style={styles.oldPrice}>R$ {produto.oldPrice.toFixed(3)}</Text>
           )}
@@ -205,17 +180,15 @@ export default function Produto() {
           <Text style={styles.btnText}>Get Promotion</Text>
         </TouchableOpacity>
 
-        {/* INSERÇÃO DO COMPONENTE EXTRA AQUI */}
+        {/* COMPONENTE EXTRA */}
         <ProductExtraSection />
-
       </View>
     </View>
   );
 }
 
-
+// ====== STYLES ======
 const styles = StyleSheet.create({
-  /* 🔵 TOPO NOVO */
   topHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -227,246 +200,54 @@ const styles = StyleSheet.create({
     borderBottomColor: '#eee',
     marginBottom: 5,
   },
-
+  backButton: {
+    borderRadius: 10,
+    backgroundColor: '#ffffff',
+    padding: 8,
+    borderColor: '#eee',
+    borderWidth: 1
+  },
   headerCenter: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-
-  storeLogo: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    resizeMode: 'contain',
-  },
-
-  promoLabel: {
-    fontSize: 11,
-    color: '#888',
-  },
-
-  storeName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#222',
-  },
-
-  timeText: {
-    fontSize: 13,
-    color: '#555',
-  },
-
-  /* CARD */
-  card: {
-    backgroundColor: '#fff',
-    paddingBottom: 20,
-    borderRadius: 12,
-    marginVertical: 15,
-    overflow: 'hidden',
-  },
-
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    paddingTop: 10,
-  },
-
+  storeLogo: { width: 32, height: 32, borderRadius: 16, resizeMode: 'contain' },
+  promoLabel: { fontSize: 11, color: '#888' },
+  storeName: { fontSize: 14, fontWeight: '600', color: '#222' },
+  timeText: { fontSize: 13, color: '#555' },
+  card: { backgroundColor: '#fff', paddingBottom: 20, borderRadius: 12, marginVertical: 15, overflow: 'hidden' },
+  headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, paddingTop: 10 },
   headerInfo: { flexDirection: 'row', marginLeft: 5 },
-
   store: { fontSize: 16, fontWeight: '600' },
-
-  time: { fontSize: 12, color: '#555' },
-
-  categoryRight: {
-    marginLeft: 'auto',
-    fontSize: 13,
-    color: '#777',
-  },
-
-  /* 🎠 Carrossel */
-  imageWrapper: {
-    marginTop: 10,
-    width: width,       // largura da tela
-    height: 260,        // altura fixa
-  },
-
-  productImage: {
-    width: width,       // largura da tela
-    height: "100%",
-    resizeMode: "contain",
-  },
-
-  pageIndicator: {
-    position: 'absolute',
-    bottom: 10,
-    right: 15,
-    backgroundColor: 'rgba(0,0,0,0.2)',
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-  },
-
+  categoryRight: { marginLeft: 'auto', fontSize: 13, color: '#777' },
+  imageWrapper: { marginTop: 10, width: width, height: 260 },
+  productImage: { width: width, height: "100%", resizeMode: "contain" },
+  pageIndicator: { position: 'absolute', bottom: 10, right: 15, backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
   pageText: { color: '#fff', fontSize: 12 },
-
-  lowestRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    marginTop: 10,
-  },
-
+  lowestRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, marginTop: 10 },
   lowestText: { fontSize: 13, color: '#555' },
-
-  title: {
-    fontSize: 15,
-    fontWeight: '600',
-    paddingHorizontal: 15,
-    marginTop: 10,
-  },
-
-  pricesRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    marginTop: 5,
-  },
-
+  title: { fontSize: 15, fontWeight: '600', paddingHorizontal: 15, marginTop: 10 },
+  pricesRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, marginTop: 5 },
   price: { fontSize: 22, fontWeight: 'bold', color: 'red' },
-
-  oldPrice: {
-    marginLeft: 10,
-    fontSize: 16,
-    textDecorationLine: 'line-through',
-    color: '#777',
-  },
-
-  btn: {
-    backgroundColor: '#ff2d2d',
-    width: '90%',
-    alignSelf: 'center',
-    paddingVertical: 12,
-    borderRadius: 10,
-    marginTop: 10,
-  },
-
-  btnText: {
-    textAlign: 'center',
-    color: '#fff',
-    fontWeight: '700',
-    fontSize: 16,
-  },
-
-  heartBtn: {
-    position: 'absolute',
-    top: 15,
-    right: 15,
-    backgroundColor: '#fff', // fundo padrão
-    borderRadius: 20,
-    padding: 6,
-    borderWidth: 1,
-    borderColor: '#ccc', // borda cinza padrão
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  progressBarContainer: {
-    height: 10,
-    width: '90%',
-    backgroundColor: '#e2e8f0',
-    borderRadius: 5,
-    overflow: 'hidden',
-    alignSelf: 'center',
-    marginTop: 8,
-    position: 'relative', // necessário para a bolinha
-  },
-
-  progressFill: {
-    width: '100%',
-    height: '100%',
-    borderRadius: 5,
-  },
-
-  progressThumb: {
-    position: 'absolute',
-    top: -2, 
-    width: 13,
-    height: 13,
-    borderRadius: 8.5,
-    backgroundColor: '#fff', 
-    borderWidth: 2,
-    borderColor: '#ff2d2d', 
-    transform: [{ translateX: -8.5 }], 
-  },
+  oldPrice: { marginLeft: 10, fontSize: 16, textDecorationLine: 'line-through', color: '#777' },
+  btn: { backgroundColor: '#ff2d2d', width: '90%', alignSelf: 'center', paddingVertical: 12, borderRadius: 10, marginTop: 10 },
+  btnText: { textAlign: 'center', color: '#fff', fontWeight: '700', fontSize: 16 },
+  heartBtn: { position: 'absolute', top: 15, right: 15, backgroundColor: '#fff', borderRadius: 20, padding: 6, borderWidth: 1, borderColor: '#ccc', justifyContent: 'center', alignItems: 'center' },
+  progressBarContainer: { height: 10, width: '90%', backgroundColor: '#e2e8f0', borderRadius: 5, overflow: 'hidden', alignSelf: 'center', marginTop: 8, position: 'relative' },
+  progressFill: { height: '100%', borderRadius: 5 },
+  progressThumb: { position: 'absolute', top: -2, width: 13, height: 13, borderRadius: 8.5, backgroundColor: '#fff', borderWidth: 2, borderColor: '#ff2d2d', transform: [{ translateX: -8.5 }] },
 });
 
 const extraStyles = StyleSheet.create({
-  container: {
-    marginTop: 15,
-    paddingHorizontal: 15,
-  },
-
-  iconButtonsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 10,
-  },
-
-  iconButton: {
-    padding: 6,
-  },
-
-  iconButtonRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 6,
-  },
-
-  iconText: {
-    marginLeft: 6,
-    fontWeight: '600',
-    fontSize: 14,
-    color: '#555',
-  },
-
-  infoText: {
-    fontSize: 11,
-    color: '#999',
-    textAlign: 'center',
-    marginBottom: 15,
-  },
-
-  tabBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    backgroundColor: '#f9f9f9',
-    borderRadius: 12,
-    paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: '#eee',
-  },
-
-  tabItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  tabText: {
-    fontSize: 13,
-    color: '#999',
-    marginLeft: 5,
-  },
-
-  tabActive: {
-    backgroundColor: '#fff0f0',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-
-  tabTextActive: {
-    color: '#ff2d2d',
-    fontWeight: '700',
-  },
+  container: { marginTop: 15, paddingHorizontal: 15 },
+  iconButtonsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
+  iconButton: { padding: 6 },
+  iconButtonRow: { flexDirection: 'row', alignItems: 'center', padding: 6 },
+  iconText: { marginLeft: 6, fontWeight: '600', fontSize: 14, color: '#555' },
+  infoText: { fontSize: 11, color: '#999', textAlign: 'center', marginBottom: 15 },
+  tabBar: { flexDirection: 'row', justifyContent: 'space-around', backgroundColor: '#f9f9f9', borderRadius: 12, paddingVertical: 10, borderWidth: 1, borderColor: '#eee' },
+  tabItem: { flexDirection: 'row', alignItems: 'center' },
+  tabText: { fontSize: 13, color: '#999', marginLeft: 5 },
+  tabActive: { backgroundColor: '#fff0f0', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 },
+  tabTextActive: { color: '#ff2d2d', fontWeight: '700' },
 });
