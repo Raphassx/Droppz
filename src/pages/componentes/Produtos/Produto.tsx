@@ -1,76 +1,153 @@
 import React from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRoute } from '@react-navigation/native';
+import { useRoute, useNavigation } from '@react-navigation/native';
 
 export default function Produto() {
   const route = useRoute();
+  const navigation = useNavigation();
   const { produto } = route.params as any;
 
   return (
-    <View style={styles.card}>
+    <View style={{ flex: 1, backgroundColor: '#fff' }}>
 
-      {/* Topo loja + tempo + categoria */}
-      <View style={styles.headerRow}>
-        <Ionicons name="pricetag-outline" size={16} color="#3b82f6" />
-
-        <View style={styles.headerInfo}>
-          <Text style={styles.store}>{produto.store}</Text>
-          <Text style={styles.time}> • 4 min</Text>
-        </View>
-
-        <Text style={styles.categoryRight}>{produto.category}</Text>
-      </View>
-
-      {/* Imagem do Produto */}
-      <View style={styles.imageWrapper}>
-        <Image
-          style={styles.productImage}
-          source={require('../../assets/geladeiraDroppz.png')}
-        />
-
-        <TouchableOpacity style={styles.heartBtn}>
-          <Ionicons name="heart-outline" size={22} color="#999" />
+      {/* 🔵 TOPO (NOVO) */}
+      <View style={styles.topHeader}>
+        {/* Botão voltar */}
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Ionicons name="chevron-back" size={26} color="#222" />
         </TouchableOpacity>
 
-        <View style={styles.pageIndicator}>
-          <Text style={styles.pageText}>1/6</Text>
+        {/* Loja + promoção */}
+        <View style={styles.headerCenter}>
+          <Image
+            source={require('../../assets/bemol-icon.png')}
+            style={styles.storeLogo}
+          />
+
+          <View style={{ marginLeft: 8 }}>
+            <Text style={styles.promoLabel}>Store promotion</Text>
+
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={styles.storeName}>{produto.store}</Text>
+              <Ionicons
+                name="checkmark-circle"
+                size={14}
+                color="#2ecc71"
+                style={{ marginLeft: 4 }}
+              />
+            </View>
+          </View>
+        </View>
+
+        {/* Tempo */}
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Ionicons name="time-outline" size={18} color="#555" />
+          <Text style={styles.timeText}> 4 min</Text>
         </View>
       </View>
 
-      {/* Lowest Price */}
-      <View style={styles.lowestRow}>
-        <Ionicons name="trending-down-outline" size={18} color="#20c997" />
-        <Text style={styles.lowestText}> Lowest price in the last 90 days!</Text>
+      {/* 🔻 CONTEÚDO JÁ EXISTENTE DO SEU CARD */}
+      <View style={styles.card}>
+
+        <View style={styles.headerRow}>
+          <Ionicons name="pricetag-outline" size={16} color="#3b82f6" />
+
+          <View style={styles.headerInfo}>
+            <Text style={styles.store}>{produto.store}</Text>
+            <Text style={styles.time}> • 4 min</Text>
+          </View>
+
+          <Text style={styles.categoryRight}>{produto.category}</Text>
+        </View>
+
+        {/* Imagem */}
+        <View style={styles.imageWrapper}>
+          <Image
+            style={styles.productImage}
+            source={require('../../assets/geladeiraDroppz.png')}
+          />
+
+          <TouchableOpacity style={styles.heartBtn}>
+            <Ionicons name="heart-outline" size={22} color="#999" />
+          </TouchableOpacity>
+
+          <View style={styles.pageIndicator}>
+            <Text style={styles.pageText}>1/6</Text>
+          </View>
+        </View>
+
+        {/* Lowest Price */}
+        <View style={styles.lowestRow}>
+          <Ionicons name="trending-down-outline" size={18} color="#20c997" />
+          <Text style={styles.lowestText}> Lowest price in the last 90 days!</Text>
+        </View>
+
+        {/* Barra de progresso */}
+        <View style={styles.progressBarContainer}>
+          <View style={styles.progressFill} />
+        </View>
+
+        {/* Nome */}
+        <Text style={styles.title}>{produto.title}</Text>
+
+        {/* Preços */}
+        <View style={styles.pricesRow}>
+          <Text style={styles.price}>R$ {produto.price.toFixed(3)}</Text>
+
+          {produto.oldPrice > 0 && (
+            <Text style={styles.oldPrice}>R$ {produto.oldPrice.toFixed(3)}</Text>
+          )}
+        </View>
+
+        {/* Botão */}
+        <TouchableOpacity style={styles.btn}>
+          <Text style={styles.btnText}>Get Promotion</Text>
+        </TouchableOpacity>
+
       </View>
-
-      {/* Barra de progresso */}
-      <View style={styles.progressBarContainer}>
-        <View style={styles.progressFill} />
-      </View>
-
-      {/* Nome */}
-      <Text style={styles.title}>{produto.title}</Text>
-
-      {/* Preços */}
-      <View style={styles.pricesRow}>
-        <Text style={styles.price}>R$ {produto.price.toFixed(3)}</Text>
-
-        {produto.oldPrice > 0 && (
-          <Text style={styles.oldPrice}>R$ {produto.oldPrice.toFixed(3)}</Text>
-        )}
-      </View>
-
-      {/* Botão */}
-      <TouchableOpacity style={styles.btn}>
-        <Text style={styles.btnText}>Get Promotion</Text>
-      </TouchableOpacity>
-
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  /* 🔵 TOPO NOVO */
+  topHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+    marginBottom: 5,
+  },
+  headerCenter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  storeLogo: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    resizeMode: 'contain',
+  },
+  promoLabel: {
+    fontSize: 11,
+    color: '#888',
+  },
+  storeName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#222',
+  },
+  timeText: {
+    fontSize: 13,
+    color: '#555',
+  },
+
+  /* 🔻 SEU CÓDIGO ORIGINAL DO CARD */
   card: {
     backgroundColor: '#fff',
     paddingBottom: 20,
