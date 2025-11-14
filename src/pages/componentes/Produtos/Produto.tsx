@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
+import { LinearGradient } from 'expo-linear-gradient';
+
 
 const { width } = Dimensions.get("window"); // largura da tela
 
@@ -122,9 +124,14 @@ export default function Produto() {
           <Text style={styles.lowestText}> Lowest price in the last 90 days!</Text>
         </View>
 
-        <View style={styles.progressBarContainer}>
-          <View style={styles.progressFill} />
-        </View>
+      <View style={styles.progressBarContainer}>
+  <LinearGradient
+    colors={['#ff6700', '#3b82f6', '#20c997']} // laranja → azul → verde
+    start={{ x: 0, y: 0 }}
+    end={{ x: 1, y: 0 }} // horizontal
+    style={styles.progressFill}
+  />
+</View>
 
         <Text style={styles.title}>{produto.title}</Text>
 
@@ -251,21 +258,9 @@ const styles = StyleSheet.create({
 
   lowestText: { fontSize: 13, color: '#555' },
 
-  progressBarContainer: {
-    height: 5,
-    width: '90%',
-    backgroundColor: '#e2e8f0',
-    borderRadius: 5,
-    overflow: 'hidden',
-    alignSelf: 'center',
-    marginTop: 8,
-  },
+ 
 
-  progressFill: {
-    width: '65%',
-    height: '100%',
-    backgroundColor: '#ff6700',
-  },
+ 
 
   title: {
     fontSize: 15,
@@ -316,5 +311,20 @@ const styles = StyleSheet.create({
   borderColor: '#ccc', // borda cinza padrão
   justifyContent: 'center',
   alignItems: 'center',
+},
+progressBarContainer: {
+  height: 5,
+  width: '90%',
+  backgroundColor: '#e2e8f0',
+  borderRadius: 5,
+  overflow: 'hidden',
+  alignSelf: 'center',
+  marginTop: 8,
+},
+
+progressFill: {
+  width: '100%',  // preencher toda a barra
+  height: '100%',
+  borderRadius: 5, // mantém borda arredondada
 },
 });
