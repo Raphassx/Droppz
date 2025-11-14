@@ -9,7 +9,7 @@ export default function Produto() {
   const { produto } = route.params as any;
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: '#fff',paddingTop:35 }}>
 
       {/* 🔵 TOPO (NOVO) */}
       <View style={styles.topHeader}>
@@ -122,6 +122,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
     marginBottom: 5,
+    
   },
   headerCenter: {
     flexDirection: 'row',
