@@ -65,14 +65,17 @@ export default function Produto() {
 
         {/* Header loja */}
         <View style={styles.headerRow}>
-          <Ionicons name="pricetag-outline" size={16} color="#3b82f6" />
+        
 
           <View style={styles.headerInfo}>
-            <Text style={styles.store}>{produto.store}</Text>
-            <Text style={styles.time}> • 4 min</Text>
+            <Text style={styles.store}>Portable electrics</Text>
+          
           </View>
 
-          <Text style={styles.categoryRight}>{produto.category}</Text>
+          <Text style={styles.categoryRight}>
+            <Ionicons name="trending-down-outline" size={18} color="#000000ff" />
+            
+            Lowest price</Text>
         </View>
 
         {/* 🎠 Carrossel de Imagens */}
@@ -206,13 +209,13 @@ const styles = StyleSheet.create({
 
   headerInfo: { flexDirection: 'row', marginLeft: 5 },
 
-  store: { fontSize: 13, fontWeight: '600' },
+  store: { fontSize: 16, fontWeight: '600' },
 
   time: { fontSize: 12, color: '#555' },
 
   categoryRight: {
     marginLeft: 'auto',
-    fontSize: 12,
+    fontSize: 15,
     color: '#777',
   },
 
