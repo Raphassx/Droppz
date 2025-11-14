@@ -19,7 +19,6 @@ import { Ionicons } from '@expo/vector-icons';
 export default function Inicio() {
   const [showMoreOffers, setShowMoreOffers] = useState(false);
   const [visibleCount, setVisibleCount] = useState(6);
-  const [activeMenu, setActiveMenu] = useState('alerts'); // <-- Já criou
   const scrollRef = useRef<ScrollView>(null);
 
   const handleScroll = (event: any) => {
@@ -29,14 +28,16 @@ export default function Inicio() {
 
   const handleMoreOffersPress = () => {
     if (visibleCount < 8) {
+      // 🔹 Carrega +6 produtos
       setVisibleCount((prev) => prev + 6);
       scrollRef.current?.scrollToEnd({ animated: true });
     } else {
+      // 🔹 Volta ao topo se já exibiu todos
       scrollRef.current?.scrollTo({ y: 0, animated: true });
       setVisibleCount(6);
     }
   };
-
+const [activeMenu, setActiveMenu] = useState('alerts');
   const isAtEnd = visibleCount >= 8;
 
   return (
@@ -52,18 +53,13 @@ export default function Inicio() {
           scrollEventThrottle={16}
         >
           <MenuProdutosPrincipal
-            activeMenu={activeMenu}
-            setActiveMenu={setActiveMenu}
-          />
+  activeMenu={activeMenu}
+  setActiveMenu={setActiveMenu}
+/>
 
           <StoryHome />
           <BannerDestaques />
-
-          {/* AGORA O MENU ALTERA ESTE COMPONENTE */}
-          <ProdutosRecentes
-            activeMenu={activeMenu}
-            visibleCount={visibleCount}
-          />
+          <ProdutosRecentes visibleCount={visibleCount} />
         </ScrollView>
 
         {showMoreOffers && (
@@ -78,9 +74,7 @@ export default function Inicio() {
               color="#000"
             />
             <Text style={styles.moreOffersText}>
-              {isAtEnd
-                ? 'Return to the beginning'
-                : 'Swipe to see more offers'}
+              {isAtEnd ? 'Return to the beginning' : 'Swipe to see more offers'}
             </Text>
             <Ionicons
               name={isAtEnd ? 'arrow-up' : 'arrow-down'}
