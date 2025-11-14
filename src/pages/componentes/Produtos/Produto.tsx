@@ -14,7 +14,8 @@ export default function Produto() {
       {/* 🔵 TOPO (NOVO) */}
       <View style={styles.topHeader}>
         {/* Botão voltar */}
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+       <TouchableOpacity onPress={() => navigation.goBack()} style={{   borderRadius: 10,
+          backgroundColor: '#ffffffff', padding:8, borderColor:'#eee', borderWidth:1}}>
           <Ionicons name="chevron-back" size={26} color="#222" />
         </TouchableOpacity>
 
@@ -148,7 +149,6 @@ const styles = StyleSheet.create({
     color: '#555',
   },
 
-  /* 🔻 SEU CÓDIGO ORIGINAL DO CARD */
   card: {
     backgroundColor: '#fff',
     paddingBottom: 20,
