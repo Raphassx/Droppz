@@ -14,11 +14,19 @@ function ProductExtraSection() {
   return (
     <View style={extraStyles.container}>
 
-      {/* Linha de botões 👍 número 👎 com borda */}
-      <View style={extraStyles.likeDislikeContainer}>
-        {/* 👍 */}
-        <TouchableOpacity
-    style={extraStyles.iconButtonRound} // sem mudar a cor do fundo
+     {/* Linha de botões 👍 número 👎 e outros na mesma linha */}
+<View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',paddingHorizontal:20 }}>
+
+    <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 16 }]}>
+    <Ionicons name="flag-outline" size={22} color="#555" />
+  </TouchableOpacity>
+
+
+<View style={{flexDirection: 'row',justifyContent: 'space-around', borderRadius: 25,paddingVertical: 10,
+    borderWidth: 1,borderColor: '#ecececff', }}>
+  {/* 👍 */}
+  <TouchableOpacity
+    style={extraStyles.iconButtonRound}
     onPress={() => {
       if (!liked) {
         setLikes(likes + 1);
@@ -31,41 +39,36 @@ function ProductExtraSection() {
     }}
   >
     <Ionicons
-      name={liked ? "thumbs-up" : "thumbs-up-outline"} // ícone cheio se ativo
+      name={liked ? "thumbs-up" : "thumbs-up-outline"}
       size={22}
-      color={liked ? '#2ecc71' : '#555'} // cor muda só no ícone
+      color={liked ? '#2ecc71' : '#555'}
     />
   </TouchableOpacity>
 
-        {/* Número */}
-        <Text style={extraStyles.likeCount}>{likes}</Text>
+  {/* Número */}
+  <Text style={[extraStyles.likeCount, { marginHorizontal: 8, fontWeight:'bold' }]}>{likes}</Text>
 
-        {/* 👎 */}
-       <TouchableOpacity
-  style={extraStyles.iconButtonRound}
-  onPress={() => {
-    setDisliked(!disliked);
-    if (liked) setLiked(false);
-  }}
->
-  <Ionicons
-    name={disliked ? "thumbs-down" : "thumbs-down-outline"}
-    size={22}
-    color={disliked ? '#ff2d2d' : '#555'} // 🔥 cor muda só no ícone
-  />
-</TouchableOpacity>
-      </View>
+  {/* 👎 */}
+  <TouchableOpacity
+    style={extraStyles.iconButtonRound}
+    onPress={() => {
+      setDisliked(!disliked);
+      if (liked) setLiked(false);
+    }}
+  >
+    <Ionicons
+      name={disliked ? "thumbs-down" : "thumbs-down-outline"}
+      size={22}
+      color={disliked ? '#ff2d2d' : '#555'}
+    />
+  </TouchableOpacity>
+</View>
+  
+  <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 8 }]}>
+    <Ionicons name="logo-whatsapp" size={22} color="#2ecc71" />
+  </TouchableOpacity>
+</View>
 
-      {/* Outros botões fora da borda */}
-      <View style={extraStyles.iconButtonsRow}>
-        <TouchableOpacity style={extraStyles.iconButton}>
-          <Ionicons name="flag-outline" size={22} color="#555" />
-        </TouchableOpacity>
-
-        <TouchableOpacity style={extraStyles.iconButton}>
-          <Ionicons name="logo-whatsapp" size={22} color="#2ecc71" />
-        </TouchableOpacity>
-      </View>
 
       {/* Texto informativo */}
       <Text style={extraStyles.infoText}>
