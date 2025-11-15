@@ -3,7 +3,7 @@ import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
-import MenuProdutoInterno from './MenuProdutoInterno'; // import do novo componente
+import MenuProdutoInterno from './MenuProdutoInterno'; 
 
 const { width } = Dimensions.get("window");
 
@@ -15,14 +15,12 @@ function ProductExtraSection() {
   return (
     <View style={extraStyles.container}>
 
-      {/* Linha de botões 👍 número 👎 e outros na mesma linha */}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 }}>
         <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 }]}>
           <Ionicons name="flag-outline" size={24} color="#555" />
         </TouchableOpacity>
 
         <View style={{ flexDirection: 'row', justifyContent: 'space-around', borderRadius: 25, paddingVertical: 10, borderWidth: 1, borderColor: '#ecececff' }}>
-          {/* 👍 */}
           <TouchableOpacity
             style={extraStyles.iconButtonRound}
             onPress={() => {
@@ -43,10 +41,8 @@ function ProductExtraSection() {
             />
           </TouchableOpacity>
 
-          {/* Número */}
           <Text style={[extraStyles.likeCount, { marginHorizontal: 8, fontWeight: 'bold' }]}>{likes}</Text>
 
-          {/* 👎 */}
           <TouchableOpacity
             style={extraStyles.iconButtonRound}
             onPress={() => {
@@ -67,7 +63,6 @@ function ProductExtraSection() {
         </TouchableOpacity>
       </View>
 
-      {/* INSERÇÃO DO COMPONENTE DE MENU SEPARADO */}
       <MenuProdutoInterno />
     </View>
   );
@@ -83,7 +78,12 @@ export default function Produto() {
   const [favorito, setFavorito] = React.useState(false);
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: 35 }}>
+    <ScrollView
+      style={{ flex: 1, backgroundColor: '#fff', paddingTop: 35 }}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: 40 }}
+    >
+
       {/* 🔵 TOPO */}
       <View style={styles.topHeader}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={{ borderRadius: 10, backgroundColor: '#fff', padding: 8, borderColor: '#eee', borderWidth: 1 }}>
@@ -118,7 +118,7 @@ export default function Produto() {
           </Text>
         </View>
 
-        {/* 🎠 Carrossel de Imagens */}
+        {/* 🎠 Carrossel */}
         <View style={styles.imageWrapper}>
           <ScrollView
             horizontal
@@ -136,7 +136,6 @@ export default function Produto() {
             <Image style={styles.productImage} source={require('../../assets/geladeiraDroppzAtras.png')} />
           </ScrollView>
 
-          {/* Botão de favoritar */}
           <TouchableOpacity
             style={[styles.heartBtn, favorito && { backgroundColor: '#ff2d2d', borderColor: '#ff2d2d' }]}
             onPress={() => setFavorito(!favorito)}
@@ -170,15 +169,13 @@ export default function Produto() {
           <Text style={styles.btnText}>Get Promotion</Text>
         </TouchableOpacity>
 
-        {/* INSERÇÃO DO COMPONENTE EXTRA */}
         <ProductExtraSection />
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  /* 🔵 TOPO NOVO */
   topHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -191,35 +188,16 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
 
-  headerCenter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
+  headerCenter: { flexDirection: 'row', alignItems: 'center' },
 
-  storeLogo: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    resizeMode: 'contain',
-  },
+  storeLogo: { width: 32, height: 32, borderRadius: 16, resizeMode: 'contain' },
 
-  promoLabel: {
-    fontSize: 11,
-    color: '#888',
-  },
+  promoLabel: { fontSize: 11, color: '#888' },
 
-  storeName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#222',
-  },
+  storeName: { fontSize: 14, fontWeight: '600', color: '#222' },
 
-  timeText: {
-    fontSize: 13,
-    color: '#555',
-  },
+  timeText: { fontSize: 13, color: '#555' },
 
-  /* CARD */
   card: {
     backgroundColor: '#fff',
     paddingBottom: 20,
@@ -228,35 +206,17 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
 
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    paddingTop: 10,
-  },
+  headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, paddingTop: 10 },
 
   headerInfo: { flexDirection: 'row', marginLeft: 5 },
 
   store: { fontSize: 16, fontWeight: '600' },
 
-  categoryRight: {
-    marginLeft: 'auto',
-    fontSize: 13,
-    color: '#777',
-  },
+  categoryRight: { marginLeft: 'auto', fontSize: 13, color: '#777' },
 
-  /* 🎠 Carrossel */
-  imageWrapper: {
-    marginTop: 10,
-    width: width,
-    height: 260,
-  },
+  imageWrapper: { marginTop: 10, width: width, height: 260 },
 
-  productImage: {
-    width: width,
-    height: "100%",
-    resizeMode: "contain",
-  },
+  productImage: { width: width, height: "100%", resizeMode: "contain" },
 
   pageIndicator: {
     position: 'absolute',
@@ -270,37 +230,17 @@ const styles = StyleSheet.create({
 
   pageText: { color: '#fff', fontSize: 12 },
 
-  lowestRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    marginTop: 10,
-  },
+  lowestRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, marginTop: 10 },
 
   lowestText: { fontSize: 13, color: '#555' },
 
-  title: {
-    fontSize: 15,
-    fontWeight: '600',
-    paddingHorizontal: 15,
-    marginTop: 10,
-  },
+  title: { fontSize: 15, fontWeight: '600', paddingHorizontal: 15, marginTop: 10 },
 
-  pricesRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    marginTop: 5,
-  },
+  pricesRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, marginTop: 5 },
 
   price: { fontSize: 22, fontWeight: 'bold', color: 'red' },
 
-  oldPrice: {
-    marginLeft: 10,
-    fontSize: 16,
-    textDecorationLine: 'line-through',
-    color: '#777',
-  },
+  oldPrice: { marginLeft: 10, fontSize: 16, textDecorationLine: 'line-through', color: '#777' },
 
   btn: {
     backgroundColor: '#ff2d2d',
@@ -311,12 +251,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
 
-  btnText: {
-    textAlign: 'center',
-    color: '#fff',
-    fontWeight: '700',
-    fontSize: 16,
-  },
+  btnText: { textAlign: 'center', color: '#fff', fontWeight: '700', fontSize: 16 },
 
   heartBtn: {
     position: 'absolute',
@@ -342,11 +277,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
 
-  progressFill: {
-    width: '100%',
-    height: '100%',
-    borderRadius: 5,
-  },
+  progressFill: { width: '100%', height: '100%', borderRadius: 5 },
 
   progressThumb: {
     position: 'absolute',
@@ -367,79 +298,9 @@ const extraStyles = StyleSheet.create({
     paddingHorizontal: 15,
   },
 
-  likeDislikeContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 12,
-    paddingVertical: 6,
-    paddingHorizontal: 15,
-    marginBottom: 10,
-  },
+  iconButton: { padding: 6 },
 
-  iconButtonsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 10,
-  },
+  iconButtonRound: { justifyContent: 'center', alignItems: 'center', marginHorizontal: 10 },
 
-  iconButton: {
-    padding: 6,
-  },
-
-  iconButtonRound: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: 10,
-  },
-
-  likeCount: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#555',
-  },
-
-  infoText: {
-    fontSize: 11,
-    color: '#999',
-    textAlign: 'center',
-    marginBottom: 15,
-    marginTop:20,
-    
-  },
-
-  tabBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    backgroundColor: '#f9f9f9',
-    borderRadius: 12,
-    paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: '#eee',
-  },
-
-  tabItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  tabText: {
-    fontSize: 13,
-    color: '#999',
-    marginLeft: 5,
-  },
-
-  tabActive: {
-    backgroundColor: '#fff0f0',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-
-  tabTextActive: {
-    color: '#ff2d2d',
-    fontWeight: '700',
-  },
+  likeCount: { fontSize: 16, fontWeight: '600', color: '#555' },
 });
