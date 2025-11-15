@@ -38,11 +38,7 @@ export default function MenuProdutoInterno() {
         useNativeDriver: true,
       }).start();
     } else {
-      Animated.timing(fadeAnim, {
-        toValue: 0,
-        duration: 180,
-        useNativeDriver: true,
-      }).start();
+      fadeAnim.setValue(1); // ← não faz fade-out (não deixa cinza)
       setSeeMore(false);
     }
   }
@@ -75,7 +71,7 @@ export default function MenuProdutoInterno() {
         The price may vary depending on the store's availability.
       </Text>
 
-      {/* MENU (AGORA FUNCIONA COMO ACORDEÃO, NÃO MAIS TABS) */}
+      {/* MENU (ACORDEÃO LIVRE) */}
       <View style={styles.tabBar}>
 
         {/* ABOUT */}
