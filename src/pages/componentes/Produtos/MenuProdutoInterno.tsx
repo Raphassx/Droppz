@@ -11,20 +11,23 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-// Habilita animação LayoutAnimation no Android
+// habilita animação no Android
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
 export default function MenuProdutoInterno() {
-  const [activeTab, setActiveTab] = useState('About');
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(false);
+  const [relatedOpen, setRelatedOpen] = useState(false);
+
   const [seeMore, setSeeMore] = useState(false);
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   function toggleAbout() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+
     const newState = !aboutOpen;
     setAboutOpen(newState);
 
@@ -37,11 +40,21 @@ export default function MenuProdutoInterno() {
     } else {
       Animated.timing(fadeAnim, {
         toValue: 0,
-        duration: 200,
+        duration: 180,
         useNativeDriver: true,
       }).start();
       setSeeMore(false);
     }
+  }
+
+  function toggleStats() {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setStatsOpen(!statsOpen);
+  }
+
+  function toggleRelated() {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setRelatedOpen(!relatedOpen);
   }
 
   const aboutContent = [
@@ -57,70 +70,60 @@ export default function MenuProdutoInterno() {
 
   return (
     <View style={styles.container}>
-      
+
       <Text style={styles.infoText}>
         The price may vary depending on the store's availability.
       </Text>
 
-      {/* MENU INFERIOR */}
+      {/* MENU (AGORA FUNCIONA COMO ACORDEÃO, NÃO MAIS TABS) */}
       <View style={styles.tabBar}>
 
         {/* ABOUT */}
         <TouchableOpacity
-          style={[styles.tabItem, activeTab === 'About' && styles.tabActive]}
-          onPress={() => {
-            setActiveTab('About');
-            toggleAbout();
-          }}
+          style={[styles.tabItem, aboutOpen && styles.tabActive]}
+          onPress={toggleAbout}
         >
           <Ionicons
             name="information-circle-outline"
             size={18}
-            color={activeTab === 'About' ? '#ff2d2d' : '#999'}
+            color={aboutOpen ? '#ff2d2d' : '#999'}
           />
-          <Text style={[styles.tabText, activeTab === 'About' && styles.tabTextActive]}>
+          <Text style={[styles.tabText, aboutOpen && styles.tabTextActive]}>
             About
           </Text>
         </TouchableOpacity>
 
-        {/* Statistics */}
+        {/* STATISTICS */}
         <TouchableOpacity
-          style={[styles.tabItem, activeTab === 'Statistics' && styles.tabActive]}
-          onPress={() => {
-            setActiveTab('Statistics');
-            // ❗ NÃO fecha o About
-          }}
+          style={[styles.tabItem, statsOpen && styles.tabActive]}
+          onPress={toggleStats}
         >
           <Ionicons
             name="stats-chart-outline"
             size={18}
-            color={activeTab === 'Statistics' ? '#ff2d2d' : '#999'}
+            color={statsOpen ? '#ff2d2d' : '#999'}
           />
-          <Text style={[styles.tabText, activeTab === 'Statistics' && styles.tabTextActive]}>
+          <Text style={[styles.tabText, statsOpen && styles.tabTextActive]}>
             Statistics
           </Text>
         </TouchableOpacity>
 
-        {/* Related */}
+        {/* RELATED */}
         <TouchableOpacity
-          style={[styles.tabItem, activeTab === 'Related' && styles.tabActive]}
-          onPress={() => {
-            setActiveTab('Related');
-            // ❗ NÃO fecha o About
-          }}
+          style={[styles.tabItem, relatedOpen && styles.tabActive]}
+          onPress={toggleRelated}
         >
           <Ionicons
             name="paper-plane-outline"
             size={18}
-            color={activeTab === 'Related' ? '#ff2d2d' : '#999'}
+            color={relatedOpen ? '#ff2d2d' : '#999'}
           />
-          <Text style={[styles.tabText, activeTab === 'Related' && styles.tabTextActive]}>
+          <Text style={[styles.tabText, relatedOpen && styles.tabTextActive]}>
             Related Offers
           </Text>
         </TouchableOpacity>
 
       </View>
-
 
       {/* ABOUT CONTENT */}
       {aboutOpen && (
@@ -161,7 +164,7 @@ export default function MenuProdutoInterno() {
       )}
 
       {/* STATISTICS CONTENT */}
-      {activeTab === 'Statistics' && (
+      {statsOpen && (
         <View style={styles.contentBox}>
           <Text style={styles.sectionTitle}>Statistics</Text>
           <Text style={styles.contentText}>• 98% approval</Text>
@@ -171,7 +174,7 @@ export default function MenuProdutoInterno() {
       )}
 
       {/* RELATED CONTENT */}
-      {activeTab === 'Related' && (
+      {relatedOpen && (
         <View style={styles.contentBox}>
           <Text style={styles.sectionTitle}>Related Offers</Text>
           <Text style={styles.contentText}>• Whitening Kit</Text>
@@ -195,6 +198,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     marginTop: 20,
   },
+
   tabBar: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -204,6 +208,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#eee',
   },
+
   tabItem: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -267,5 +272,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#555',
     marginBottom: 6,
-  }
+  },
 });
