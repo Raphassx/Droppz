@@ -25,36 +25,34 @@ export default function MenuProdutoInterno() {
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
-  // ⭐ AJUSTE PARA O ABOUT FICAR VERMELHO IMEDIATAMENTE
+  // ⭐ AJUSTE PARA BOTÃO VOLTAR AO NORMAL AO FECHAR
   function toggleAbout() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
 
     const newState = !aboutOpen;
-
-    // muda estado imediatamente → já fica vermelho
     setAboutOpen(newState);
 
     if (newState) {
-      fadeAnim.setValue(0);
+      fadeAnim.setValue(0); 
       Animated.timing(fadeAnim, {
         toValue: 1,
         duration: 250,
         useNativeDriver: true,
       }).start();
     } else {
-      fadeAnim.setValue(1);
+      fadeAnim.setValue(0); // <- volta ao normal (sem transparência)
       setSeeMore(false);
     }
   }
 
   function toggleStats() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setStatsOpen(!statsOpen);
+    setStatsOpen((prev) => !prev);
   }
 
   function toggleRelated() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setRelatedOpen(!relatedOpen);
+    setRelatedOpen((prev) => !prev);
   }
 
   const aboutContent = [
@@ -280,4 +278,3 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
 });
-
