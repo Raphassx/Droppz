@@ -110,14 +110,31 @@ export default function MenuProdutoInterno() {
       )}
 
       {/* STATISTICS CONTENT */}
-      {statsOpen && (
-        <View style={styles.contentBox}>
-          <Text style={styles.sectionTitle}>Statistics</Text>
-          <Text style={styles.contentText}>• 98% approval</Text>
-          <Text style={styles.contentText}>• 230 reviews analyzed</Text>
-          <Text style={styles.contentText}>• Monthly demand: High</Text>
-        </View>
-      )}
+{statsOpen && (
+  <View style={styles.statsRow}>
+
+    <View style={styles.statColumn}>
+      <Text style={styles.statTitle}>Views</Text>
+      <Text style={styles.statNumber}>32.4K</Text>
+    </View>
+
+    <View style={styles.statColumn}>
+      <Text style={styles.statTitle}>Views</Text>
+      <Text style={styles.statNumber}>32.4K</Text>
+    </View>
+
+    <View style={styles.statColumn}>
+      <Text style={styles.statTitle}>Views</Text>
+      <Text style={styles.statNumber}>32.4K</Text>
+    </View>
+
+    <View style={styles.statColumn}>
+      <Text style={styles.statTitle}>Views</Text>
+      <Text style={styles.statNumber}>32.4K</Text>
+    </View>
+
+  </View>
+)}
 
       {/* RELATED CONTENT */}
       {relatedOpen && (
@@ -225,4 +242,36 @@ const styles = StyleSheet.create({
     color: '#555',
     marginBottom: 6,
   },
+  statsRow: {
+  marginTop: 10,
+  backgroundColor: '#fff',
+  borderRadius: 12,
+  padding: 15,
+  borderWidth: 1,
+  borderColor: '#eee',
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+},
+
+statColumn: {
+  alignItems: 'center',
+  flex: 1,
+  borderRightWidth: 1,
+  borderRightColor: '#eee',
+  paddingHorizontal: 5,
+},
+statTitle: {
+  fontSize: 15,
+  color: '#adadadff',
+  fontWeight: '700',
+},
+
+statNumber: {
+  fontSize: 22,
+  color: '#555',
+  marginTop: 4,
+  fontWeight: '600',
+  padding:10,
+},
+
 });
