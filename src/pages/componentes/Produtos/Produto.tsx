@@ -18,40 +18,42 @@ function ProductExtraSection() {
       <View style={extraStyles.likeDislikeContainer}>
         {/* 👍 */}
         <TouchableOpacity
-          style={[
-            extraStyles.iconButtonRound,
-            liked && { backgroundColor: '#2ecc71', borderColor: '#2ecc71' },
-          ]}
-          onPress={() => {
-            if (!liked) {
-              setLikes(likes + 1);
-              setLiked(true);
-              if (disliked) setDisliked(false);
-            } else {
-              setLikes(likes - 1);
-              setLiked(false);
-            }
-          }}
-        >
-          <Ionicons name="thumbs-up-outline" size={22} color={liked ? '#fff' : '#555'} />
-        </TouchableOpacity>
+    style={extraStyles.iconButtonRound} // sem mudar a cor do fundo
+    onPress={() => {
+      if (!liked) {
+        setLikes(likes + 1);
+        setLiked(true);
+        if (disliked) setDisliked(false);
+      } else {
+        setLikes(likes - 1);
+        setLiked(false);
+      }
+    }}
+  >
+    <Ionicons
+      name={liked ? "thumbs-up" : "thumbs-up-outline"} // ícone cheio se ativo
+      size={22}
+      color={liked ? '#2ecc71' : '#555'} // cor muda só no ícone
+    />
+  </TouchableOpacity>
 
         {/* Número */}
         <Text style={extraStyles.likeCount}>{likes}</Text>
 
         {/* 👎 */}
-        <TouchableOpacity
-          style={[
-            extraStyles.iconButtonRound,
-            disliked && { backgroundColor: '#ff2d2d', borderColor: '#ff2d2d' },
-          ]}
-          onPress={() => {
-            setDisliked(!disliked);
-            if (liked) setLiked(false);
-          }}
-        >
-          <Ionicons name="thumbs-down-outline" size={22} color={disliked ? '#fff' : '#555'} />
-        </TouchableOpacity>
+       <TouchableOpacity
+  style={extraStyles.iconButtonRound}
+  onPress={() => {
+    setDisliked(!disliked);
+    if (liked) setLiked(false);
+  }}
+>
+  <Ionicons
+    name={disliked ? "thumbs-down" : "thumbs-down-outline"}
+    size={22}
+    color={disliked ? '#ff2d2d' : '#555'} // 🔥 cor muda só no ícone
+  />
+</TouchableOpacity>
       </View>
 
       {/* Outros botões fora da borda */}
@@ -458,11 +460,6 @@ const extraStyles = StyleSheet.create({
   },
 
   iconButtonRound: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#ccc',
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 10,
