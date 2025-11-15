@@ -25,13 +25,17 @@ export default function MenuProdutoInterno() {
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
+  // ⭐ AJUSTE PARA O ABOUT FICAR VERMELHO IMEDIATAMENTE
   function toggleAbout() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
 
     const newState = !aboutOpen;
+
+    // muda estado imediatamente → já fica vermelho
     setAboutOpen(newState);
 
     if (newState) {
+      fadeAnim.setValue(0);
       Animated.timing(fadeAnim, {
         toValue: 1,
         duration: 250,
@@ -71,6 +75,7 @@ export default function MenuProdutoInterno() {
         The price may vary depending on the store's availability.
       </Text>
 
+      {/* MENU ACORDEÃO */}
       <View style={styles.tabBar}>
 
         {/* ABOUT */}
@@ -207,8 +212,9 @@ const styles = StyleSheet.create({
   tabItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 4
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
   },
 
   tabText: {
@@ -217,7 +223,6 @@ const styles = StyleSheet.create({
     marginLeft: 5,
   },
 
-  /* >>> AQUI AJUSTEI PARA FICAR REALMENTE VERMELHO NA SELEÇÃO <<< */
   tabActive: {
     backgroundColor: '#ffe5e5',
     borderRadius: 12,
@@ -275,3 +280,4 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
 });
+
