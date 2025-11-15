@@ -91,6 +91,7 @@ export default function MenuProdutoInterno() {
 
           {/* TÍTULO ADICIONADO */}
           <Text style={styles.contentTitle}>About</Text>
+          <View style={styles.separator} />
 
           {(seeMore ? aboutContent : aboutContent.slice(0, 4)).map((item, i) => (
             <Text key={i} style={styles.aboutText}>{item}</Text>
@@ -118,7 +119,7 @@ export default function MenuProdutoInterno() {
 
           {/* TÍTULO ADICIONADO */}
           <Text style={styles.contentTitle}>Statistics</Text>
-
+  <View style={styles.separator} />
           <View style={styles.statsRow}>
 
             <View style={styles.statColumn}>
@@ -152,7 +153,7 @@ export default function MenuProdutoInterno() {
 
           {/* TÍTULO ADICIONADO */}
           <Text style={styles.contentTitle}>Related Offers</Text>
-
+  <View style={styles.separator} />
           <Text style={styles.contentText}>• Whitening Kit</Text>
           <Text style={styles.contentText}>• Oral care pack</Text>
         </View>
@@ -309,4 +310,11 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     paddingBottom: 4,
   },
+  separator: {
+  height: 1,
+  backgroundColor: '#eee',
+  width: '100%',
+  marginBottom: 12,
+  marginTop: 4,
+},
 });
