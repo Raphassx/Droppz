@@ -38,7 +38,7 @@ export default function MenuProdutoInterno() {
         useNativeDriver: true,
       }).start();
     } else {
-      fadeAnim.setValue(1); // ← não faz fade-out (não deixa cinza)
+      fadeAnim.setValue(1);
       setSeeMore(false);
     }
   }
@@ -71,7 +71,6 @@ export default function MenuProdutoInterno() {
         The price may vary depending on the store's availability.
       </Text>
 
-      {/* MENU (ACORDEÃO LIVRE) */}
       <View style={styles.tabBar}>
 
         {/* ABOUT */}
@@ -208,18 +207,24 @@ const styles = StyleSheet.create({
   tabItem: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingHorizontal: 8,
+    paddingVertical: 4
   },
+
   tabText: {
     fontSize: 13,
     color: '#999',
     marginLeft: 5,
   },
+
+  /* >>> AQUI AJUSTEI PARA FICAR REALMENTE VERMELHO NA SELEÇÃO <<< */
   tabActive: {
-    backgroundColor: '#fff0f0',
+    backgroundColor: '#ffe5e5',
     borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    borderWidth: 1,
+    borderColor: '#ffcccc',
   },
+
   tabTextActive: {
     color: '#ff2d2d',
     fontWeight: '700',
