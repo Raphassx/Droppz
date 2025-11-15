@@ -4,7 +4,6 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  Platform
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -33,7 +32,7 @@ export default function MenuProdutoInterno() {
         The price may vary depending on the store's availability.
       </Text>
 
-      {/* MENU ACORDEÃO */}
+      {/* MENU */}
       <View style={styles.tabBar}>
 
         {/* ABOUT */}
@@ -86,7 +85,7 @@ export default function MenuProdutoInterno() {
 
       </View>
 
-      {/* ABOUT CONTENT */}
+      {/* ABOUT BOX */}
       {aboutOpen && (
         <View style={styles.aboutBox}>
           {(seeMore ? aboutContent : aboutContent.slice(0, 4)).map((item, i) => (
@@ -109,34 +108,35 @@ export default function MenuProdutoInterno() {
         </View>
       )}
 
-      {/* STATISTICS CONTENT */}
-{statsOpen && (
-  <View style={styles.statsRow}>
+      {/* STATISTICS */}
+      {statsOpen && (
+        <View style={styles.statsRow}>
 
-    <View style={styles.statColumn}>
-      <Text style={styles.statTitle}>Views</Text>
-      <Text style={styles.statNumber}>32.4K</Text>
-    </View>
+          <View style={styles.statColumn}>
+            <Text style={styles.statTitle}>Views</Text>
+            <Text style={styles.statNumber}>32.4K</Text>
+          </View>
 
-    <View style={styles.statColumn}>
-      <Text style={styles.statTitle}>Views</Text>
-      <Text style={styles.statNumber}>32.4K</Text>
-    </View>
+          <View style={styles.statColumn}>
+            <Text style={styles.statTitle}>Views</Text>
+            <Text style={styles.statNumber}>32.4K</Text>
+          </View>
 
-    <View style={styles.statColumn}>
-      <Text style={styles.statTitle}>Views</Text>
-      <Text style={styles.statNumber}>32.4K</Text>
-    </View>
+          <View style={styles.statColumn}>
+            <Text style={styles.statTitle}>Views</Text>
+            <Text style={styles.statNumber}>32.4K</Text>
+          </View>
 
-    <View style={styles.statColumn}>
-      <Text style={styles.statTitle}>Views</Text>
-      <Text style={styles.statNumber}>32.4K</Text>
-    </View>
+          {/* ÚLTIMA COLUNA SEM BORDA */}
+          <View style={[styles.statColumn, { borderRightWidth: 0 }]}>
+            <Text style={styles.statTitle}>Views</Text>
+            <Text style={styles.statNumber}>32.4K</Text>
+          </View>
 
-  </View>
-)}
+        </View>
+      )}
 
-      {/* RELATED CONTENT */}
+      {/* RELATED OFFERS */}
       {relatedOpen && (
         <View style={styles.contentBox}>
           <Text style={styles.sectionTitle}>Related Offers</Text>
@@ -149,11 +149,13 @@ export default function MenuProdutoInterno() {
   );
 }
 
+
 const styles = StyleSheet.create({
   container: {
     marginTop: 15,
     paddingHorizontal: 9,
   },
+
   infoText: {
     fontSize: 11,
     color: '#999',
@@ -198,6 +200,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
+  /* ABOUT */
   aboutBox: {
     marginTop: 10,
     backgroundColor: '#fff',
@@ -206,23 +209,27 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#eee',
   },
+
   aboutText: {
     fontSize: 13,
     marginBottom: 6,
     color: '#555',
   },
+
   seeMoreBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 8,
     alignSelf: 'flex-start',
   },
+
   seeMoreText: {
     color: '#ff2d2d',
     fontWeight: '600',
     marginRight: 4,
   },
 
+  /* RELATED */
   contentBox: {
     marginTop: 10,
     backgroundColor: '#fff',
@@ -231,47 +238,52 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#eee',
   },
+
   sectionTitle: {
     fontSize: 15,
     fontWeight: '700',
     color: '#ff2d2d',
     marginBottom: 10,
   },
+
   contentText: {
     fontSize: 13,
     color: '#555',
     marginBottom: 6,
   },
+
+  /* STATISTICS */
   statsRow: {
-  marginTop: 10,
-  backgroundColor: '#fff',
-  borderRadius: 12,
-  padding: 15,
-  borderWidth: 1,
-  borderColor: '#eee',
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-},
+    marginTop: 10,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 5,
+    borderWidth: 1,
+    borderColor: '#eee',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
 
-statColumn: {
-  alignItems: 'center',
-  flex: 1,
-  borderRightWidth: 1,
-  borderRightColor: '#eee',
-  paddingHorizontal: 5,
-},
-statTitle: {
-  fontSize: 15,
-  color: '#adadadff',
-  fontWeight: '700',
-},
+  statColumn: {
+    flex: 1,
+    alignItems: 'center',
+    borderRightWidth: 1,
+    borderRightColor: '#eee',
+  },
 
-statNumber: {
-  fontSize: 22,
-  color: '#555',
-  marginTop: 4,
-  fontWeight: '600',
-  padding:10,
-},
+  statTitle: {
+    fontSize: 14,
+    color: '#adadad',
+    fontWeight: '400',
+  },
+
+  statNumber: {
+    fontSize: 18,
+    color: '#555',
+    marginTop: 4,
+    fontWeight: '700',
+    paddingBottom: 4,
+  },
 
 });
