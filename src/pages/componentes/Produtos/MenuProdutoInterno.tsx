@@ -167,7 +167,7 @@ export default function MenuProdutoInterno() {
 const styles = StyleSheet.create({
   container: {
     marginTop: 15,
-    paddingHorizontal: 15,
+    paddingHorizontal: 9,
   },
   infoText: {
     fontSize: 11,
