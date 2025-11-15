@@ -1,20 +1,12 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
-  Animated,
-  LayoutAnimation,
-  UIManager,
   Platform
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-
-// habilita animação no Android
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
 
 export default function MenuProdutoInterno() {
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -22,38 +14,6 @@ export default function MenuProdutoInterno() {
   const [relatedOpen, setRelatedOpen] = useState(false);
 
   const [seeMore, setSeeMore] = useState(false);
-
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-
-  // ⭐ AJUSTE PARA BOTÃO VOLTAR AO NORMAL AO FECHAR
-  function toggleAbout() {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-
-    const newState = !aboutOpen;
-    setAboutOpen(newState);
-
-    if (newState) {
-      fadeAnim.setValue(0); 
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 250,
-        useNativeDriver: true,
-      }).start();
-    } else {
-      fadeAnim.setValue(0); // <- volta ao normal (sem transparência)
-      setSeeMore(false);
-    }
-  }
-
-  function toggleStats() {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setStatsOpen((prev) => !prev);
-  }
-
-  function toggleRelated() {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setRelatedOpen((prev) => !prev);
-  }
 
   const aboutContent = [
     "Payment method: Cash",
@@ -79,7 +39,10 @@ export default function MenuProdutoInterno() {
         {/* ABOUT */}
         <TouchableOpacity
           style={[styles.tabItem, aboutOpen && styles.tabActive]}
-          onPress={toggleAbout}
+          onPress={() => {
+            setAboutOpen(!aboutOpen);
+            if (aboutOpen) setSeeMore(false);
+          }}
         >
           <Ionicons
             name="information-circle-outline"
@@ -94,7 +57,7 @@ export default function MenuProdutoInterno() {
         {/* STATISTICS */}
         <TouchableOpacity
           style={[styles.tabItem, statsOpen && styles.tabActive]}
-          onPress={toggleStats}
+          onPress={() => setStatsOpen(!statsOpen)}
         >
           <Ionicons
             name="stats-chart-outline"
@@ -109,7 +72,7 @@ export default function MenuProdutoInterno() {
         {/* RELATED */}
         <TouchableOpacity
           style={[styles.tabItem, relatedOpen && styles.tabActive]}
-          onPress={toggleRelated}
+          onPress={() => setRelatedOpen(!relatedOpen)}
         >
           <Ionicons
             name="paper-plane-outline"
@@ -125,22 +88,7 @@ export default function MenuProdutoInterno() {
 
       {/* ABOUT CONTENT */}
       {aboutOpen && (
-        <Animated.View
-          style={[
-            styles.aboutBox,
-            {
-              opacity: fadeAnim,
-              transform: [
-                {
-                  translateY: fadeAnim.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [20, 0],
-                  })
-                }
-              ]
-            }
-          ]}
-        >
+        <View style={styles.aboutBox}>
           {(seeMore ? aboutContent : aboutContent.slice(0, 4)).map((item, i) => (
             <Text key={i} style={styles.aboutText}>{item}</Text>
           ))}
@@ -158,7 +106,7 @@ export default function MenuProdutoInterno() {
               color="#ff2d2d"
             />
           </TouchableOpacity>
-        </Animated.View>
+        </View>
       )}
 
       {/* STATISTICS CONTENT */}
