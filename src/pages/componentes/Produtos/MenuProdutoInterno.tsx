@@ -23,7 +23,7 @@ export default function MenuProdutoInterno() {
 
   const [seeMore, setSeeMore] = useState(false);
 
-  const fadeAnim = useRef(new Animated.Value(1)).current;
+  const fadeAnim = useRef(new Animated.Value(0)).current;
 
   function toggleAbout() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -32,16 +32,17 @@ export default function MenuProdutoInterno() {
     setAboutOpen(newState);
 
     if (newState) {
-      // FADE-IN somente ao abrir
-      fadeAnim.setValue(0);
       Animated.timing(fadeAnim, {
         toValue: 1,
         duration: 250,
         useNativeDriver: true,
       }).start();
     } else {
-      // ❗ SEM FADE-OUT – mantém opacidade 1 para não ficar cinza/transparent
-      fadeAnim.setValue(1);
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 180,
+        useNativeDriver: true,
+      }).start();
       setSeeMore(false);
     }
   }
@@ -74,7 +75,7 @@ export default function MenuProdutoInterno() {
         The price may vary depending on the store's availability.
       </Text>
 
-      {/* MENU (AGORA ACORDEÃO) */}
+      {/* MENU (AGORA FUNCIONA COMO ACORDEÃO, NÃO MAIS TABS) */}
       <View style={styles.tabBar}>
 
         {/* ABOUT */}
