@@ -84,9 +84,9 @@ export default function Login() {
   style={styles.linkContainer}
   onPress={() => navigation.navigate('Inicio')} // 👈 Adiciona navegação
 >
-  <Text style={styles.linkText}>Register Later</Text>
-  <View style={styles.iconCircle}>
-    <Ionicons name="arrow-forward" size={20} color="#fff" />
+  <Text style={styles.linkText}> Register Later</Text>
+   <View style={styles.iconCircle}>
+<Ionicons name="arrow-forward" size={20} color="#fff" />
   </View>
 </TouchableOpacity>
       </View>
@@ -147,6 +147,7 @@ const styles = StyleSheet.create({
     color: '#00D8B6',
     fontSize: 19,
     marginLeft: 10,
+    padding:4,
   },
   iconCircle: {
     width: 30,
@@ -155,5 +156,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#00D8B6',
     alignItems: 'center',
     justifyContent: 'center',
+
   },
 });
