@@ -21,7 +21,6 @@ export default function MenuProdutoInterno() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [seeMore, setSeeMore] = useState(false);
 
-  // Fade animation
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   function toggleAbout() {
@@ -89,7 +88,7 @@ export default function MenuProdutoInterno() {
           style={[styles.tabItem, activeTab === 'Statistics' && styles.tabActive]}
           onPress={() => {
             setActiveTab('Statistics');
-            setAboutOpen(false);
+            // ❗ NÃO fecha o About
           }}
         >
           <Ionicons
@@ -107,7 +106,7 @@ export default function MenuProdutoInterno() {
           style={[styles.tabItem, activeTab === 'Related' && styles.tabActive]}
           onPress={() => {
             setActiveTab('Related');
-            setAboutOpen(false);
+            // ❗ NÃO fecha o About
           }}
         >
           <Ionicons
@@ -122,8 +121,9 @@ export default function MenuProdutoInterno() {
 
       </View>
 
-      {/* CONTEÚDO DO ABOUT COM FADE + SLIDE */}
-      {activeTab === 'About' && aboutOpen && (
+
+      {/* ABOUT CONTENT */}
+      {aboutOpen && (
         <Animated.View
           style={[
             styles.aboutBox,
@@ -144,7 +144,6 @@ export default function MenuProdutoInterno() {
             <Text key={i} style={styles.aboutText}>{item}</Text>
           ))}
 
-          {/* VER MAIS / VER MENOS */}
           <TouchableOpacity
             onPress={() => setSeeMore(!seeMore)}
             style={styles.seeMoreBtn}
@@ -160,6 +159,26 @@ export default function MenuProdutoInterno() {
           </TouchableOpacity>
         </Animated.View>
       )}
+
+      {/* STATISTICS CONTENT */}
+      {activeTab === 'Statistics' && (
+        <View style={styles.contentBox}>
+          <Text style={styles.sectionTitle}>Statistics</Text>
+          <Text style={styles.contentText}>• 98% approval</Text>
+          <Text style={styles.contentText}>• 230 reviews analyzed</Text>
+          <Text style={styles.contentText}>• Monthly demand: High</Text>
+        </View>
+      )}
+
+      {/* RELATED CONTENT */}
+      {activeTab === 'Related' && (
+        <View style={styles.contentBox}>
+          <Text style={styles.sectionTitle}>Related Offers</Text>
+          <Text style={styles.contentText}>• Whitening Kit</Text>
+          <Text style={styles.contentText}>• Oral care pack</Text>
+        </View>
+      )}
+
     </View>
   );
 }
@@ -229,4 +248,24 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginRight: 4,
   },
+
+  contentBox: {
+    marginTop: 10,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 15,
+    borderWidth: 1,
+    borderColor: '#eee',
+  },
+  sectionTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#ff2d2d',
+    marginBottom: 10,
+  },
+  contentText: {
+    fontSize: 13,
+    color: '#555',
+    marginBottom: 6,
+  }
 });
