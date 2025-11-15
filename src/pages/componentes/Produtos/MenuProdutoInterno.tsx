@@ -88,6 +88,10 @@ export default function MenuProdutoInterno() {
       {/* ABOUT BOX */}
       {aboutOpen && (
         <View style={styles.aboutBox}>
+
+          {/* TÍTULO ADICIONADO */}
+          <Text style={styles.contentTitle}>About</Text>
+
           {(seeMore ? aboutContent : aboutContent.slice(0, 4)).map((item, i) => (
             <Text key={i} style={styles.aboutText}>{item}</Text>
           ))}
@@ -110,36 +114,45 @@ export default function MenuProdutoInterno() {
 
       {/* STATISTICS */}
       {statsOpen && (
-        <View style={styles.statsRow}>
+        <View style={styles.statsBox}>
 
-          <View style={styles.statColumn}>
-            <Text style={styles.statTitle}>Views</Text>
-            <Text style={styles.statNumber}>32.4K</Text>
+          {/* TÍTULO ADICIONADO */}
+          <Text style={styles.contentTitle}>Statistics</Text>
+
+          <View style={styles.statsRow}>
+
+            <View style={styles.statColumn}>
+              <Text style={styles.statTitle}>Views</Text>
+              <Text style={styles.statNumber}>32.4K</Text>
+            </View>
+
+            <View style={styles.statColumn}>
+              <Text style={styles.statTitle}>Views</Text>
+              <Text style={styles.statNumber}>32.4K</Text>
+            </View>
+
+            <View style={styles.statColumn}>
+              <Text style={styles.statTitle}>Views</Text>
+              <Text style={styles.statNumber}>32.4K</Text>
+            </View>
+
+            {/* ÚLTIMA COLUNA SEM BORDA */}
+            <View style={[styles.statColumn, { borderRightWidth: 0 }]}>
+              <Text style={styles.statTitle}>Views</Text>
+              <Text style={styles.statNumber}>32.4K</Text>
+            </View>
+
           </View>
-
-          <View style={styles.statColumn}>
-            <Text style={styles.statTitle}>Views</Text>
-            <Text style={styles.statNumber}>32.4K</Text>
-          </View>
-
-          <View style={styles.statColumn}>
-            <Text style={styles.statTitle}>Views</Text>
-            <Text style={styles.statNumber}>32.4K</Text>
-          </View>
-
-          {/* ÚLTIMA COLUNA SEM BORDA */}
-          <View style={[styles.statColumn, { borderRightWidth: 0 }]}>
-            <Text style={styles.statTitle}>Views</Text>
-            <Text style={styles.statNumber}>32.4K</Text>
-          </View>
-
         </View>
       )}
 
       {/* RELATED OFFERS */}
       {relatedOpen && (
         <View style={styles.contentBox}>
-          <Text style={styles.sectionTitle}>Related Offers</Text>
+
+          {/* TÍTULO ADICIONADO */}
+          <Text style={styles.contentTitle}>Related Offers</Text>
+
           <Text style={styles.contentText}>• Whitening Kit</Text>
           <Text style={styles.contentText}>• Oral care pack</Text>
         </View>
@@ -200,6 +213,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
+  /* TÍTULO DO CONTEÚDO */
+  contentTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#ff2d2d',
+    marginBottom: 10,
+  },
+
   /* ABOUT */
   aboutBox: {
     marginTop: 10,
@@ -253,16 +274,19 @@ const styles = StyleSheet.create({
   },
 
   /* STATISTICS */
-  statsRow: {
+  statsBox: {
     marginTop: 10,
     backgroundColor: '#fff',
     borderRadius: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 5,
+    padding: 15,
     borderWidth: 1,
     borderColor: '#eee',
+  },
+
+  statsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    paddingTop: 10,
   },
 
   statColumn: {
@@ -285,5 +309,4 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     paddingBottom: 4,
   },
-
 });
