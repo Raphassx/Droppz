@@ -3,8 +3,9 @@ import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
+import MenuProdutoInterno from './MenuProdutoInterno'; // import do novo componente
 
-const { width } = Dimensions.get("window"); // largura da tela
+const { width } = Dimensions.get("window");
 
 function ProductExtraSection() {
   const [likes, setLikes] = React.useState(2154);
@@ -14,86 +15,60 @@ function ProductExtraSection() {
   return (
     <View style={extraStyles.container}>
 
-     {/* Linha de botões 👍 número 👎 e outros na mesma linha */}
-<View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',paddingHorizontal:20 }}>
-
-    <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 8,borderRadius: 25,
-    borderWidth: 1,borderColor: '#ecececff',padding:8,paddingHorizontal:20 }]}>
-    <Ionicons name="flag-outline" size={24} color="#555" />
-  </TouchableOpacity>
-
-
-<View style={{flexDirection: 'row',justifyContent: 'space-around', borderRadius: 25,paddingVertical: 10,
-    borderWidth: 1,borderColor: '#ecececff', }}>
-  {/* 👍 */}
-  <TouchableOpacity
-    style={extraStyles.iconButtonRound}
-    onPress={() => {
-      if (!liked) {
-        setLikes(likes + 1);
-        setLiked(true);
-        if (disliked) setDisliked(false);
-      } else {
-        setLikes(likes - 1);
-        setLiked(false);
-      }
-    }}
-  >
-    <Ionicons
-      name={liked ? "thumbs-up" : "thumbs-up-outline"}
-      size={24}
-      color={liked ? '#2ecc71' : '#555'}
-    />
-  </TouchableOpacity>
-
-  {/* Número */}
-  <Text style={[extraStyles.likeCount, { marginHorizontal: 8, fontWeight:'bold' }]}>{likes}</Text>
-
-  {/* 👎 */}
-  <TouchableOpacity
-    style={extraStyles.iconButtonRound}
-    onPress={() => {
-      setDisliked(!disliked);
-      if (liked) setLiked(false);
-    }}
-  >
-    <Ionicons
-      name={disliked ? "thumbs-down" : "thumbs-down-outline"}
-      size={24}
-      color={disliked ? '#ff2d2d' : '#555'}
-    />
-  </TouchableOpacity>
-</View>
-  
-  <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 8,borderRadius: 25,
-    borderWidth: 1,borderColor: '#ecececff',padding:8,paddingHorizontal:20 }]}>
-    <Ionicons name="logo-whatsapp" size={25} color="#2ecc71" />
-  </TouchableOpacity>
-</View>
-
-
-      {/* Texto informativo */}
-      <Text style={extraStyles.infoText}>
-        The price may vary depending on the store's availability.
-      </Text>
-
-      {/* Barra inferior de navegação */}
-      <View style={extraStyles.tabBar}>
-        <TouchableOpacity style={[extraStyles.tabItem, extraStyles.tabActive]}>
-          <Ionicons name="information-circle-outline" size={18} color="#ff2d2d" />
-          <Text style={[extraStyles.tabText, extraStyles.tabTextActive]}>About</Text>
+      {/* Linha de botões 👍 número 👎 e outros na mesma linha */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 }}>
+        <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 }]}>
+          <Ionicons name="flag-outline" size={24} color="#555" />
         </TouchableOpacity>
 
-        <TouchableOpacity style={extraStyles.tabItem}>
-          <Ionicons name="stats-chart-outline" size={18} color="#999" />
-          <Text style={extraStyles.tabText}>Statistics</Text>
-        </TouchableOpacity>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-around', borderRadius: 25, paddingVertical: 10, borderWidth: 1, borderColor: '#ecececff' }}>
+          {/* 👍 */}
+          <TouchableOpacity
+            style={extraStyles.iconButtonRound}
+            onPress={() => {
+              if (!liked) {
+                setLikes(likes + 1);
+                setLiked(true);
+                if (disliked) setDisliked(false);
+              } else {
+                setLikes(likes - 1);
+                setLiked(false);
+              }
+            }}
+          >
+            <Ionicons
+              name={liked ? "thumbs-up" : "thumbs-up-outline"}
+              size={24}
+              color={liked ? '#2ecc71' : '#555'}
+            />
+          </TouchableOpacity>
 
-        <TouchableOpacity style={extraStyles.tabItem}>
-          <Ionicons name="paper-plane-outline" size={18} color="#999" />
-          <Text style={extraStyles.tabText}>Related Offers</Text>
+          {/* Número */}
+          <Text style={[extraStyles.likeCount, { marginHorizontal: 8, fontWeight: 'bold' }]}>{likes}</Text>
+
+          {/* 👎 */}
+          <TouchableOpacity
+            style={extraStyles.iconButtonRound}
+            onPress={() => {
+              setDisliked(!disliked);
+              if (liked) setLiked(false);
+            }}
+          >
+            <Ionicons
+              name={disliked ? "thumbs-down" : "thumbs-down-outline"}
+              size={24}
+              color={disliked ? '#ff2d2d' : '#555'}
+            />
+          </TouchableOpacity>
+        </View>
+
+        <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 }]}>
+          <Ionicons name="logo-whatsapp" size={25} color="#2ecc71" />
         </TouchableOpacity>
       </View>
+
+      {/* INSERÇÃO DO COMPONENTE DE MENU SEPARADO */}
+      <MenuProdutoInterno />
     </View>
   );
 }
@@ -104,42 +79,24 @@ export default function Produto() {
   const { produto } = route.params as any;
 
   const [currentIndex, setCurrentIndex] = React.useState(0);
-  const [progress, setProgress] = React.useState(0.10); 
-  const [favorito, setFavorito] = React.useState(false); 
+  const [progress, setProgress] = React.useState(0.10);
+  const [favorito, setFavorito] = React.useState(false);
 
   return (
     <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: 35 }}>
-
       {/* 🔵 TOPO */}
       <View style={styles.topHeader}>
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
-          style={{
-            borderRadius: 10,
-            backgroundColor: '#ffffff',
-            padding: 8,
-            borderColor: '#eee',
-            borderWidth: 1
-          }}
-        >
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{ borderRadius: 10, backgroundColor: '#fff', padding: 8, borderColor: '#eee', borderWidth: 1 }}>
           <Ionicons name="chevron-back" size={26} color="#222" />
         </TouchableOpacity>
 
         <View style={styles.headerCenter}>
-          <Image
-            source={require('../../assets/bemol-icon.png')}
-            style={styles.storeLogo}
-          />
+          <Image source={require('../../assets/bemol-icon.png')} style={styles.storeLogo} />
           <View style={{ marginLeft: 8 }}>
             <Text style={styles.promoLabel}>Store promotion</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={styles.storeName}>{produto.store}</Text>
-              <Ionicons
-                name="checkmark-circle"
-                size={14}
-                color="#2ecc71"
-                style={{ marginLeft: 4 }}
-              />
+              <Ionicons name="checkmark-circle" size={14} color="#2ecc71" style={{ marginLeft: 4 }} />
             </View>
           </View>
         </View>
@@ -152,15 +109,12 @@ export default function Produto() {
 
       {/* 🔻 CARD PRINCIPAL */}
       <View style={styles.card}>
-
         <View style={styles.headerRow}>
           <View style={styles.headerInfo}>
             <Text style={styles.store}>Portable electrics</Text>
           </View>
-
           <Text style={styles.categoryRight}>
-            <Ionicons name="trending-down-outline" size={18} color="#000000ff" />
-            Lowest price
+            <Ionicons name="trending-down-outline" size={18} color="#000000ff" /> Lowest price
           </Text>
         </View>
 
@@ -177,33 +131,17 @@ export default function Produto() {
             }}
             scrollEventThrottle={16}
           >
-            <Image
-              style={styles.productImage}
-              source={require('../../assets/geladeiraDroppz.png')}
-            />
-            <Image
-              style={styles.productImage}
-              source={require('../../assets/geladeiraDroppzDentro.png')}
-            />
-            <Image
-              style={styles.productImage}
-              source={require('../../assets/geladeiraDroppzAtras.png')}
-            />
+            <Image style={styles.productImage} source={require('../../assets/geladeiraDroppz.png')} />
+            <Image style={styles.productImage} source={require('../../assets/geladeiraDroppzDentro.png')} />
+            <Image style={styles.productImage} source={require('../../assets/geladeiraDroppzAtras.png')} />
           </ScrollView>
 
           {/* Botão de favoritar */}
           <TouchableOpacity
-            style={[
-              styles.heartBtn,
-              favorito && { backgroundColor: '#ff2d2d', borderColor: '#ff2d2d' },
-            ]}
+            style={[styles.heartBtn, favorito && { backgroundColor: '#ff2d2d', borderColor: '#ff2d2d' }]}
             onPress={() => setFavorito(!favorito)}
           >
-            <Ionicons
-              name="heart"
-              size={18}
-              color={favorito ? "#fff" : "#999"}
-            />
+            <Ionicons name="heart" size={18} color={favorito ? "#fff" : "#999"} />
           </TouchableOpacity>
 
           <View style={styles.pageIndicator}>
@@ -217,27 +155,15 @@ export default function Produto() {
         </View>
 
         <View style={styles.progressBarContainer}>
-          <LinearGradient
-            colors={['#ff6700', '#3b82f6', '#20c997']} 
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={styles.progressFill}
-          />
-
-          <View style={[
-            styles.progressThumb, 
-            { left: `${progress * 100}%` } 
-          ]} />
+          <LinearGradient colors={['#ff6700', '#3b82f6', '#20c997']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.progressFill} />
+          <View style={[styles.progressThumb, { left: `${progress * 100}%` }]} />
         </View>
 
         <Text style={styles.title}>{produto.title}</Text>
 
         <View style={styles.pricesRow}>
           <Text style={styles.price}>R$ {produto.price.toFixed(3)}</Text>
-
-          {produto.oldPrice > 0 && (
-            <Text style={styles.oldPrice}>R$ {produto.oldPrice.toFixed(3)}</Text>
-          )}
+          {produto.oldPrice > 0 && <Text style={styles.oldPrice}>R$ {produto.oldPrice.toFixed(3)}</Text>}
         </View>
 
         <TouchableOpacity style={styles.btn}>
@@ -246,7 +172,6 @@ export default function Produto() {
 
         {/* INSERÇÃO DO COMPONENTE EXTRA */}
         <ProductExtraSection />
-
       </View>
     </View>
   );
