@@ -11,15 +11,34 @@ function ProductExtraSection() {
   const [likes, setLikes] = React.useState(2154);
   const [liked, setLiked] = React.useState(false);
   const [disliked, setDisliked] = React.useState(false);
+  const [flagged, setFlagged] = React.useState(false);
+
 
   return (
     <View style={extraStyles.container}>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 }}>
-        <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 }]}>
-          <Ionicons name="flag-outline" size={24} color="#555" />
-        </TouchableOpacity>
-
+      
+<TouchableOpacity
+  style={[
+    extraStyles.iconButton,
+    {
+      marginLeft: 8,
+      borderRadius: 25,
+      borderWidth: 1,
+      borderColor: '#ecececff',
+      padding: 8,
+      paddingHorizontal: 20,
+    },
+  ]}
+  onPress={() => setFlagged(!flagged)}
+>
+  <Ionicons
+    name={flagged ? "flag" : "flag-outline"} // alterna entre sólido e contorno
+    size={24}
+    color={flagged ? "#FFD700" : "#555"} // amarelo quando preenchido
+  />
+</TouchableOpacity>
         <View style={{ flexDirection: 'row', justifyContent: 'space-around', borderRadius: 25, paddingVertical: 10, borderWidth: 1, borderColor: '#ecececff' }}>
           <TouchableOpacity
             style={extraStyles.iconButtonRound}
