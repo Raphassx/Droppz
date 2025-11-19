@@ -150,7 +150,10 @@ export default function MenuProdutoInterno() {
       {relatedOpen && (
         <View style={styles.relatedBox}>
           
-          <Text style={styles.contentTitle}>Related Offers</Text>
+       <View style={styles.titleWithIcon}>
+  <Ionicons name="compass-outline" size={18} color="#ff2d2d" />
+  <Text style={styles.contentTitle}>Explore + Related Offers</Text>
+</View>
           <View style={styles.separator} />
 
           {[
@@ -182,10 +185,11 @@ export default function MenuProdutoInterno() {
                 <Text style={styles.productOldPrice}>{item.oldPrice}</Text>
               </View>
 
-              <View style={styles.likeBadge}>
-                <Ionicons name="heart" size={14} color="#fff" />
-                <Text style={styles.likeText}>15</Text>
-              </View>
+             <View style={styles.likeBadge}>
+  <Ionicons name="thumbs-up" size={16} color="#ff2d2d" />
+  <Text style={styles.likeNumber}>15</Text>
+</View>
+
             </View>
           ))}
 
@@ -252,7 +256,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: '#ff2d2d',
-    marginBottom: 10,
+    marginBottom: 0,
   },
 
   separator: {
@@ -381,22 +385,36 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
 
-  likeBadge: {
-    position: 'absolute',
-    top: 8,
-    right: 8,
-    backgroundColor: '#ff2d2d',
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
   likeText: {
     color: '#fff',
     marginLeft: 3,
     fontSize: 12,
     fontWeight: '600',
   },
+
+  likeBadge: {
+  position: 'absolute',
+  top: 8,
+  right: 1,
+  paddingHorizontal: 5,
+  paddingVertical: 3,
+  flexDirection: 'row',
+  alignItems: 'center',
+
+},
+
+likeNumber: {
+  color: '#000',
+  marginLeft: 4,
+  fontSize: 12,
+  fontWeight: '600',
+},
+
+titleWithIcon: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: 10,
+},
+
+
 });
