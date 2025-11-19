@@ -155,23 +155,23 @@ export default function MenuProdutoInterno() {
 
           {[
             {
-              img: "https://m.media-amazon.com/images/I/61ewyUB3Y0L._AC_SY450_.jpg",
+              img: require("../../assets/geladeiraDroppz.png"),
               title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
               price: "R$ 1.142",
               oldPrice: "R$ 1.950",
-            },
-            {
-              img: "https://m.media-amazon.com/images/I/61ewyUB3Y0L._AC_SY450_.jpg",
+},
+                 {
+              img: require("../../assets/geladeiraDroppz.png"),
               title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
               price: "R$ 1.142",
               oldPrice: "R$ 1.950",
-            },
-            {
-              img: "https://m.media-amazon.com/images/I/61ewyUB3Y0L._AC_SY450_.jpg",
+},
+                 {
+              img: require("../../assets/geladeiraDroppz.png"),
               title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
               price: "R$ 1.142",
               oldPrice: "R$ 1.950",
-            },
+},
           ].map((item, i) => (
             <View key={i} style={styles.productCard}>
               <Image source={{ uri: item.img }} style={styles.productImage} />
