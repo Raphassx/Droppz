@@ -69,7 +69,7 @@ export default function MenuProdutoInterno() {
           </Text>
         </TouchableOpacity>
 
-        {/* RELATED */}
+        {/* RELATED OFFERS */}
         <TouchableOpacity
           style={[styles.tabItem, relatedOpen && styles.tabActive]}
           onPress={() => setRelatedOpen(!relatedOpen)}
@@ -146,7 +146,7 @@ export default function MenuProdutoInterno() {
         </View>
       )}
 
-      {/* RELATED OFFERS — NOVO LAYOUT IGUAL A IMAGEM */}
+      {/* RELATED OFFERS — AJUSTADO COM IMAGEM LOCAL + TAMANHO */}
       {relatedOpen && (
         <View style={styles.relatedBox}>
           
@@ -159,22 +159,22 @@ export default function MenuProdutoInterno() {
               title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
               price: "R$ 1.142",
               oldPrice: "R$ 1.950",
-},
-                 {
+            },
+            {
               img: require("../../assets/geladeiraDroppz.png"),
               title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
               price: "R$ 1.142",
               oldPrice: "R$ 1.950",
-},
-                 {
+            },
+            {
               img: require("../../assets/geladeiraDroppz.png"),
               title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
               price: "R$ 1.142",
               oldPrice: "R$ 1.950",
-},
+            },
           ].map((item, i) => (
             <View key={i} style={styles.productCard}>
-              <Image source={{ uri: item.img }} style={styles.productImage} />
+              <Image source={item.img} style={styles.productImage} />
 
               <View style={styles.productInfo}>
                 <Text style={styles.productTitle}>{item.title}</Text>
@@ -198,6 +198,7 @@ export default function MenuProdutoInterno() {
 
 
 const styles = StyleSheet.create({
+
   container: {
     marginTop: 15,
     paddingHorizontal: 9,
@@ -328,7 +329,7 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
 
-  /* RELATED OFFERS — IGUAL À IMAGEM */
+  /* RELATED OFFERS — AJUSTADO */
   relatedBox: {
     marginTop: 10,
     backgroundColor: '#fff',
@@ -350,8 +351,8 @@ const styles = StyleSheet.create({
   },
 
   productImage: {
-    width: 70,
-    height: 70,
+    width: 75,     // 👈 AJUSTE AQUI  
+    height: 75,    // 👈 AJUSTE AQUI
     borderRadius: 8,
     marginRight: 12,
   },
