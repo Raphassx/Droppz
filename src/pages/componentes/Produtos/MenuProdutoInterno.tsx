@@ -14,6 +14,7 @@ export default function MenuProdutoInterno() {
   const [relatedOpen, setRelatedOpen] = useState(false);
 
   const [seeMore, setSeeMore] = useState(false);
+  const [showAll, setShowAll] = useState(false); // NOVO estado para controlar quantos produtos mostrar
 
   const aboutContent = [
     "Payment method: Cash",
@@ -24,6 +25,52 @@ export default function MenuProdutoInterno() {
     "Natural whitening",
     "Protection against impurities",
     "Volume: 3 units, 90g",
+  ];
+
+  // Lista de produtos para Related Offers
+  const productsList = [
+    {
+      img: require("../../assets/geladeiraDroppz.png"),
+      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+      price: "R$ 1.142",
+      oldPrice: "R$ 1.950",
+    },
+    {
+      img: require("../../assets/geladeiraDroppz.png"),
+      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+      price: "R$ 1.142",
+      oldPrice: "R$ 1.950",
+    },
+    {
+      img: require("../../assets/geladeiraDroppz.png"),
+      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+      price: "R$ 1.142",
+      oldPrice: "R$ 1.950",
+    },
+    {
+      img: require("../../assets/geladeiraDroppz.png"),
+      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+      price: "R$ 1.142",
+      oldPrice: "R$ 1.950",
+    },
+    {
+      img: require("../../assets/geladeiraDroppz.png"),
+      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+      price: "R$ 1.142",
+      oldPrice: "R$ 1.950",
+    },
+    {
+      img: require("../../assets/geladeiraDroppz.png"),
+      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+      price: "R$ 1.142",
+      oldPrice: "R$ 1.950",
+    },
+    {
+      img: require("../../assets/geladeiraDroppz.png"),
+      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+      price: "R$ 1.142",
+      oldPrice: "R$ 1.950",
+    },
   ];
 
   return (
@@ -99,9 +146,9 @@ export default function MenuProdutoInterno() {
 
           <TouchableOpacity
             onPress={() => setSeeMore(!seeMore)}
-            style={styles.seeMoreButton}
+            style={styles.seeMoreBtn}
           >
-            <Text style={styles.seeMoreButtonText}>
+            <Text style={styles.seeMoreText}>
               {seeMore ? "See less" : "See more"}
             </Text>
             <Ionicons
@@ -146,7 +193,7 @@ export default function MenuProdutoInterno() {
         </View>
       )}
 
-      {/* RELATED OFFERS — AJUSTADO COM IMAGEM LOCAL + TAMANHO */}
+      {/* RELATED OFFERS — AJUSTADO COM IMAGEM LOCAL + TAMANHO E BOTÃO VER MAIS */}
       {relatedOpen && (
         <View style={styles.relatedBox}>
           
@@ -157,51 +204,7 @@ export default function MenuProdutoInterno() {
           
           <View style={styles.separator} />
 
-          {[
-            {
-              img: require("../../assets/geladeiraDroppz.png"),
-              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-              price: "R$ 1.142",
-              oldPrice: "R$ 1.950",
-            },
-            {
-              img: require("../../assets/geladeiraDroppz.png"),
-              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-              price: "R$ 1.142",
-              oldPrice: "R$ 1.950",
-            },
-            {
-              img: require("../../assets/geladeiraDroppz.png"),
-              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-              price: "R$ 1.142",
-              oldPrice: "R$ 1.950",
-            },
-            {
-              img: require("../../assets/geladeiraDroppz.png"),
-              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-              price: "R$ 1.142",
-              oldPrice: "R$ 1.950",
-            },
-            {
-              img: require("../../assets/geladeiraDroppz.png"),
-              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-              price: "R$ 1.142",
-              oldPrice: "R$ 1.950",
-            },
-
-            {
-              img: require("../../assets/geladeiraDroppz.png"),
-              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-              price: "R$ 1.142",
-              oldPrice: "R$ 1.950",
-            },
-            {
-              img: require("../../assets/geladeiraDroppz.png"),
-              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-              price: "R$ 1.142",
-              oldPrice: "R$ 1.950",
-            },
-          ].map((item, i) => (
+          {(showAll ? productsList : productsList.slice(0, 4)).map((item, i) => (
             <View key={i} style={styles.productCard}>
               <Image source={item.img} style={styles.productImage} />
 
@@ -228,6 +231,39 @@ export default function MenuProdutoInterno() {
 
             </View>
           ))}
+
+         {!showAll && productsList.length > 4 && (
+  <TouchableOpacity
+    style={styles.loadMoreBtn}
+    onPress={() => setShowAll(true)}
+  >
+    <Text style={styles.loadMoreText}>see more <Ionicons
+      name="chevron-down"
+      size={16}
+      color="#ff2d2d"
+      style={{ marginLeft: 6 }}
+    /></Text>
+    
+  </TouchableOpacity>
+)}
+
+
+          {/* BOTÃO VOLTAR */}
+          {showAll && (
+            <TouchableOpacity
+              style={styles.loadMoreBtn}
+              onPress={() => setShowAll(false)}
+            >
+              <Text style={styles.loadMoreText}>see less 
+                <Ionicons
+      name="chevron-up"
+      size={16}
+      color="#ff2d2d"
+      style={{ marginLeft: 8 }}
+    />
+              </Text>
+            </TouchableOpacity>
+          )}
 
         </View>
       )}
@@ -318,24 +354,17 @@ const styles = StyleSheet.create({
     color: '#555',
   },
 
-  seeMoreButton: {
+  seeMoreBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 6,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    alignSelf: 'center',
-    width: 110,
-    borderWidth: 0,
+    marginTop: 8,
+    alignSelf: 'flex-start',
   },
 
-  seeMoreButtonText: {
-    fontSize: 13,
+  seeMoreText: {
     color: '#ff2d2d',
     fontWeight: '600',
-    marginRight: 6,
+    marginRight: 4,
   },
 
   /* STATISTICS */
@@ -471,4 +500,17 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
 
+  /* BOTÕES VER MAIS / VOLTAR */
+  loadMoreBtn: {
+    marginTop: 10,
+    paddingVertical: 10,
+    borderRadius: 10,
+    alignItems: "center",
+  },
+
+  loadMoreText: {
+    fontSize: 16,
+    color: "#ff2d2d",
+    fontWeight: "700",
+  },
 });
