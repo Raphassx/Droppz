@@ -1,0 +1,125 @@
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
+interface VerificacaoMenuProps {
+  modalVisible: boolean;
+  setModalVisible: (visible: boolean) => void;
+}
+
+export default function VerificacaoMenu({ modalVisible, setModalVisible }: VerificacaoMenuProps) {
+  return (
+    <View style={styles.overlay}>
+      <View style={styles.box}>
+        {/* HEADER */}
+        <View style={styles.header}>
+          <Text style={styles.title}>Verification</Text>
+          <TouchableOpacity onPress={() => setModalVisible(false)}>
+            <Ionicons name="close" size={22} color="#333" />
+          </TouchableOpacity>
+        </View>
+
+        {/* DESCRIPTION */}
+        <Text style={styles.description}>
+          Validate your phone, it is done only once in order to register
+        </Text>
+
+        {/* INPUT */}
+        <View style={styles.inputBox}>
+          <Text style={styles.placeholder}>Enter your phone</Text>
+        </View>
+
+        {/* BUTTONS */}
+        <View style={styles.buttonRow}>
+          <TouchableOpacity
+            style={styles.btnCancel}
+            onPress={() => setModalVisible(false)}
+          >
+            <Text style={styles.cancelText}>Cancel</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.btnSend}>
+            <Text style={styles.sendText}>Send code</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 25,
+  },
+  box: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    padding: 20,
+    elevation: 6,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#111',
+  },
+  description: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 15,
+  },
+  inputBox: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 15,
+    marginTop: 4,
+    marginBottom: 20,
+  },
+  placeholder: {
+    fontSize: 15,
+    color: '#999',
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  btnCancel: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#d9d9d9',
+    paddingVertical: 12,
+    borderRadius: 10,
+    marginRight: 10,
+  },
+  cancelText: {
+    textAlign: 'center',
+    fontSize: 15,
+    color: '#333',
+    fontWeight: '500',
+  },
+  btnSend: {
+    flex: 1,
+    backgroundColor: '#ff2d2d',
+    paddingVertical: 12,
+    borderRadius: 10,
+  },
+  sendText: {
+    textAlign: 'center',
+    fontSize: 15,
+    color: '#fff',
+    fontWeight: '600',
+  },
+});

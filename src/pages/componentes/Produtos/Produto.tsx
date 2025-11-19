@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions, Modal } from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -12,7 +12,7 @@ function ProductExtraSection() {
   const [liked, setLiked] = React.useState(false);
   const [disliked, setDisliked] = React.useState(false);
   const [flagged, setFlagged] = React.useState(false);
-  const [modalVisible, setModalVisible] = React.useState(false); // 👈 Modal state
+  const [modalVisible, setModalVisible] = React.useState(false); // Mantém estado caso o novo modal precise
 
   return (
     <View style={extraStyles.container}>
@@ -71,7 +71,7 @@ function ProductExtraSection() {
         {/* WHATSAPP */}
         <TouchableOpacity
           style={extraStyles.whatsappButton}
-          onPress={() => setModalVisible(true)} // 👈 abrir modal
+          onPress={() => setModalVisible(true)} // Aqui abre o modal, agora em outro componente
         >
           <Ionicons name="logo-whatsapp" size={25} color="#2ecc71" />
         </TouchableOpacity>
@@ -79,50 +79,7 @@ function ProductExtraSection() {
 
       <MenuProdutoInterno />
 
-   {/* Modal WhatsApp estilo verificação */}
-<Modal
-  visible={modalVisible}
-  transparent
-  animationType="fade"
-  onRequestClose={() => setModalVisible(false)}
->
-  <View style={modalStyles.overlay}>
-    <View style={modalStyles.box}>
-      
-      {/* TOP TITLE */}
-      <View style={modalStyles.header}>
-        <Text style={modalStyles.title}>Verification</Text>
-        <TouchableOpacity onPress={() => setModalVisible(false)}>
-          <Ionicons name="close" size={22} color="#333" />
-        </TouchableOpacity>
-      </View>
-
-      {/* DESCRIPTION */}
-      <Text style={modalStyles.description}>
-        Validate your phone, it is done only once in order to register
-      </Text>
-
-      {/* INPUT */}
-      <View style={modalStyles.inputBox}>
-        <Text style={modalStyles.placeholder}>Enter your phone</Text>
-      </View>
-
-      {/* BUTTONS */}
-      <View style={modalStyles.buttonRow}>
-        <TouchableOpacity
-          style={modalStyles.btnCancel}
-          onPress={() => setModalVisible(false)}
-        >
-          <Text style={modalStyles.cancelText}>Cancel</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={modalStyles.btnSend}>
-          <Text style={modalStyles.sendText}>Send code</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
-  </View>
-</Modal>
+      {/* Modal removido daqui, agora estará em outro arquivo */}
     </View>
   );
 }
@@ -291,91 +248,3 @@ const extraStyles = StyleSheet.create({
   likeCount: { fontSize: 16, fontWeight: '600', color: '#555', marginHorizontal: 8, alignSelf: 'center' },
   whatsappButton: { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 },
 });
-const modalStyles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 25,
-  },
-
-  box: {
-    width: '100%',
-    backgroundColor: '#fff',
-    borderRadius: 14,
-    padding: 20,
-    elevation: 6,
-  },
-
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-
-  title: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#111',
-  },
-
-  description: {
-    fontSize: 14,
-    color: '#666',
-    marginBottom: 15,
-  },
-
-  inputBox: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 15,
-    marginTop: 4,
-    marginBottom: 20,
-  },
-
-  placeholder: {
-    fontSize: 15,
-    color: '#999',
-  },
-
-  buttonRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-
-  btnCancel: {
-    flex: 1,
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#d9d9d9',
-    paddingVertical: 12,
-    borderRadius: 10,
-    marginRight: 10,
-  },
-
-  cancelText: {
-    textAlign: 'center',
-    fontSize: 15,
-    color: '#333',
-    fontWeight: '500',
-  },
-
-  btnSend: {
-    flex: 1,
-    backgroundColor: '#ff2d2d',
-    paddingVertical: 12,
-    borderRadius: 10,
-  },
-
-  sendText: {
-    textAlign: 'center',
-    fontSize: 15,
-    color: '#fff',
-    fontWeight: '600',
-  },
-});
-
