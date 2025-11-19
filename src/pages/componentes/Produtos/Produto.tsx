@@ -4,15 +4,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import MenuProdutoInterno from './MenuProdutoInterno';
+import ModalWppMenu from './modalWppMenu'; // Corrigido para maiúscula
 
 const { width } = Dimensions.get("window");
 
+// === Seção Extra com botão WhatsApp e modal ===
 function ProductExtraSection() {
   const [likes, setLikes] = React.useState(2154);
   const [liked, setLiked] = React.useState(false);
   const [disliked, setDisliked] = React.useState(false);
   const [flagged, setFlagged] = React.useState(false);
-  const [modalVisible, setModalVisible] = React.useState(false); // Mantém estado caso o novo modal precise
+  const [modalVisible, setModalVisible] = React.useState(false);
 
   return (
     <View style={extraStyles.container}>
@@ -71,19 +73,27 @@ function ProductExtraSection() {
         {/* WHATSAPP */}
         <TouchableOpacity
           style={extraStyles.whatsappButton}
-          onPress={() => setModalVisible(true)} // Aqui abre o modal, agora em outro componente
+          onPress={() => setModalVisible(true)}
         >
           <Ionicons name="logo-whatsapp" size={25} color="#2ecc71" />
         </TouchableOpacity>
       </View>
 
+      {/* Menu do produto */}
       <MenuProdutoInterno />
 
-      {/* Modal removido daqui, agora estará em outro arquivo */}
+      {/* Modal WhatsApp */}
+      {modalVisible && (
+        <ModalWppMenu
+          modalVisible={modalVisible}
+          setModalVisible={setModalVisible}
+        />
+      )}
     </View>
   );
 }
 
+// === Componente Produto ===
 export default function Produto() {
   const route = useRoute();
   const navigation = useNavigation();
@@ -184,7 +194,7 @@ export default function Produto() {
           <Text style={styles.btnText}>Get Promotion</Text>
         </TouchableOpacity>
 
-        {/* Seção extra */}
+        {/* Seção extra com WhatsApp */}
         <ProductExtraSection />
       </View>
     </ScrollView>
@@ -193,30 +203,14 @@ export default function Produto() {
 
 // === ESTILOS ===
 const styles = StyleSheet.create({
-  topHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-    marginBottom: 5,
-  },
+  topHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 15, paddingVertical: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#eee', marginBottom: 5 },
   backButton: { borderRadius: 10, backgroundColor: '#fff', padding: 8, borderColor: '#eee', borderWidth: 1 },
   headerCenter: { flexDirection: 'row', alignItems: 'center' },
   storeLogo: { width: 32, height: 32, borderRadius: 16, resizeMode: 'contain' },
   promoLabel: { fontSize: 11, color: '#888' },
   storeName: { fontSize: 14, fontWeight: '600', color: '#222' },
   timeText: { fontSize: 13, color: '#555' },
-  card: {
-    backgroundColor: '#fff',
-    paddingBottom: 20,
-    borderRadius: 12,
-    marginVertical: 15,
-    overflow: 'hidden',
-  },
+  card: { backgroundColor: '#fff', paddingBottom: 20, borderRadius: 12, marginVertical: 15, overflow: 'hidden' },
   headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, paddingTop: 10 },
   headerInfo: { flexDirection: 'row', marginLeft: 5 },
   store: { fontSize: 16, fontWeight: '600' },
@@ -242,9 +236,9 @@ const styles = StyleSheet.create({
 const extraStyles = StyleSheet.create({
   container: { marginTop: 15, paddingHorizontal: 15 },
   actionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  flagButton: { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 },
+  flagButton: { borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, justifyContent: 'center', alignItems: 'center' },
   likeDislikeContainer: { flexDirection: 'row', justifyContent: 'space-around', borderRadius: 25, paddingVertical: 10, borderWidth: 1, borderColor: '#ecececff' },
   iconButtonRound: { justifyContent: 'center', alignItems: 'center', marginHorizontal: 10 },
   likeCount: { fontSize: 16, fontWeight: '600', color: '#555', marginHorizontal: 8, alignSelf: 'center' },
-  whatsappButton: { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 },
+  whatsappButton: { borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, justifyContent: 'center', alignItems: 'center' },
 });
