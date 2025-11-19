@@ -99,9 +99,9 @@ export default function MenuProdutoInterno() {
 
           <TouchableOpacity
             onPress={() => setSeeMore(!seeMore)}
-            style={styles.seeMoreBtn}
+            style={styles.seeMoreButton}
           >
-            <Text style={styles.seeMoreText}>
+            <Text style={styles.seeMoreButtonText}>
               {seeMore ? "See less" : "See more"}
             </Text>
             <Ionicons
@@ -176,6 +176,31 @@ export default function MenuProdutoInterno() {
               price: "R$ 1.142",
               oldPrice: "R$ 1.950",
             },
+            {
+              img: require("../../assets/geladeiraDroppz.png"),
+              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+              price: "R$ 1.142",
+              oldPrice: "R$ 1.950",
+            },
+            {
+              img: require("../../assets/geladeiraDroppz.png"),
+              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+              price: "R$ 1.142",
+              oldPrice: "R$ 1.950",
+            },
+
+            {
+              img: require("../../assets/geladeiraDroppz.png"),
+              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+              price: "R$ 1.142",
+              oldPrice: "R$ 1.950",
+            },
+            {
+              img: require("../../assets/geladeiraDroppz.png"),
+              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+              price: "R$ 1.142",
+              oldPrice: "R$ 1.950",
+            },
           ].map((item, i) => (
             <View key={i} style={styles.productCard}>
               <Image source={item.img} style={styles.productImage} />
@@ -210,7 +235,6 @@ export default function MenuProdutoInterno() {
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
 
@@ -294,17 +318,24 @@ const styles = StyleSheet.create({
     color: '#555',
   },
 
-  seeMoreBtn: {
+  seeMoreButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 8,
-    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    alignSelf: 'center',
+    width: 110,
+    borderWidth: 0,
   },
 
-  seeMoreText: {
+  seeMoreButtonText: {
+    fontSize: 13,
     color: '#ff2d2d',
     fontWeight: '600',
-    marginRight: 4,
+    marginRight: 6,
   },
 
   /* STATISTICS */
@@ -441,4 +472,3 @@ const styles = StyleSheet.create({
   },
 
 });
-
