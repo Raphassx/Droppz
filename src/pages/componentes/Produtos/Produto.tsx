@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions } from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
-import MenuProdutoInterno from './MenuProdutoInterno'; 
+import MenuProdutoInterno from './MenuProdutoInterno';
 
 const { width } = Dimensions.get("window");
 
@@ -12,34 +12,25 @@ function ProductExtraSection() {
   const [liked, setLiked] = React.useState(false);
   const [disliked, setDisliked] = React.useState(false);
   const [flagged, setFlagged] = React.useState(false);
-
+  const [modalVisible, setModalVisible] = React.useState(false); // 👈 Modal state
 
   return (
     <View style={extraStyles.container}>
+      <View style={extraStyles.actionRow}>
+        {/* FLAG */}
+        <TouchableOpacity
+          style={extraStyles.flagButton}
+          onPress={() => setFlagged(!flagged)}
+        >
+          <Ionicons
+            name={flagged ? "flag" : "flag-outline"}
+            size={24}
+            color={flagged ? "#FFD700" : "#555"}
+          />
+        </TouchableOpacity>
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 }}>
-      
-<TouchableOpacity
-  style={[
-    extraStyles.iconButton,
-    {
-      marginLeft: 8,
-      borderRadius: 25,
-      borderWidth: 1,
-      borderColor: '#ecececff',
-      padding: 8,
-      paddingHorizontal: 20,
-    },
-  ]}
-  onPress={() => setFlagged(!flagged)}
->
-  <Ionicons
-    name={flagged ? "flag" : "flag-outline"} // alterna entre sólido e contorno
-    size={24}
-    color={flagged ? "#FFD700" : "#555"} // amarelo quando preenchido
-  />
-</TouchableOpacity>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-around', borderRadius: 25, paddingVertical: 10, borderWidth: 1, borderColor: '#ecececff' }}>
+        {/* LIKE / DISLIKE */}
+        <View style={extraStyles.likeDislikeContainer}>
           <TouchableOpacity
             style={extraStyles.iconButtonRound}
             onPress={() => {
@@ -60,7 +51,7 @@ function ProductExtraSection() {
             />
           </TouchableOpacity>
 
-          <Text style={[extraStyles.likeCount, { marginHorizontal: 8, fontWeight: 'bold' }]}>{likes}</Text>
+          <Text style={extraStyles.likeCount}>{likes}</Text>
 
           <TouchableOpacity
             style={extraStyles.iconButtonRound}
@@ -77,12 +68,61 @@ function ProductExtraSection() {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={[extraStyles.iconButton, { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 }]}>
+        {/* WHATSAPP */}
+        <TouchableOpacity
+          style={extraStyles.whatsappButton}
+          onPress={() => setModalVisible(true)} // 👈 abrir modal
+        >
           <Ionicons name="logo-whatsapp" size={25} color="#2ecc71" />
         </TouchableOpacity>
       </View>
 
       <MenuProdutoInterno />
+
+   {/* Modal WhatsApp estilo verificação */}
+<Modal
+  visible={modalVisible}
+  transparent
+  animationType="fade"
+  onRequestClose={() => setModalVisible(false)}
+>
+  <View style={modalStyles.overlay}>
+    <View style={modalStyles.box}>
+      
+      {/* TOP TITLE */}
+      <View style={modalStyles.header}>
+        <Text style={modalStyles.title}>Verification</Text>
+        <TouchableOpacity onPress={() => setModalVisible(false)}>
+          <Ionicons name="close" size={22} color="#333" />
+        </TouchableOpacity>
+      </View>
+
+      {/* DESCRIPTION */}
+      <Text style={modalStyles.description}>
+        Validate your phone, it is done only once in order to register
+      </Text>
+
+      {/* INPUT */}
+      <View style={modalStyles.inputBox}>
+        <Text style={modalStyles.placeholder}>Enter your phone</Text>
+      </View>
+
+      {/* BUTTONS */}
+      <View style={modalStyles.buttonRow}>
+        <TouchableOpacity
+          style={modalStyles.btnCancel}
+          onPress={() => setModalVisible(false)}
+        >
+          <Text style={modalStyles.cancelText}>Cancel</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={modalStyles.btnSend}>
+          <Text style={modalStyles.sendText}>Send code</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  </View>
+</Modal>
     </View>
   );
 }
@@ -102,10 +142,9 @@ export default function Produto() {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{ paddingBottom: 40 }}
     >
-
       {/* 🔵 TOPO */}
       <View style={styles.topHeader}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={{ borderRadius: 10, backgroundColor: '#fff', padding: 8, borderColor: '#eee', borderWidth: 1 }}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={26} color="#222" />
         </TouchableOpacity>
 
@@ -188,12 +227,14 @@ export default function Produto() {
           <Text style={styles.btnText}>Get Promotion</Text>
         </TouchableOpacity>
 
+        {/* Seção extra */}
         <ProductExtraSection />
       </View>
     </ScrollView>
   );
 }
 
+// === ESTILOS ===
 const styles = StyleSheet.create({
   topHeader: {
     flexDirection: 'row',
@@ -206,17 +247,12 @@ const styles = StyleSheet.create({
     borderBottomColor: '#eee',
     marginBottom: 5,
   },
-
+  backButton: { borderRadius: 10, backgroundColor: '#fff', padding: 8, borderColor: '#eee', borderWidth: 1 },
   headerCenter: { flexDirection: 'row', alignItems: 'center' },
-
   storeLogo: { width: 32, height: 32, borderRadius: 16, resizeMode: 'contain' },
-
   promoLabel: { fontSize: 11, color: '#888' },
-
   storeName: { fontSize: 14, fontWeight: '600', color: '#222' },
-
   timeText: { fontSize: 13, color: '#555' },
-
   card: {
     backgroundColor: '#fff',
     paddingBottom: 20,
@@ -224,102 +260,122 @@ const styles = StyleSheet.create({
     marginVertical: 15,
     overflow: 'hidden',
   },
-
   headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, paddingTop: 10 },
-
   headerInfo: { flexDirection: 'row', marginLeft: 5 },
-
   store: { fontSize: 16, fontWeight: '600' },
-
   categoryRight: { marginLeft: 'auto', fontSize: 13, color: '#777' },
-
   imageWrapper: { marginTop: 10, width: width, height: 260 },
-
   productImage: { width: width, height: "100%", resizeMode: "contain" },
-
-  pageIndicator: {
-    position: 'absolute',
-    bottom: 10,
-    right: 15,
-    backgroundColor: 'rgba(0,0,0,0.2)',
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-  },
-
+  pageIndicator: { position: 'absolute', bottom: 10, right: 15, backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
   pageText: { color: '#fff', fontSize: 12 },
-
   lowestRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, marginTop: 10 },
-
   lowestText: { fontSize: 13, color: '#555' },
-
   title: { fontSize: 15, fontWeight: '600', paddingHorizontal: 15, marginTop: 10 },
-
   pricesRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, marginTop: 5 },
-
   price: { fontSize: 22, fontWeight: 'bold', color: 'red' },
-
   oldPrice: { marginLeft: 10, fontSize: 16, textDecorationLine: 'line-through', color: '#777' },
-
-  btn: {
-    backgroundColor: '#ff2d2d',
-    width: '90%',
-    alignSelf: 'center',
-    paddingVertical: 12,
-    borderRadius: 10,
-    marginTop: 10,
-  },
-
+  btn: { backgroundColor: '#ff2d2d', width: '90%', alignSelf: 'center', paddingVertical: 12, borderRadius: 10, marginTop: 10 },
   btnText: { textAlign: 'center', color: '#fff', fontWeight: '700', fontSize: 16 },
-
-  heartBtn: {
-    position: 'absolute',
-    top: 15,
-    right: 15,
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 6,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  progressBarContainer: {
-    height: 10,
-    width: '90%',
-    backgroundColor: '#e2e8f0',
-    borderRadius: 5,
-    overflow: 'hidden',
-    alignSelf: 'center',
-    marginTop: 8,
-    position: 'relative',
-  },
-
+  heartBtn: { position: 'absolute', top: 15, right: 15, backgroundColor: '#fff', borderRadius: 20, padding: 6, borderWidth: 1, borderColor: '#ccc', justifyContent: 'center', alignItems: 'center' },
+  progressBarContainer: { height: 10, width: '90%', backgroundColor: '#e2e8f0', borderRadius: 5, overflow: 'hidden', alignSelf: 'center', marginTop: 8, position: 'relative' },
   progressFill: { width: '100%', height: '100%', borderRadius: 5 },
-
-  progressThumb: {
-    position: 'absolute',
-    top: -2,
-    width: 13,
-    height: 13,
-    borderRadius: 8.5,
-    backgroundColor: '#fff',
-    borderWidth: 2,
-    borderColor: '#ff2d2d',
-    transform: [{ translateX: -8.5 }],
-  },
+  progressThumb: { position: 'absolute', top: -2, width: 13, height: 13, borderRadius: 8.5, backgroundColor: '#fff', borderWidth: 2, borderColor: '#ff2d2d', transform: [{ translateX: -8.5 }] },
 });
 
 const extraStyles = StyleSheet.create({
-  container: {
-    marginTop: 15,
-    paddingHorizontal: 15,
+  container: { marginTop: 15, paddingHorizontal: 15 },
+  actionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  flagButton: { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 },
+  likeDislikeContainer: { flexDirection: 'row', justifyContent: 'space-around', borderRadius: 25, paddingVertical: 10, borderWidth: 1, borderColor: '#ecececff' },
+  iconButtonRound: { justifyContent: 'center', alignItems: 'center', marginHorizontal: 10 },
+  likeCount: { fontSize: 16, fontWeight: '600', color: '#555', marginHorizontal: 8, alignSelf: 'center' },
+  whatsappButton: { marginLeft: 8, borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, paddingHorizontal: 20 },
+});
+const modalStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 25,
   },
 
-  iconButton: { padding: 6 },
+  box: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    padding: 20,
+    elevation: 6,
+  },
 
-  iconButtonRound: { justifyContent: 'center', alignItems: 'center', marginHorizontal: 10 },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
 
-  likeCount: { fontSize: 16, fontWeight: '600', color: '#555' },
+  title: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#111',
+  },
+
+  description: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 15,
+  },
+
+  inputBox: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 15,
+    marginTop: 4,
+    marginBottom: 20,
+  },
+
+  placeholder: {
+    fontSize: 15,
+    color: '#999',
+  },
+
+  buttonRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+
+  btnCancel: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#d9d9d9',
+    paddingVertical: 12,
+    borderRadius: 10,
+    marginRight: 10,
+  },
+
+  cancelText: {
+    textAlign: 'center',
+    fontSize: 15,
+    color: '#333',
+    fontWeight: '500',
+  },
+
+  btnSend: {
+    flex: 1,
+    backgroundColor: '#ff2d2d',
+    paddingVertical: 12,
+    borderRadius: 10,
+  },
+
+  sendText: {
+    textAlign: 'center',
+    fontSize: 15,
+    color: '#fff',
+    fontWeight: '600',
+  },
 });
+
