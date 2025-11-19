@@ -4,6 +4,7 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
+  Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -89,7 +90,6 @@ export default function MenuProdutoInterno() {
       {aboutOpen && (
         <View style={styles.aboutBox}>
 
-          {/* TÍTULO ADICIONADO */}
           <Text style={styles.contentTitle}>About</Text>
           <View style={styles.separator} />
 
@@ -117,9 +117,9 @@ export default function MenuProdutoInterno() {
       {statsOpen && (
         <View style={styles.statsBox}>
 
-          {/* TÍTULO ADICIONADO */}
           <Text style={styles.contentTitle}>Statistics</Text>
-  <View style={styles.separator} />
+          <View style={styles.separator} />
+
           <View style={styles.statsRow}>
 
             <View style={styles.statColumn}>
@@ -137,7 +137,6 @@ export default function MenuProdutoInterno() {
               <Text style={styles.statNumber}>32.4K</Text>
             </View>
 
-            {/* ÚLTIMA COLUNA SEM BORDA */}
             <View style={[styles.statColumn, { borderRightWidth: 0 }]}>
               <Text style={styles.statTitle}>Views</Text>
               <Text style={styles.statNumber}>32.4K</Text>
@@ -147,15 +146,49 @@ export default function MenuProdutoInterno() {
         </View>
       )}
 
-      {/* RELATED OFFERS */}
+      {/* RELATED OFFERS — NOVO LAYOUT IGUAL A IMAGEM */}
       {relatedOpen && (
-        <View style={styles.contentBox}>
-
-          {/* TÍTULO ADICIONADO */}
+        <View style={styles.relatedBox}>
+          
           <Text style={styles.contentTitle}>Related Offers</Text>
-  <View style={styles.separator} />
-          <Text style={styles.contentText}>• Whitening Kit</Text>
-          <Text style={styles.contentText}>• Oral care pack</Text>
+          <View style={styles.separator} />
+
+          {[
+            {
+              img: "https://m.media-amazon.com/images/I/61ewyUB3Y0L._AC_SY450_.jpg",
+              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+              price: "R$ 1.142",
+              oldPrice: "R$ 1.950",
+            },
+            {
+              img: "https://m.media-amazon.com/images/I/61ewyUB3Y0L._AC_SY450_.jpg",
+              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+              price: "R$ 1.142",
+              oldPrice: "R$ 1.950",
+            },
+            {
+              img: "https://m.media-amazon.com/images/I/61ewyUB3Y0L._AC_SY450_.jpg",
+              title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
+              price: "R$ 1.142",
+              oldPrice: "R$ 1.950",
+            },
+          ].map((item, i) => (
+            <View key={i} style={styles.productCard}>
+              <Image source={{ uri: item.img }} style={styles.productImage} />
+
+              <View style={styles.productInfo}>
+                <Text style={styles.productTitle}>{item.title}</Text>
+                <Text style={styles.productPrice}>{item.price}</Text>
+                <Text style={styles.productOldPrice}>{item.oldPrice}</Text>
+              </View>
+
+              <View style={styles.likeBadge}>
+                <Ionicons name="heart" size={14} color="#fff" />
+                <Text style={styles.likeText}>15</Text>
+              </View>
+            </View>
+          ))}
+
         </View>
       )}
 
@@ -214,12 +247,19 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  /* TÍTULO DO CONTEÚDO */
   contentTitle: {
     fontSize: 16,
     fontWeight: '700',
     color: '#ff2d2d',
     marginBottom: 10,
+  },
+
+  separator: {
+    height: 1,
+    backgroundColor: '#eee',
+    width: '100%',
+    marginBottom: 12,
+    marginTop: 4,
   },
 
   /* ABOUT */
@@ -249,29 +289,6 @@ const styles = StyleSheet.create({
     color: '#ff2d2d',
     fontWeight: '600',
     marginRight: 4,
-  },
-
-  /* RELATED */
-  contentBox: {
-    marginTop: 10,
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 15,
-    borderWidth: 1,
-    borderColor: '#eee',
-  },
-
-  sectionTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: '#ff2d2d',
-    marginBottom: 10,
-  },
-
-  contentText: {
-    fontSize: 13,
-    color: '#555',
-    marginBottom: 6,
   },
 
   /* STATISTICS */
@@ -310,11 +327,75 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     paddingBottom: 4,
   },
-  separator: {
-  height: 1,
-  backgroundColor: '#eee',
-  width: '100%',
-  marginBottom: 12,
-  marginTop: 4,
-},
+
+  /* RELATED OFFERS — IGUAL À IMAGEM */
+  relatedBox: {
+    marginTop: 10,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 15,
+    borderWidth: 1,
+    borderColor: '#eee',
+  },
+
+  productCard: {
+    flexDirection: 'row',
+    backgroundColor: '#f9f9f9',
+    borderRadius: 12,
+    padding: 10,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#eee',
+    position: 'relative',
+  },
+
+  productImage: {
+    width: 70,
+    height: 70,
+    borderRadius: 8,
+    marginRight: 12,
+  },
+
+  productInfo: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+
+  productTitle: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#444',
+    marginBottom: 4,
+  },
+
+  productPrice: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#ff2d2d',
+  },
+
+  productOldPrice: {
+    fontSize: 12,
+    color: '#999',
+    textDecorationLine: 'line-through',
+  },
+
+  likeBadge: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: '#ff2d2d',
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  likeText: {
+    color: '#fff',
+    marginLeft: 3,
+    fontSize: 12,
+    fontWeight: '600',
+  },
 });
