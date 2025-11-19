@@ -150,10 +150,11 @@ export default function MenuProdutoInterno() {
       {relatedOpen && (
         <View style={styles.relatedBox}>
           
-       <View style={styles.titleWithIcon}>
-  <Ionicons name="compass-outline" size={18} color="#ff2d2d" />
-  <Text style={styles.contentTitle}>Explore + Related Offers</Text>
-</View>
+          <View style={styles.titleWithIcon}>
+            <Ionicons name="compass-outline" size={18} color="#ff2d2d" />
+            <Text style={styles.contentTitle}>Explore + Related Offers</Text>
+          </View>
+          
           <View style={styles.separator} />
 
           {[
@@ -180,15 +181,25 @@ export default function MenuProdutoInterno() {
               <Image source={item.img} style={styles.productImage} />
 
               <View style={styles.productInfo}>
+
+                {/* LOJA IGUAL À IMAGEM */}
+                <View style={styles.storeRow}>
+                  <Image
+                    source={require("../../assets/bemol-icon.png")}
+                    style={styles.storeIcon}
+                  />
+                  <Text style={styles.storeName}>Bemol Eletrônicos</Text>
+                </View>
+
                 <Text style={styles.productTitle}>{item.title}</Text>
                 <Text style={styles.productPrice}>{item.price}</Text>
                 <Text style={styles.productOldPrice}>{item.oldPrice}</Text>
               </View>
 
-             <View style={styles.likeBadge}>
-  <Ionicons name="thumbs-up" size={16} color="#ff2d2d" />
-  <Text style={styles.likeNumber}>15</Text>
-</View>
+              <View style={styles.likeBadge}>
+                <Ionicons name="thumbs-up" size={16} color="#ff2d2d" />
+                <Text style={styles.likeNumber}>15</Text>
+              </View>
 
             </View>
           ))}
@@ -333,7 +344,7 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
 
-  /* RELATED OFFERS — AJUSTADO */
+  /* RELATED BOX */
   relatedBox: {
     marginTop: 10,
     backgroundColor: '#fff',
@@ -345,18 +356,18 @@ const styles = StyleSheet.create({
 
   productCard: {
     flexDirection: 'row',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: '#ffffffff',
     borderRadius: 12,
     padding: 10,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: '#ffffffff',
     position: 'relative',
   },
 
   productImage: {
-    width: 75,     // 👈 AJUSTE AQUI  
-    height: 75,    // 👈 AJUSTE AQUI
+    width: 75,
+    height: 75,
     borderRadius: 8,
     marginRight: 12,
   },
@@ -385,36 +396,49 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
 
-  likeText: {
-    color: '#fff',
-    marginLeft: 3,
+  /* LIKE */
+  likeBadge: {
+    position: 'absolute',
+    top: 8,
+    right: 1,
+    paddingHorizontal: 5,
+    paddingVertical: 3,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  likeNumber: {
+    color: '#000',
+    marginLeft: 4,
     fontSize: 12,
     fontWeight: '600',
   },
 
-  likeBadge: {
-  position: 'absolute',
-  top: 8,
-  right: 1,
-  paddingHorizontal: 5,
-  paddingVertical: 3,
-  flexDirection: 'row',
-  alignItems: 'center',
+  /* STORE INFO (NOVO) */
+  storeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
 
-},
+  storeIcon: {
+    width: 16,
+    height: 16,
+    marginRight: 6,
+    borderRadius: 20,
+  },
 
-likeNumber: {
-  color: '#000',
-  marginLeft: 4,
-  fontSize: 12,
-  fontWeight: '600',
-},
+  storeName: {
+    fontSize: 12,
+    color: '#8a8a8a',
+    fontWeight: '500',
+  },
 
-titleWithIcon: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  marginBottom: 10,
-},
-
+  titleWithIcon: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
 
 });
+
