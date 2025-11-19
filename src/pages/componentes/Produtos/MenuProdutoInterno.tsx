@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AboutMenu from './aboutMenu';
+import StatisticsMenu from './statisticsMenu';
 
 export default function MenuProdutoInterno() {
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -15,26 +16,7 @@ export default function MenuProdutoInterno() {
   const [relatedOpen, setRelatedOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
 
-  // Lista de produtos para Related Offers
   const productsList = [
-    {
-      img: require("../../assets/geladeiraDroppz.png"),
-      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-      price: "R$ 1.142",
-      oldPrice: "R$ 1.950",
-    },
-    {
-      img: require("../../assets/geladeiraDroppz.png"),
-      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-      price: "R$ 1.142",
-      oldPrice: "R$ 1.950",
-    },
-    {
-      img: require("../../assets/geladeiraDroppz.png"),
-      title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
-      price: "R$ 1.142",
-      oldPrice: "R$ 1.950",
-    },
     {
       img: require("../../assets/geladeiraDroppz.png"),
       title: "Freezer Industrial Horizontal 1 Porta Midea 100L - Cfa10b1",
@@ -122,34 +104,7 @@ export default function MenuProdutoInterno() {
       {aboutOpen && <AboutMenu />}
 
       {/* STATISTICS */}
-      {statsOpen && (
-        <View style={styles.statsBox}>
-          <Text style={styles.contentTitle}>Statistics</Text>
-          <View style={styles.separator} />
-
-          <View style={styles.statsRow}>
-            <View style={styles.statColumn}>
-              <Text style={styles.statTitle}>Views</Text>
-              <Text style={styles.statNumber}>32.4K</Text>
-            </View>
-
-            <View style={styles.statColumn}>
-              <Text style={styles.statTitle}>Views</Text>
-              <Text style={styles.statNumber}>32.4K</Text>
-            </View>
-
-            <View style={styles.statColumn}>
-              <Text style={styles.statTitle}>Views</Text>
-              <Text style={styles.statNumber}>32.4K</Text>
-            </View>
-
-            <View style={[styles.statColumn, { borderRightWidth: 0 }]}>
-              <Text style={styles.statTitle}>Views</Text>
-              <Text style={styles.statNumber}>32.4K</Text>
-            </View>
-          </View>
-        </View>
-      )}
+      {statsOpen && <StatisticsMenu />}
 
       {/* RELATED OFFERS */}
       {relatedOpen && (
@@ -227,181 +182,28 @@ export default function MenuProdutoInterno() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    marginTop: 15,
-    paddingHorizontal: 9,
-  },
-  infoText: {
-    fontSize: 11,
-    color: '#999',
-    textAlign: 'center',
-    marginBottom: 15,
-    marginTop: 20,
-  },
-  tabBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    backgroundColor: '#f9f9f9',
-    borderRadius: 12,
-    paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: '#eee',
-  },
-  tabItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  tabText: {
-    fontSize: 13,
-    color: '#999',
-    marginLeft: 5,
-  },
-  tabActive: {
-    backgroundColor: '#ffe5e5',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#ffcccc',
-  },
-  tabTextActive: {
-    color: '#ff2d2d',
-    fontWeight: '700',
-  },
-  contentTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#ff2d2d',
-    marginBottom: 0,
-  },
-  separator: {
-    height: 1,
-    backgroundColor: '#eee',
-    width: '100%',
-    marginBottom: 12,
-    marginTop: 4,
-  },
-  statsBox: {
-    marginTop: 10,
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 15,
-    borderWidth: 1,
-    borderColor: '#eee',
-  },
-  statsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingTop: 10,
-  },
-  statColumn: {
-    flex: 1,
-    alignItems: 'center',
-    borderRightWidth: 1,
-    borderRightColor: '#eee',
-  },
-  statTitle: {
-    fontSize: 14,
-    color: '#adadad',
-    fontWeight: '400',
-  },
-  statNumber: {
-    fontSize: 18,
-    color: '#555',
-    marginTop: 4,
-    fontWeight: '700',
-    paddingBottom: 4,
-  },
-  relatedBox: {
-    marginTop: 10,
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 15,
-    borderWidth: 1,
-    borderColor: '#eee',
-  },
-  productCard: {
-    flexDirection: 'row',
-    backgroundColor: '#ffffffff',
-    borderRadius: 12,
-    padding: 10,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: '#ffffffff',
-    position: 'relative',
-  },
-  productImage: {
-    width: 75,
-    height: 75,
-    borderRadius: 8,
-    marginRight: 12,
-  },
-  productInfo: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  productTitle: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#444',
-    marginBottom: 4,
-  },
-  productPrice: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#ff2d2d',
-  },
-  productOldPrice: {
-    fontSize: 12,
-    color: '#999',
-    textDecorationLine: 'line-through',
-  },
-  likeBadge: {
-    position: 'absolute',
-    top: 8,
-    right: 1,
-    paddingHorizontal: 5,
-    paddingVertical: 3,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  likeNumber: {
-    color: '#000',
-    marginLeft: 4,
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  storeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  storeIcon: {
-    width: 16,
-    height: 16,
-    marginRight: 6,
-    borderRadius: 20,
-  },
-  storeName: {
-    fontSize: 12,
-    color: '#8a8a8a',
-    fontWeight: '500',
-  },
-  titleWithIcon: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-  loadMoreBtn: {
-    marginTop: 10,
-    paddingVertical: 10,
-    borderRadius: 10,
-    alignItems: "center",
-  },
-  loadMoreText: {
-    fontSize: 16,
-    color: "#ff2d2d",
-    fontWeight: "700",
-  },
+  container: { marginTop: 15, paddingHorizontal: 9 },
+  infoText: { fontSize: 11, color: '#999', textAlign: 'center', marginBottom: 15, marginTop: 20 },
+  tabBar: { flexDirection: 'row', justifyContent: 'space-around', backgroundColor: '#f9f9f9', borderRadius: 12, paddingVertical: 10, borderWidth: 1, borderColor: '#eee' },
+  tabItem: { flexDirection: 'row', alignItems: 'center', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 },
+  tabText: { fontSize: 13, color: '#999', marginLeft: 5 },
+  tabActive: { backgroundColor: '#ffe5e5', borderRadius: 12, borderWidth: 1, borderColor: '#ffcccc' },
+  tabTextActive: { color: '#ff2d2d', fontWeight: '700' },
+  contentTitle: { fontSize: 16, fontWeight: '700', color: '#ff2d2d', marginBottom: 0 },
+  separator: { height: 1, backgroundColor: '#eee', width: '100%', marginBottom: 12, marginTop: 4 },
+  relatedBox: { marginTop: 10, backgroundColor: '#fff', borderRadius: 12, padding: 15, borderWidth: 1, borderColor: '#eee' },
+  productCard: { flexDirection: 'row', backgroundColor: '#fff', borderRadius: 12, padding: 10, marginBottom: 12, borderWidth: 1, borderColor: '#fff', position: 'relative' },
+  productImage: { width: 75, height: 75, borderRadius: 8, marginRight: 12 },
+  productInfo: { flex: 1, justifyContent: 'center' },
+  productTitle: { fontSize: 13, fontWeight: '600', color: '#444', marginBottom: 4 },
+  productPrice: { fontSize: 16, fontWeight: '700', color: '#ff2d2d' },
+  productOldPrice: { fontSize: 12, color: '#999', textDecorationLine: 'line-through' },
+  likeBadge: { position: 'absolute', top: 8, right: 1, paddingHorizontal: 5, paddingVertical: 3, flexDirection: 'row', alignItems: 'center' },
+  likeNumber: { color: '#000', marginLeft: 4, fontSize: 12, fontWeight: '600' },
+  storeRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 4 },
+  storeIcon: { width: 16, height: 16, marginRight: 6, borderRadius: 20 },
+  storeName: { fontSize: 12, color: '#8a8a8a', fontWeight: '500' },
+  titleWithIcon: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  loadMoreBtn: { marginTop: 10, paddingVertical: 10, borderRadius: 10, alignItems: "center" },
+  loadMoreText: { fontSize: 16, color: "#ff2d2d", fontWeight: "700" },
 });
