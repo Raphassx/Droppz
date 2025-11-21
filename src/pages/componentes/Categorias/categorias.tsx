@@ -69,7 +69,18 @@ export default function Categorias() {
           />
         </ScrollView>
 
-        <Text style={styles.sectionTitle}>Best Categories</Text>
+     <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 10 }}>
+        {/* Ícone de estatística ao lado do título */}
+  <Ionicons
+    name="trending-up-outline"
+    size={22}
+    color="#f12222ff"
+    style={{ marginLeft: 6 }}
+  />
+  <Text style={styles.bestTitle}> Best Categories</Text>
+
+  
+</View>
 
         <View style={styles.grid}>
           {categories.map((item) => (
@@ -157,4 +168,10 @@ const styles = StyleSheet.create({
     color: "#777",
     marginTop: 3,
   },
+
+  bestTitle: {
+  fontSize: 20,
+  fontWeight: "bold",
+  color: "#333",
+},
 });
