@@ -1,36 +1,64 @@
 // src/pages/Home/MenuBottom.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Platform
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation, NavigationProp } from '@react-navigation/native';
+
+// TIPAGEM DA NAVEGAÇÃO (impede erro do TypeScript)
+type RootStackParamList = {
+  Home: undefined;
+  Categorias: undefined;
+};
 
 export default function MenuBottom() {
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+
   return (
     <View style={styles.wrapper}>
       <View style={styles.bottomNav}>
-        <TouchableOpacity style={styles.navItem}>
+
+        {/* HOME */}
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => navigation.navigate("Home")}
+        >
           <Ionicons name="home" size={24} color="#00b3b3" />
           <Text style={styles.navTextActive}>Home</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.navItem}>
+        {/* CATEGORY – FUNCIONANDO */}
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => navigation.navigate("Categorias")}
+        >
           <Ionicons name="grid-outline" size={24} color="#888" />
           <Text style={styles.navText}>Category</Text>
         </TouchableOpacity>
 
+        {/* STORES */}
         <TouchableOpacity style={styles.navItem}>
           <Ionicons name="storefront-outline" size={24} color="#888" />
           <Text style={styles.navText}>Stores</Text>
         </TouchableOpacity>
 
+        {/* EXPLORE */}
         <TouchableOpacity style={styles.navItem}>
           <Ionicons name="compass-outline" size={24} color="#888" />
           <Text style={styles.navText}>Explore</Text>
         </TouchableOpacity>
 
+        {/* FAVORITES */}
         <TouchableOpacity style={styles.navItem}>
           <Ionicons name="heart-outline" size={24} color="#888" />
           <Text style={styles.navText}>Favorites</Text>
         </TouchableOpacity>
+
       </View>
     </View>
   );
@@ -55,16 +83,16 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderTopWidth: 1,
     borderTopColor: '#eee',
-    top:15,
+    top: 15,
 
-    // Sombras modernas
-    elevation: 10, // Android
+    // Sombras
+    elevation: 10,
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
 
-    marginBottom: Platform.OS === 'ios' ? 0 : 0, // respiro extra no iPhone
+    marginBottom: Platform.OS === 'ios' ? 0 : 0,
   },
   navItem: {
     alignItems: 'center',
