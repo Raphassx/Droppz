@@ -8,12 +8,10 @@ import {
   Modal,
   TouchableOpacity,
   Switch,
-  TextInput,
-  Platform
+  Platform,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import Slider from "@react-native-community/slider";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import MultiSlider from "@ptomasroos/react-native-multi-slider";
 
 interface Props {
   modalVisible: boolean;
@@ -72,7 +70,9 @@ export default function Filtro({
   setDateTemp,
   resetFilters,
 }: Props) {
-  
+  const [likeState, setLikeState] = React.useState<"none" | "like" | "dislike">("none");
+  const [heartState, setHeartState] = React.useState<"none" | "heart" | "broken">("none");
+
   const onChangeDate = (event: any, selectedDate?: Date) => {
     setShowDatePicker(Platform.OS === "ios");
     if (selectedDate) {
@@ -86,7 +86,6 @@ export default function Filtro({
     <Modal animationType="slide" transparent={true} visible={modalVisible}>
       <View style={styles.modalBackground}>
         <View style={styles.modalContainer}>
-          
           {/* HEADER */}
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>Filters</Text>
@@ -97,7 +96,6 @@ export default function Filtro({
 
           {/* CONTENT */}
           <ScrollView showsVerticalScrollIndicator={false}>
-            
             {/* PRICE RANGE */}
             <Text style={styles.sectionTitle}>Price</Text>
             <View style={styles.priceLabels}>
@@ -107,37 +105,31 @@ export default function Filtro({
               <Text>R$ 4.000</Text>
             </View>
 
-            <View style={{ marginHorizontal: 10 }}>
-              <Slider
-                minimumValue={0}
-                maximumValue={4000}
+            <View style={{ marginHorizontal: 10, marginBottom: 15 }}>
+              <MultiSlider
+                values={[priceRange[0], priceRange[1]]}
+                sliderLength={280}
+                onValuesChange={(values) =>
+                  setPriceRange([values[0] as number, values[1] as number])
+                }
+                min={0}
+                max={4000}
                 step={10}
-                value={priceRange[0]}
-                onValueChange={(val) => {
-                  if (val <= priceRange[1]) setPriceRange([val, priceRange[1]]);
-                }}
-                minimumTrackTintColor="#E74C3C"
-                maximumTrackTintColor="#ccc"
-              />
-              <Slider
-                minimumValue={0}
-                maximumValue={4000}
-                step={10}
-                value={priceRange[1]}
-                onValueChange={(val) => {
-                  if (val >= priceRange[0]) setPriceRange([priceRange[0], val]);
-                }}
-                minimumTrackTintColor="#E74C3C"
-                maximumTrackTintColor="#ccc"
+                selectedStyle={{ backgroundColor: "#E74C3C" }}
+                unselectedStyle={{ backgroundColor: "#ccc" }}
+                markerStyle={{ backgroundColor: "#E74C3C" }}
+                containerStyle={{ height: 40 }}
               />
             </View>
 
             {/* VIEW MODE */}
             <Text style={styles.sectionTitle}>Exhibition</Text>
-
             <View style={styles.viewModeRow}>
               <TouchableOpacity
-                style={[styles.viewModeButton, viewMode === "list" && styles.viewModeActive]}
+                style={[
+                  styles.viewModeButton,
+                  viewMode === "list" && styles.viewModeActive,
+                ]}
                 onPress={() => setViewMode("list")}
               >
                 <Ionicons
@@ -148,7 +140,10 @@ export default function Filtro({
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.viewModeButton, viewMode === "grid" && styles.viewModeActive]}
+                style={[
+                  styles.viewModeButton,
+                  viewMode === "grid" && styles.viewModeActive,
+                ]}
                 onPress={() => setViewMode("grid")}
               >
                 <Ionicons
@@ -173,77 +168,88 @@ export default function Filtro({
             {/* PERSONALIZE */}
             <View style={styles.switchRow}>
               <Text style={styles.switchLabel}>Personalize your experience</Text>
-              <Switch
-                value={personalizeEnabled}
-                onValueChange={setPersonalizeEnabled}
-                trackColor={{ false: "#ccc", true: "#E74C3C" }}
-                thumbColor="#fff"
-              />
             </View>
 
-            {/* PERSONALIZED FIELDS */}
-            {personalizeEnabled && (
-              <View style={{ marginTop: 10 }}>
-                <Text style={styles.sectionTitle}>Product Name</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="Enter product name"
-                  value={produtoNome}
-                  onChangeText={setProdutoNome}
-                />
-
-                <Text style={styles.sectionTitle}>Brand</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="Enter brand"
-                  value={produtoMarca}
-                  onChangeText={setProdutoMarca}
-                />
-
-                {/* DATE */}
-                <Text style={styles.sectionTitle}>Date</Text>
-                <View style={styles.dateRow}>
-                  <TouchableOpacity
-                    style={styles.calendarButton}
-                    onPress={() => setShowDatePicker(true)}
-                  >
-                    <Ionicons name="calendar-outline" size={22} color="#E74C3C" />
-                  </TouchableOpacity>
-
-                  {produtoData ? (
-                    <Text style={styles.dateText}>{produtoData}</Text>
-                  ) : (
-                    <Text style={styles.datePlaceholder}>Select a date</Text>
-                  )}
-                </View>
-
-                {showDatePicker && (
-                  <DateTimePicker
-                    value={dateTemp}
-                    mode="date"
-                    display="default"
-                    onChange={onChangeDate}
-                    maximumDate={new Date(2030, 11, 31)}
-                    minimumDate={new Date(2000, 0, 1)}
+            <View style={styles.iconPairsContainer}>
+              {/* Like & Dislike */}
+              <View style={styles.iconPair}>
+                <TouchableOpacity
+                  style={[
+                    styles.iconCircle,
+                    { backgroundColor: likeState === "like" ? "green" : "white" },
+                  ]}
+                  onPress={() =>
+                    setLikeState(likeState === "like" ? "none" : "like")
+                  }
+                >
+                  <Ionicons
+                    name="thumbs-up-outline"
+                    size={24}
+                    color={likeState === "like" ? "#fff" : "#000"}
                   />
-                )}
-              </View>
-            )}
+                </TouchableOpacity>
 
+                <TouchableOpacity
+                  style={[
+                    styles.iconCircle,
+                    { backgroundColor: likeState === "dislike" ? "red" : "white" },
+                  ]}
+                  onPress={() =>
+                    setLikeState(likeState === "dislike" ? "none" : "dislike")
+                  }
+                >
+                  <Ionicons
+                    name="thumbs-down-outline"
+                    size={24}
+                    color={likeState === "dislike" ? "#fff" : "#000"}
+                  />
+                </TouchableOpacity>
+              </View>
+
+              {/* Heart & Broken Heart */}
+              <View style={styles.iconPair}>
+                <TouchableOpacity
+                  style={styles.iconCircle}
+                  onPress={() =>
+                    setHeartState(heartState === "heart" ? "none" : "heart")
+                  }
+                >
+                  <Ionicons
+                    name={heartState === "heart" ? "heart" : "heart-outline"}
+                    size={24}
+                    color={heartState === "heart" ? "red" : "#000"}
+                  />
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.iconCircle}
+                  onPress={() =>
+                    setHeartState(heartState === "broken" ? "none" : "broken")
+                  }
+                >
+                  <Ionicons
+                    name={heartState === "broken" ? "heart-dislike" : "heart-dislike-outline"}
+                    size={24}
+                    color={heartState === "broken" ? "orange" : "#000"}
+                  />
+                </TouchableOpacity>
+              </View>
+            </View>
           </ScrollView>
 
           {/* CLOSE BUTTON */}
-          <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
+          <TouchableOpacity
+            style={styles.closeButton}
+            onPress={() => setModalVisible(false)}
+          >
             <Text style={styles.closeButtonText}>Close</Text>
           </TouchableOpacity>
-
         </View>
       </View>
     </Modal>
   );
 }
 
-// ⬇️ Estilos (copiados do original)
 const styles = StyleSheet.create({
   modalBackground: {
     flex: 1,
@@ -294,14 +300,6 @@ const styles = StyleSheet.create({
     marginVertical: 12,
   },
   switchLabel: { fontSize: 15, color: "#333" },
-  input: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
-    padding: 10,
-    marginBottom: 12,
-    color: "#333",
-  },
   closeButton: {
     backgroundColor: "#E74C3C",
     borderRadius: 12,
@@ -310,19 +308,23 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   closeButtonText: { color: "#fff", fontSize: 16, fontWeight: "600" },
-  dateRow: {
+  iconPairsContainer: {
     flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
+    justifyContent: "space-around",
+    marginTop: 10,
+    marginBottom: 20,
   },
-  calendarButton: {
-    backgroundColor: "#f9f9f9",
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
+  iconPair: {
+    flexDirection: "row",
+    width: 100,
+    justifyContent: "space-between",
+  },
+  iconCircle: {
+   
     padding: 10,
-    marginRight: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    width: 50,
+    height: 50,
   },
-  dateText: { fontSize: 14, color: "#333", fontWeight: "500" },
-  datePlaceholder: { fontSize: 14, color: "#aaa", fontStyle: "italic" },
 });
