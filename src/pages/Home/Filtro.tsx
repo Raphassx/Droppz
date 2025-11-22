@@ -312,9 +312,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     width: 100,
     justifyContent: "space-between",
-     borderWidth: 1,
+    borderWidth: 1,
     borderColor: "#dfdfdfff",
     borderRadius: 25,
+    left:-32,
    
   },
   iconCircle: {
@@ -332,7 +333,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 25,
     height: 40,
-    left:-27,
+    left:-32,
    
   },
 });
