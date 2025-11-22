@@ -174,10 +174,7 @@ export default function Filtro({
               {/* Like & Dislike */}
               <View style={styles.iconPair}>
                 <TouchableOpacity
-                  style={[
-                    styles.iconCircle,
-                    { backgroundColor: likeState === "like" ? "green" : "white" },
-                  ]}
+                  style={styles.iconCircle}
                   onPress={() =>
                     setLikeState(likeState === "like" ? "none" : "like")
                   }
@@ -185,15 +182,12 @@ export default function Filtro({
                   <Ionicons
                     name="thumbs-up-outline"
                     size={24}
-                    color={likeState === "like" ? "#fff" : "#000"}
+                    color={likeState === "like" ? "green" : "#000"}
                   />
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  style={[
-                    styles.iconCircle,
-                    { backgroundColor: likeState === "dislike" ? "red" : "white" },
-                  ]}
+                  style={styles.iconCircle2}
                   onPress={() =>
                     setLikeState(likeState === "dislike" ? "none" : "dislike")
                   }
@@ -201,7 +195,7 @@ export default function Filtro({
                   <Ionicons
                     name="thumbs-down-outline"
                     size={24}
-                    color={likeState === "dislike" ? "#fff" : "#000"}
+                    color={likeState === "dislike" ? "red" : "#000"}
                   />
                 </TouchableOpacity>
               </View>
@@ -222,7 +216,7 @@ export default function Filtro({
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  style={styles.iconCircle}
+                  style={styles.iconCircle2}
                   onPress={() =>
                     setHeartState(heartState === "broken" ? "none" : "broken")
                   }
@@ -318,13 +312,27 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     width: 100,
     justifyContent: "space-between",
+     borderWidth: 1,
+    borderColor: "#dfdfdfff",
+    borderRadius: 25,
+   
   },
   iconCircle: {
    
-    padding: 10,
     alignItems: "center",
     justifyContent: "center",
-    width: 50,
-    height: 50,
+    width: 25,
+    height: 40,
+    right:-5
+   
+  },
+  iconCircle2: {
+   
+    alignItems: "center",
+    justifyContent: "center",
+    width: 25,
+    height: 40,
+    left:-27,
+   
   },
 });
