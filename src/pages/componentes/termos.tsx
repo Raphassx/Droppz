@@ -111,14 +111,17 @@ const styles = StyleSheet.create({
 
   backButton: {
     padding: 10,
+    borderColor:'#eee',
+    borderWidth:1,
+    borderRadius:10,
   },
 
   headerTitle: {
     flex: 1,
     textAlign: "center",
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "600",
-    color: "#111",
+    color: "#7F7F7F",
   },
 
   /* CONTEÚDO */
