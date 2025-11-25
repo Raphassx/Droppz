@@ -170,63 +170,108 @@ export default function Filtro({
               <Text style={styles.switchLabel}>Personalize your experience</Text>
             </View>
 
+            {/* ICONS WITH CHECK/X */}
             <View style={styles.iconPairsContainer}>
               {/* Like & Dislike */}
               <View style={styles.iconPair}>
-                <TouchableOpacity
-                  style={styles.iconCircle}
-                  onPress={() =>
-                    setLikeState(likeState === "like" ? "none" : "like")
-                  }
-                >
-                  <Ionicons
-                    name="thumbs-up-outline"
-                    size={24}
-                    color={likeState === "like" ? "green" : "#000"}
-                  />
-                </TouchableOpacity>
+                <View style={styles.iconWithIndicator}>
+                  <TouchableOpacity
+                    style={styles.iconCircle}
+                    onPress={() =>
+                      setLikeState(likeState === "like" ? "none" : "like")
+                    }
+                  >
+                    <Ionicons
+                      name="thumbs-up-outline"
+                      size={24}
+                      color={likeState === "like" ? "green" : "#000"}
+                    />
+                  </TouchableOpacity>
+                  {likeState === "like" && (
+                    <Ionicons
+                      name="checkmark"
+                      size={20}
+                      color="green"
+                      style={{ marginLeft: 4 }}
+                    />
+                  )}
+                </View>
 
-                <TouchableOpacity
-                  style={styles.iconCircle2}
-                  onPress={() =>
-                    setLikeState(likeState === "dislike" ? "none" : "dislike")
-                  }
-                >
-                  <Ionicons
-                    name="thumbs-down-outline"
-                    size={24}
-                    color={likeState === "dislike" ? "red" : "#000"}
-                  />
-                </TouchableOpacity>
+                <View style={styles.iconWithIndicator}>
+                  <TouchableOpacity
+                    style={styles.iconCircle}
+                    onPress={() =>
+                      setLikeState(likeState === "dislike" ? "none" : "dislike")
+                    }
+                  >
+                    <Ionicons
+                      name="thumbs-down-outline"
+                      size={24}
+                      color={likeState === "dislike" ? "red" : "#000"}
+                    />
+                  </TouchableOpacity>
+                  {likeState === "dislike" && (
+                    <Ionicons
+                      name="close"
+                      size={20}
+                      color="red"
+                      style={{ marginLeft: 4 }}
+                    />
+                  )}
+                </View>
               </View>
 
               {/* Heart & Broken Heart */}
               <View style={styles.iconPair}>
-                <TouchableOpacity
-                  style={styles.iconCircle}
-                  onPress={() =>
-                    setHeartState(heartState === "heart" ? "none" : "heart")
-                  }
-                >
-                  <Ionicons
-                    name={heartState === "heart" ? "heart" : "heart-outline"}
-                    size={24}
-                    color={heartState === "heart" ? "red" : "#000"}
-                  />
-                </TouchableOpacity>
+                <View style={styles.iconWithIndicator}>
+                  <TouchableOpacity
+                    style={styles.iconCircle}
+                    onPress={() =>
+                      setHeartState(heartState === "heart" ? "none" : "heart")
+                    }
+                  >
+                    <Ionicons
+                      name={heartState === "heart" ? "heart" : "heart-outline"}
+                      size={24}
+                      color={heartState === "heart" ? "red" : "#000"}
+                    />
+                  </TouchableOpacity>
+                  {heartState === "heart" && (
+                    <Ionicons
+                      name="checkmark"
+                      size={20}
+                      color="green"
+                      style={{ marginLeft: 4 }}
+                    />
+                  )}
+                </View>
 
-                <TouchableOpacity
-                  style={styles.iconCircle2}
-                  onPress={() =>
-                    setHeartState(heartState === "broken" ? "none" : "broken")
-                  }
-                >
-                  <Ionicons
-                    name={heartState === "broken" ? "heart-dislike" : "heart-dislike-outline"}
-                    size={24}
-                    color={heartState === "broken" ? "orange" : "#000"}
-                  />
-                </TouchableOpacity>
+                <View style={styles.iconWithIndicator}>
+                  <TouchableOpacity
+                    style={styles.iconCircle}
+                    onPress={() =>
+                      setHeartState(heartState === "broken" ? "none" : "broken")
+                    }
+                  >
+                    <Ionicons
+                      name={
+                        heartState === "broken"
+                          ? "heart-dislike"
+                          : "heart-dislike-outline"
+                      }
+                      size={24}
+                      color={heartState === "broken" ? "orange" : "#000"}
+                    />
+                  </TouchableOpacity>
+                  {heartState === "broken" && (
+                    <Ionicons
+                      name="close"
+                      size={20}
+                      color="red"
+                      style={{ marginLeft: 4 }}
+                    />
+                  )}
+                </View>
               </View>
             </View>
           </ScrollView>
@@ -310,30 +355,17 @@ const styles = StyleSheet.create({
   },
   iconPair: {
     flexDirection: "row",
-    width: 100,
     justifyContent: "space-between",
-    borderWidth: 1,
-    borderColor: "#dfdfdfff",
-    borderRadius: 25,
-    left:-32,
-   
+    width: 130,
+  },
+  iconWithIndicator: {
+    flexDirection: "row",
+    alignItems: "center",
   },
   iconCircle: {
-   
     alignItems: "center",
     justifyContent: "center",
-    width: 25,
+    width: 30,
     height: 40,
-    right:-5
-   
-  },
-  iconCircle2: {
-   
-    alignItems: "center",
-    justifyContent: "center",
-    width: 25,
-    height: 40,
-    left:-32,
-   
   },
 });
