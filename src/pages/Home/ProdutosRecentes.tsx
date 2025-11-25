@@ -11,7 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 
-// NOVO IMPORT
+// IMPORTA O FILTRO
 import Filtro from './Filtro';
 
 export default function ProdutosRecentes({ visibleCount = 6 }) {
@@ -19,12 +19,11 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
   const [modalVisible, setModalVisible] = useState(false);
   const navigation = useNavigation<any>();
 
-  // Estados do filtro modal
+  // ESTADOS DOS FILTROS
   const [priceRange, setPriceRange] = useState<[number, number]>([600, 2900]);
   const [hideClosed, setHideClosed] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
 
-  // Personalização
   const [personalizeEnabled, setPersonalizeEnabled] = useState(false);
   const [produtoNome, setProdutoNome] = useState('');
   const [produtoMarca, setProdutoMarca] = useState('');
@@ -32,6 +31,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [dateTemp, setDateTemp] = useState(new Date());
 
+  // PRODUTOS
   const produtos = [
     {
       id: 1,
@@ -139,13 +139,13 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
     },
   ];
 
-  // Converte "R$ 1.142" para número 1142
+  // Converte "R$ 1.142" → 1142
   const extrairValor = (precoStr: string) => {
     const cleaned = precoStr.replace(/[R$\s.]/g, '').replace(',', '.');
     return parseFloat(cleaned) || 0;
   };
 
-  // Filtragem
+  // ================= FILTRO =================
   const produtosFiltrados = produtos.filter((produto) => {
     const preco = extrairValor(produto.preco);
     const dentroDoRange = preco >= priceRange[0] && preco <= priceRange[1];
@@ -166,14 +166,14 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
     return dentroDoRange && visivel && personalizado;
   });
 
-  // Ordenação
+  // ================= ORDENAR =================
   const produtosOrdenados = [...produtosFiltrados].sort((a, b) =>
     ordenacao === 'recente' ? a.tempo - b.tempo : b.tempo - a.tempo
   );
 
   const produtosVisiveis = produtosOrdenados.slice(0, visibleCount);
 
-  // Resetar filtros
+  // ================= RESET =================
   const resetFilters = () => {
     setPriceRange([600, 2900]);
     setHideClosed(false);
@@ -187,7 +187,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
   return (
     <View style={{ flex: 1 }}>
 
-      {/* -------------------- PERSONALIZE BAR -------------------- */}
+      {/* BARRA SUPERIOR */}
       <View style={styles.personalizeBar}>
         <Text style={styles.personalizeText}>Personalize your experience</Text>
 
@@ -200,70 +200,95 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
         </TouchableOpacity>
       </View>
 
-      {/* -------------------- LISTA -------------------- */}
+      {/* ================= LISTA / GRID ================= */}
       <ScrollView showsVerticalScrollIndicator={false}>
-        {produtosVisiveis.map((item) => (
-          <View key={item.id} style={styles.productCard}>
-            
-            <View style={styles.productHeader}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Image source={item.imagemLoja} style={styles.IconImage} />
-                <Text style={styles.brand}>{item.loja}</Text>
-              </View>
 
-              <Text style={styles.time}>
-                <Ionicons name="timer" size={12} color="#333" /> {item.tempo}h
-              </Text>
-            </View>
-
-            <View style={styles.productContent}>
-              <Image source={item.imagemProduto} style={styles.productImage} />
-
-              <View style={styles.productInfo}>
-                <Text style={styles.lowestPrice}>⬇ LOWEST PRICE</Text>
-                <Text style={styles.productName}>{item.nome}</Text>
-
-                <View style={styles.priceRow}>
-                  <Text style={styles.productPrice}>{item.preco}</Text>
-                  <Text style={styles.oldPrice}>{item.precoAntigo}</Text>
+        {/* LISTA NORMAL */}
+        {viewMode === 'list' && (
+          produtosVisiveis.map((item) => (
+            <View key={item.id} style={styles.productCard}>
+              
+              <View style={styles.productHeader}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Image source={item.imagemLoja} style={styles.IconImage} />
+                  <Text style={styles.brand}>{item.loja}</Text>
                 </View>
 
-                <View style={styles.footerRow}>
-                  <View style={styles.likeSection}>
-                    <Ionicons name="thumbs-up-outline" size={18} color="#444" />
-                    <Text style={styles.likeText}>2154</Text>
-                    <Ionicons
-                      name="chatbubble-outline"
-                      size={18}
-                      color="#444"
-                      style={{ marginLeft: 10 }}
-                    />
+                <Text style={styles.time}>
+                  <Ionicons name="timer" size={12} color="#333" /> {item.tempo}h
+                </Text>
+              </View>
+
+              <View style={styles.productContent}>
+                <Image source={item.imagemProduto} style={styles.productImage} />
+
+                <View style={styles.productInfo}>
+                  <Text style={styles.lowestPrice}>⬇ LOWEST PRICE</Text>
+                  <Text style={styles.productName}>{item.nome}</Text>
+
+                  <View style={styles.priceRow}>
+                    <Text style={styles.productPrice}>{item.preco}</Text>
+                    <Text style={styles.oldPrice}>{item.precoAntigo}</Text>
                   </View>
 
-                  <TouchableOpacity
-                    style={styles.seeMoreButton}
-                    onPress={() =>
-                      navigation.navigate("Produto", {
-                        produto: {
-                          store: item.loja,
-                          category: item.marca,
-                          title: item.nome,
-                          price: extrairValor(item.preco),
-                          oldPrice: extrairValor(item.precoAntigo),
-                        },
-                      })
-                    }
-                  >
-                    <Text style={styles.seeMoreText}>See more ›</Text>
-                  </TouchableOpacity>
+                  <View style={styles.footerRow}>
+                    <View style={styles.likeSection}>
+                      <Ionicons name="thumbs-up-outline" size={18} color="#444" />
+                      <Text style={styles.likeText}>2154</Text>
+                      <Ionicons
+                        name="chatbubble-outline"
+                        size={18}
+                        color="#444"
+                        style={{ marginLeft: 10 }}
+                      />
+                    </View>
+
+                    <TouchableOpacity
+                      style={styles.seeMoreButton}
+                      onPress={() =>
+                        navigation.navigate("Produto", {
+                          produto: {
+                            store: item.loja,
+                            category: item.marca,
+                            title: item.nome,
+                            price: extrairValor(item.preco),
+                            oldPrice: extrairValor(item.precoAntigo),
+                          },
+                        })
+                      }
+                    >
+                      <Text style={styles.seeMoreText}>See more ›</Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
               </View>
+
             </View>
+          ))
+        )}
+
+        {/* ================= GRID 2 COLUNAS ================= */}
+        {viewMode === 'grid' && (
+          <View style={styles.gridContainer}>
+            {produtosVisiveis.map((item) => (
+              <View key={item.id} style={styles.gridCard}>
+                
+                <Image source={item.imagemProduto} style={styles.gridImage} />
+
+                <Text style={styles.gridTitle} numberOfLines={2}>
+                  {item.nome}
+                </Text>
+
+                <Text style={styles.gridPrice}>{item.preco}</Text>
+
+              </View>
+            ))}
           </View>
-        ))}
+        )}
+
       </ScrollView>
 
-      {/* -------------------- MODAL DE FILTRO (Agora externo) -------------------- */}
+      {/* MODAL DE FILTRO */}
       <Filtro
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
@@ -291,7 +316,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
   );
 }
 
-// Estilos
+// ============= ESTILOS ================
 const styles = StyleSheet.create({
   personalizeBar: {
     flexDirection: 'row',
@@ -307,6 +332,7 @@ const styles = StyleSheet.create({
   personalizeText: { color: '#555', fontSize: 14 },
   filterText: { color: '#555', fontSize: 14, fontWeight: '500' },
 
+  // LISTA
   productCard: {
     backgroundColor: '#fff',
     borderRadius: 10,
@@ -357,4 +383,46 @@ const styles = StyleSheet.create({
   },
   seeMoreText: { color: '#111', fontWeight: '500', fontSize: 13 },
   IconImage: { width: 30, height: 35, resizeMode: 'contain' },
+
+  // GRID 2 COLUNAS
+  gridContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginHorizontal: 15,
+    marginTop: 15,
+  },
+
+  gridCard: {
+    width: '48%',
+    backgroundColor: '#fff',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 15,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+
+  gridImage: {
+    width: '100%',
+    height: 120,
+    resizeMode: 'contain',
+    marginBottom: 8,
+  },
+
+  gridTitle: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: '#333',
+    height: 36,
+  },
+
+  gridPrice: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#d63031',
+    marginTop: 4,
+  },
 });

@@ -77,7 +77,7 @@ export default function Filtro({
     setShowDatePicker(Platform.OS === "ios");
     if (selectedDate) {
       setDateTemp(selectedDate);
-      const formatted = selectedDate.toISOString().split("T")[0]; // yyyy-mm-dd
+      const formatted = selectedDate.toISOString().split("T")[0];
       setProdutoData(formatted);
     }
   };
@@ -86,16 +86,20 @@ export default function Filtro({
     <Modal animationType="slide" transparent={true} visible={modalVisible}>
       <View style={styles.modalBackground}>
         <View style={styles.modalContainer}>
+          
           {/* HEADER */}
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>Filters</Text>
-            <TouchableOpacity onPress={resetFilters}>
+
+            {/* BOTÃO CLEAR — agora 100% à direita */}
+            <TouchableOpacity onPress={resetFilters} style={styles.clearWrapper}>
               <Text style={styles.clearText}>Clear</Text>
             </TouchableOpacity>
           </View>
 
           {/* CONTENT */}
           <ScrollView showsVerticalScrollIndicator={false}>
+            
             {/* PRICE RANGE */}
             <Text style={styles.sectionTitle}>Price</Text>
             <View style={styles.priceLabels}>
@@ -122,7 +126,7 @@ export default function Filtro({
               />
             </View>
 
-            {/* VIEW MODE */}
+            {/* EXHIBITION MODE */}
             <Text style={styles.sectionTitle}>Exhibition</Text>
             <View style={styles.viewModeRow}>
               <TouchableOpacity
@@ -170,10 +174,12 @@ export default function Filtro({
               <Text style={styles.switchLabel}>Personalize your experience</Text>
             </View>
 
-            {/* ICONS WITH CHECK/X */}
+            {/* LIKE / HEART ICONS */}
             <View style={styles.iconPairsContainer}>
-              {/* Like & Dislike */}
+              
+              {/* LIKE & DISLIKE */}
               <View style={styles.iconPair}>
+                
                 <View style={styles.iconWithIndicator}>
                   <TouchableOpacity
                     style={styles.iconCircle}
@@ -188,12 +194,7 @@ export default function Filtro({
                     />
                   </TouchableOpacity>
                   {likeState === "like" && (
-                    <Ionicons
-                      name="checkmark"
-                      size={20}
-                      color="green"
-                      style={{ marginLeft: 4 }}
-                    />
+                    <Ionicons name="checkmark" size={20} color="green" style={{ marginLeft: 4 }} />
                   )}
                 </View>
 
@@ -211,18 +212,15 @@ export default function Filtro({
                     />
                   </TouchableOpacity>
                   {likeState === "dislike" && (
-                    <Ionicons
-                      name="close"
-                      size={20}
-                      color="red"
-                      style={{ marginLeft: 4 }}
-                    />
+                    <Ionicons name="close" size={20} color="red" style={{ marginLeft: 4 }} />
                   )}
                 </View>
+
               </View>
 
-              {/* Heart & Broken Heart */}
+              {/* HEART & BROKEN HEART */}
               <View style={styles.iconPair}>
+                
                 <View style={styles.iconWithIndicator}>
                   <TouchableOpacity
                     style={styles.iconCircle}
@@ -237,12 +235,7 @@ export default function Filtro({
                     />
                   </TouchableOpacity>
                   {heartState === "heart" && (
-                    <Ionicons
-                      name="checkmark"
-                      size={20}
-                      color="green"
-                      style={{ marginLeft: 4 }}
-                    />
+                    <Ionicons name="checkmark" size={20} color="green" style={{ marginLeft: 4 }} />
                   )}
                 </View>
 
@@ -264,15 +257,12 @@ export default function Filtro({
                     />
                   </TouchableOpacity>
                   {heartState === "broken" && (
-                    <Ionicons
-                      name="close"
-                      size={20}
-                      color="red"
-                      style={{ marginLeft: 4 }}
-                    />
+                    <Ionicons name="close" size={20} color="red" style={{ marginLeft: 4 }} />
                   )}
                 </View>
+
               </View>
+
             </View>
           </ScrollView>
 
@@ -283,58 +273,74 @@ export default function Filtro({
           >
             <Text style={styles.closeButtonText}>Close</Text>
           </TouchableOpacity>
+
         </View>
       </View>
     </Modal>
   );
 }
 
-const styles = StyleSheet.create({
-modalBackground: {
-  flex: 1,
-  backgroundColor: "rgba(0,0,0,0.3)",
-  justifyContent: "flex-end", // ⬅ empurra o modal para baixo
-  alignItems: "center",
-},
+/* ===================== STYLES ===================== */
 
-modalContainer: {
-  width: "100%",         // ⬅ ocupa toda a largura
-  height: "60%",         // ⬅ ajuste como quiser
-  backgroundColor: "#fff",
-  borderTopLeftRadius: 24,
-  borderTopRightRadius: 24,
-  padding: 20,
+const styles = StyleSheet.create({
   
-  // extra recomendado:
-  borderBottomLeftRadius: 50,
-  borderBottomRightRadius: 50,
-},
- modalHeader: {
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "center", // centro geral
-  position: "relative",     // permite posicionar o Clear
-  paddingBottom: 10,
-},
-  modalTitle: { fontSize: 28, fontWeight: "700", },
+  modalBackground: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.3)",
+    justifyContent: "flex-end",
+    alignItems: "center",
+  },
+
+  modalContainer: {
+    width: "100%",
+    height: "60%",
+    backgroundColor: "#fff",
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 20,
+  },
+
+  modalHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+    paddingBottom: 10,
+  },
+
+  modalTitle: {
+    fontSize: 28,
+    fontWeight: "700",
+  },
+
+  clearWrapper: {
+    position: "absolute",
+    right: 0,
+  },
+
   clearText: {
-  color: "#ff4444",
-  fontSize: 16,
-  position: "absolute",
-  left: 110,    // ⬅ fixa à direita
-},
+    color: "#ff4444",
+    fontSize: 16,
+  },
+
   sectionTitle: {
     fontWeight: "600",
     fontSize: 16,
     marginTop: 15,
     marginBottom: 5,
   },
+
   priceLabels: {
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 6,
   },
-  viewModeRow: { flexDirection: "row", marginVertical: 8 },
+
+  viewModeRow: {
+    flexDirection: "row",
+    marginVertical: 8,
+  },
+
   viewModeButton: {
     flex: 1,
     alignItems: "center",
@@ -344,14 +350,24 @@ modalContainer: {
     borderColor: "#ccc",
     marginHorizontal: 5,
   },
-  viewModeActive: { borderColor: "#E74C3C", backgroundColor: "#fdecea" },
+
+  viewModeActive: {
+    borderColor: "#E74C3C",
+    backgroundColor: "#fdecea",
+  },
+
   switchRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginVertical: 12,
   },
-  switchLabel: { fontSize: 15, color: "#333" },
+
+  switchLabel: {
+    fontSize: 15,
+    color: "#333",
+  },
+
   closeButton: {
     backgroundColor: "#E74C3C",
     borderRadius: 12,
@@ -359,32 +375,40 @@ modalContainer: {
     alignItems: "center",
     marginTop: 10,
   },
-  closeButtonText: { color: "#fff", fontSize: 16, fontWeight: "600" },
+
+  closeButtonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+
   iconPairsContainer: {
     flexDirection: "row",
     justifyContent: "space-around",
     marginTop: 10,
     marginBottom: 20,
-   
   },
-  
+
   iconPair: {
     flexDirection: "row",
     justifyContent: "space-between",
     width: 130,
-     borderColor:'#bdbdbdff',
-    borderWidth:1,
-    borderRadius:25,
-    padding:5,
+    borderColor: "#bdbdbdff",
+    borderWidth: 1,
+    borderRadius: 25,
+    padding: 5,
   },
+
   iconWithIndicator: {
     flexDirection: "row",
     alignItems: "center",
   },
+
   iconCircle: {
     alignItems: "center",
     justifyContent: "center",
     width: 30,
     height: 40,
   },
+
 });
