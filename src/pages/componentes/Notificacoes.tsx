@@ -56,7 +56,16 @@ export default function Notificacoes() {
     },
   ]);
 
-  // -------------------- ESTADOS DE STORY --------------------
+  // -------------------- ESTADO DO FILTRO --------------------
+  const [filtro, setFiltro] = useState<'all' | 'read' | 'unread'>('all');
+
+  const notificacoesFiltradas = notificacoes.filter((item) => {
+    if (filtro === 'read') return item.lida;
+    if (filtro === 'unread') return !item.lida;
+    return true;
+  });
+
+  // -------------------- STORY --------------------
   const [selectedStoryIndex, setSelectedStoryIndex] = useState<number | null>(null);
   const [viewedStories, setViewedStories] = useState<number[]>([]);
   const progress = useRef(new Animated.Value(0)).current;
@@ -64,7 +73,6 @@ export default function Notificacoes() {
   const currentStory =
     selectedStoryIndex !== null ? notificacoes[selectedStoryIndex] : null;
 
-  // -------------------- ANIMAÇÃO DE STORY --------------------
   useEffect(() => {
     if (currentStory) {
       progress.setValue(0);
@@ -101,6 +109,7 @@ export default function Notificacoes() {
 
   return (
     <View style={styles.container}>
+
       {/* -------------------- HEADER -------------------- */}
       <View style={styles.header}>
         <TouchableOpacity
@@ -109,17 +118,48 @@ export default function Notificacoes() {
         >
           <Ionicons name="chevron-back" size={24} color="#111" />
         </TouchableOpacity>
+
         <Text style={styles.headerTitle}>Notificações</Text>
+
         <View style={{ width: 24 }} />
+      </View>
+
+      {/* -------------------- CATEGORIAS (All / Read / Unread) -------------------- */}
+      <View style={styles.filterRow}>
+        {[
+          { key: 'all', label: 'All' },
+          { key: 'unread', label: 'Unread' },
+          { key: 'read', label: 'Read' },
+        ].map((f) => (
+          <TouchableOpacity
+            key={f.key}
+            onPress={() => setFiltro(f.key as any)}
+            style={[
+              styles.filterButton,
+              filtro === f.key && styles.filterButtonActive,
+            ]}
+          >
+            <Text
+              style={[
+                styles.filterText,
+                filtro === f.key && styles.filterTextActive,
+              ]}
+            >
+              {f.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
 
       {/* -------------------- LISTA DE NOTIFICAÇÕES -------------------- */}
       <FlatList
-        data={notificacoes}
+        data={notificacoesFiltradas}
         keyExtractor={(item) => item.id.toString()}
         showsVerticalScrollIndicator={false}
         renderItem={({ item, index }) => {
+          const originalIndex = notificacoes.findIndex((n) => n.id === item.id);
           const alreadyViewed = viewedStories.includes(item.id);
+
           return (
             <View
               style={[
@@ -127,10 +167,9 @@ export default function Notificacoes() {
                 { backgroundColor: item.lida ? '#fff' : '#f9f9f9' },
               ]}
             >
-              {/* 👉 Círculo estilo story (abre o story ao clicar) */}
               <TouchableOpacity
                 onPress={() => {
-                  setSelectedStoryIndex(index);
+                  setSelectedStoryIndex(originalIndex);
                   marcarComoLida(item.id);
                 }}
                 activeOpacity={0.8}
@@ -145,7 +184,6 @@ export default function Notificacoes() {
                 </View>
               </TouchableOpacity>
 
-              {/* 👉 Resto da notificação (texto e tempo) */}
               <TouchableOpacity
                 style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}
                 activeOpacity={0.7}
@@ -162,11 +200,11 @@ export default function Notificacoes() {
         }}
       />
 
-      {/* -------------------- MODAL DE STORY -------------------- */}
+      {/* -------------------- STORY MODAL -------------------- */}
       <Modal visible={currentStory !== null} transparent animationType="fade" onRequestClose={handleClose}>
         {currentStory && (
           <View style={styles.fullscreen}>
-            {/* Barra de progresso */}
+
             <View style={styles.progressContainer}>
               {notificacoes.map((_, i) => (
                 <View key={i} style={styles.progressBarBackground}>
@@ -190,7 +228,6 @@ export default function Notificacoes() {
               ))}
             </View>
 
-            {/* Cabeçalho do story */}
             <View style={styles.storyHeader}>
               <View style={styles.headerLeft}>
                 <Image source={currentStory.imagemLoja} style={styles.profileIcon} />
@@ -201,14 +238,12 @@ export default function Notificacoes() {
               </TouchableOpacity>
             </View>
 
-            {/* Imagem do story */}
             <Image
               source={currentStory.storyImage}
               style={styles.fullscreenImage}
               resizeMode="cover"
             />
 
-            {/* Áreas de toque (voltar / avançar) */}
             <View style={styles.touchZones}>
               <TouchableOpacity
                 style={styles.touchLeft}
@@ -225,9 +260,11 @@ export default function Notificacoes() {
                 onPress={handleNextStory}
               />
             </View>
+
           </View>
         )}
       </Modal>
+
     </View>
   );
 }
@@ -238,12 +275,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     paddingTop: 45,
   },
+
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    marginBottom: 10,
+    marginBottom: 5,
   },
   headerTitle: {
     fontSize: 18,
@@ -257,6 +295,32 @@ const styles = StyleSheet.create({
     borderColor: '#eee',
     borderWidth: 1,
   },
+
+  /* ---------------- FILTROS ---------------- */
+  filterRow: {
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    marginBottom: 10,
+  },
+  filterButton: {
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    borderRadius: 20,
+    backgroundColor: '#f3f3f3',
+    marginRight: 8,
+  },
+  filterButtonActive: {
+    backgroundColor: '#111',
+  },
+  filterText: {
+    fontSize: 13,
+    color: '#777',
+    fontWeight: '600',
+  },
+  filterTextActive: {
+    color: '#fff',
+  },
+
   notificacaoCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -266,7 +330,6 @@ const styles = StyleSheet.create({
     borderBottomColor: '#f0f0f0',
   },
 
-  // --- Story circle ---
   storyCircle: {
     width: 46,
     height: 46,
@@ -280,7 +343,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#fff',
   },
 
   textContainer: {
@@ -302,7 +364,6 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
 
-  // --- Story Modal ---
   fullscreen: {
     flex: 1,
     backgroundColor: 'black',
