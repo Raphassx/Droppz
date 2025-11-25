@@ -11,7 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 
-// IMPORTA O FILTRO
+// IMPORT DO FILTRO
 import Filtro from './Filtro';
 
 export default function ProdutosRecentes({ visibleCount = 6 }) {
@@ -31,7 +31,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [dateTemp, setDateTemp] = useState(new Date());
 
-  // PRODUTOS
+  // DADOS DE EXEMPLO
   const produtos = [
     {
       id: 1,
@@ -139,13 +139,13 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
     },
   ];
 
-  // Converte "R$ 1.142" → 1142
+  // converte "R$ 1.142" → 1142 (número)
   const extrairValor = (precoStr: string) => {
     const cleaned = precoStr.replace(/[R$\s.]/g, '').replace(',', '.');
     return parseFloat(cleaned) || 0;
   };
 
-  // ================= FILTRO =================
+  // FILTRAGEM
   const produtosFiltrados = produtos.filter((produto) => {
     const preco = extrairValor(produto.preco);
     const dentroDoRange = preco >= priceRange[0] && preco <= priceRange[1];
@@ -155,25 +155,22 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
     if (personalizeEnabled) {
       if (produtoNome && !produto.nome.toLowerCase().includes(produtoNome.toLowerCase()))
         personalizado = false;
-
       if (produtoMarca && !produto.marca.toLowerCase().includes(produtoMarca.toLowerCase()))
         personalizado = false;
-
-      if (produtoData && produto.data !== produtoData)
-        personalizado = false;
+      if (produtoData && produto.data !== produtoData) personalizado = false;
     }
 
     return dentroDoRange && visivel && personalizado;
   });
 
-  // ================= ORDENAR =================
+  // ORDENAÇÃO
   const produtosOrdenados = [...produtosFiltrados].sort((a, b) =>
     ordenacao === 'recente' ? a.tempo - b.tempo : b.tempo - a.tempo
   );
 
   const produtosVisiveis = produtosOrdenados.slice(0, visibleCount);
 
-  // ================= RESET =================
+  // RESET
   const resetFilters = () => {
     setPriceRange([600, 2900]);
     setHideClosed(false);
@@ -186,11 +183,9 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
 
   return (
     <View style={{ flex: 1 }}>
-
-      {/* BARRA SUPERIOR */}
+      {/* BARRA DE PERSONALIZAÇÃO */}
       <View style={styles.personalizeBar}>
         <Text style={styles.personalizeText}>Personalize your experience</Text>
-
         <TouchableOpacity
           style={{ flexDirection: 'row', alignItems: 'center' }}
           onPress={() => setModalVisible(true)}
@@ -200,20 +195,16 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
         </TouchableOpacity>
       </View>
 
-      {/* ================= LISTA / GRID ================= */}
+      {/* LISTA/GRID */}
       <ScrollView showsVerticalScrollIndicator={false}>
-
-        {/* LISTA NORMAL */}
         {viewMode === 'list' && (
           produtosVisiveis.map((item) => (
             <View key={item.id} style={styles.productCard}>
-              
               <View style={styles.productHeader}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Image source={item.imagemLoja} style={styles.IconImage} />
                   <Text style={styles.brand}>{item.loja}</Text>
                 </View>
-
                 <Text style={styles.time}>
                   <Ionicons name="timer" size={12} color="#333" /> {item.tempo}h
                 </Text>
@@ -221,7 +212,6 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
 
               <View style={styles.productContent}>
                 <Image source={item.imagemProduto} style={styles.productImage} />
-
                 <View style={styles.productInfo}>
                   <Text style={styles.lowestPrice}>⬇ LOWEST PRICE</Text>
                   <Text style={styles.productName}>{item.nome}</Text>
@@ -235,18 +225,13 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
                     <View style={styles.likeSection}>
                       <Ionicons name="thumbs-up-outline" size={18} color="#444" />
                       <Text style={styles.likeText}>2154</Text>
-                      <Ionicons
-                        name="chatbubble-outline"
-                        size={18}
-                        color="#444"
-                        style={{ marginLeft: 10 }}
-                      />
+                      <Ionicons name="chatbubble-outline" size={18} color="#444" style={{ marginLeft: 10 }} />
                     </View>
 
                     <TouchableOpacity
                       style={styles.seeMoreButton}
                       onPress={() =>
-                        navigation.navigate("Produto", {
+                        navigation.navigate('Produto', {
                           produto: {
                             store: item.loja,
                             category: item.marca,
@@ -262,33 +247,66 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
                   </View>
                 </View>
               </View>
-
             </View>
           ))
         )}
 
-        {/* ================= GRID 2 COLUNAS ================= */}
         {viewMode === 'grid' && (
           <View style={styles.gridContainer}>
             {produtosVisiveis.map((item) => (
               <View key={item.id} style={styles.gridCard}>
-                
+                {/* topo: logo da loja + tempo */}
+                <View style={styles.gridHeader}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Image source={item.imagemLoja} style={styles.gridLogo} />
+                    <Text style={styles.gridBrand} numberOfLines={1}>{item.loja}</Text>
+                  </View>
+                  <Text style={styles.gridTime}><Ionicons name="timer" size={12} color="#333" /> {item.tempo}h</Text>
+                </View>
+
+                {/* imagem */}
                 <Image source={item.imagemProduto} style={styles.gridImage} />
 
-                <Text style={styles.gridTitle} numberOfLines={2}>
-                  {item.nome}
-                </Text>
+                {/* nome */}
+                <Text style={styles.gridTitle} numberOfLines={2}>{item.nome}</Text>
 
-                <Text style={styles.gridPrice}>{item.preco}</Text>
+                {/* preço */}
+                <View style={styles.gridPriceRow}>
+                  <Text style={styles.gridPrice}>{item.preco}</Text>
+                  <Text style={styles.gridOldPrice}>{item.precoAntigo}</Text>
+                </View>
 
+                {/* footer: likes + ver mais */}
+                <View style={styles.gridFooter}>
+                  <View style={styles.likeSection}>
+                    <Ionicons name="thumbs-up-outline" size={16} color="#444" />
+                    <Text style={styles.likeText}>2154</Text>
+                  </View>
+
+                  <TouchableOpacity
+                    style={styles.seeMoreButtonGrid}
+                    onPress={() =>
+                      navigation.navigate('Produto', {
+                        produto: {
+                          store: item.loja,
+                          category: item.marca,
+                          title: item.nome,
+                          price: extrairValor(item.preco),
+                          oldPrice: extrairValor(item.precoAntigo),
+                        },
+                      })
+                    }
+                  >
+                    <Text style={styles.seeMoreTextGrid}>See more ›</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
             ))}
           </View>
         )}
-
       </ScrollView>
 
-      {/* MODAL DE FILTRO */}
+      {/* MODAL */}
       <Filtro
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
@@ -316,7 +334,7 @@ export default function ProdutosRecentes({ visibleCount = 6 }) {
   );
 }
 
-// ============= ESTILOS ================
+// ESTILOS
 const styles = StyleSheet.create({
   personalizeBar: {
     flexDirection: 'row',
@@ -384,7 +402,7 @@ const styles = StyleSheet.create({
   seeMoreText: { color: '#111', fontWeight: '500', fontSize: 13 },
   IconImage: { width: 30, height: 35, resizeMode: 'contain' },
 
-  // GRID 2 COLUNAS
+  // GRID
   gridContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -392,22 +410,30 @@ const styles = StyleSheet.create({
     marginHorizontal: 15,
     marginTop: 15,
   },
-
   gridCard: {
     width: '48%',
     backgroundColor: '#fff',
     borderRadius: 10,
-    padding: 12,
+    padding: 10,
     marginBottom: 15,
     shadowColor: '#000',
     shadowOpacity: 0.06,
     shadowRadius: 4,
     elevation: 2,
   },
+  gridHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  gridLogo: { width: 22, height: 24, resizeMode: 'contain', marginRight: 6 },
+  gridBrand: { fontSize: 12, color: '#777', maxWidth: '70%' },
+  gridTime: { fontSize: 11, color: '#aaa' },
 
   gridImage: {
     width: '100%',
-    height: 120,
+    height: 110,
     resizeMode: 'contain',
     marginBottom: 8,
   },
@@ -416,13 +442,25 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '500',
     color: '#333',
-    height: 36,
+    height: 42,
   },
 
-  gridPrice: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#d63031',
-    marginTop: 4,
+  gridPriceRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start' },
+  gridPrice: { fontSize: 15, fontWeight: '700', color: '#d63031', marginRight: 8 },
+  gridOldPrice: { fontSize: 12, color: '#aaa', textDecorationLine: 'line-through' },
+
+  gridFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 10,
   },
+
+  seeMoreButtonGrid: {
+    backgroundColor: '#f5f5f5',
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+  },
+  seeMoreTextGrid: { color: '#111', fontWeight: '500', fontSize: 12 },
 });
