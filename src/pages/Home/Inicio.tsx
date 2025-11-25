@@ -67,7 +67,26 @@ export default function Inicio() {
           <BannerDestaques />
 
     
-<VisitadoRecente image={require('../assets/freezer.png')} />
+<View style={{ marginLeft: 15, marginTop: 10 }}>
+  <Text style={{ 
+    fontSize: 25, 
+    fontWeight: 'bold', 
+    color: '#000',
+    marginTop:10 
+  }}>
+    Recently viewed
+  </Text>
+
+  <Text style={{ 
+    fontSize: 15, 
+    color: '#777',
+
+  }}>
+    Your last views
+  </Text>
+
+  <VisitadoRecente image={require('../assets/freezer.png')} />
+</View>
 
           {/* 🔥 RENDERIZAÇÃO CONDICIONAL */}
           {activeMenu === 'alerts' && (

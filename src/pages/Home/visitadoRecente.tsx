@@ -7,6 +7,9 @@ interface Props {
 
 export default function VisitadoRecente({ image }: Props) {
   return (
+
+    
+    <View style={styles.containervisitado}>
     <TouchableOpacity style={styles.card}>
       {/* IMAGEM LOCAL */}
       <Image source={image} style={styles.productImage} />
@@ -23,6 +26,7 @@ export default function VisitadoRecente({ image }: Props) {
         </View>
       </View>
     </TouchableOpacity>
+    </View>
   );
 }
 
@@ -31,12 +35,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     backgroundColor: "#fff",
     padding: 10,
-    borderRadius: 12,
+    borderRadius: 25,
     alignItems: "center",
     elevation: 3,
     shadowColor: "#000",
     marginVertical: 8,
     marginHorizontal: 10,
+    borderColor:'#eee',
+    borderWidth:2,
   },
 
   productImage: {
@@ -44,7 +50,7 @@ const styles = StyleSheet.create({
     height: 85,
     borderRadius: 8,
     marginRight: 12,
-    backgroundColor: "#f1f1f1",
+ 
   },
 
   infoArea: {
@@ -75,5 +81,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#999",
     textDecorationLine: "line-through",
+  },
+   containervisitado: {
+
+  padding:5,
+  top:10
   },
 });
