@@ -11,7 +11,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, NavigationProp, useRoute } from '@react-navigation/native';
 
 type RootStackParamList = {
-  Home: undefined;
+  Inicio: undefined;
   Categorias: undefined;
 };
 
@@ -24,32 +24,32 @@ export default function MenuBottom() {
   return (
     <View style={styles.wrapper}>
       <View style={styles.bottomNav}>
-{/* HOME */}
+{/* INICIO */}
 <TouchableOpacity
   style={styles.navItem}
   onPress={() => {
-    // Se já estiver na Home, não navega
-    if (currentRoute !== "Home") {
-      navigation.navigate("Home");
+    // Se já estiver na tela Inicio, não faz nada
+    if (currentRoute !== "Inicio") {
+      navigation.navigate("Inicio");
     }
   }}
 >
   <Ionicons
     name="logo-usd"
     size={32}
-    color={currentRoute === "Home" ? "#d60000" : "#888"}
+    color={currentRoute === "Inicio" ? "#d60000" : "#888"}
   />
 
   <Text
     style={[
       styles.navText,
-      currentRoute === "Home" && styles.navTextActive
+      currentRoute === "Inicio" && styles.navTextActive
     ]}
   >
     Droppz
   </Text>
 
-  {currentRoute === "Home" && <View style={styles.activeBar} />}
+  {currentRoute === "Inicio" && <View style={styles.activeBar} />}
 </TouchableOpacity>
 
         {/* CATEGORY */}
