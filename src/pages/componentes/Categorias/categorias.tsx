@@ -11,7 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 
 import MenuBottom from "../../Home/MenuBottom";
-import FiltroCategorias from "./Filtrocategorias";
+import FiltroCategorias from "./FiltroCategorias";
 
 export default function Categorias() {
   const navigation = useNavigation();
