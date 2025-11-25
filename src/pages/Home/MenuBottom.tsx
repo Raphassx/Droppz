@@ -5,12 +5,11 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  Platform
+  Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation, NavigationProp } from '@react-navigation/native';
+import { useNavigation, NavigationProp, useRoute } from '@react-navigation/native';
 
-// TIPAGEM DA NAVEGAÇÃO (impede erro do TypeScript)
 type RootStackParamList = {
   Home: undefined;
   Categorias: undefined;
@@ -18,44 +17,91 @@ type RootStackParamList = {
 
 export default function MenuBottom() {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const route = useRoute();
+
+  const currentRoute = route.name; // <-- Descobre qual tela está ativa
 
   return (
     <View style={styles.wrapper}>
       <View style={styles.bottomNav}>
+{/* HOME */}
+<TouchableOpacity
+  style={styles.navItem}
+  onPress={() => {
+    // Se já estiver na Home, não navega
+    if (currentRoute !== "Home") {
+      navigation.navigate("Home");
+    }
+  }}
+>
+  <Ionicons
+    name="logo-usd"
+    size={32}
+    color={currentRoute === "Home" ? "#d60000" : "#888"}
+  />
 
-        {/* HOME */}
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => navigation.navigate("Home")}
-        >
-          <Ionicons name="home" size={24} color="#00b3b3" />
-          <Text style={styles.navTextActive}>Home</Text>
-        </TouchableOpacity>
+  <Text
+    style={[
+      styles.navText,
+      currentRoute === "Home" && styles.navTextActive
+    ]}
+  >
+    Droppz
+  </Text>
 
-        {/* CATEGORY – FUNCIONANDO */}
+  {currentRoute === "Home" && <View style={styles.activeBar} />}
+</TouchableOpacity>
+
+        {/* CATEGORY */}
         <TouchableOpacity
           style={styles.navItem}
           onPress={() => navigation.navigate("Categorias")}
         >
-          <Ionicons name="grid-outline" size={24} color="#888" />
-          <Text style={styles.navText}>Category</Text>
+          <Ionicons
+            name="grid-outline"
+            size={24}
+            color={currentRoute === "Categorias" ? "#d60000" : "#888"}
+          />
+
+          <Text
+            style={[
+              styles.navText,
+              currentRoute === "Categorias" && styles.navTextActive
+            ]}
+          >
+            Category
+          </Text>
+
+          {currentRoute === "Categorias" && <View style={styles.activeBar} />}
         </TouchableOpacity>
 
         {/* STORES */}
         <TouchableOpacity style={styles.navItem}>
-          <Ionicons name="storefront-outline" size={24} color="#888" />
+          <Ionicons
+            name="storefront-outline"
+            size={24}
+            color="#888"
+          />
           <Text style={styles.navText}>Stores</Text>
         </TouchableOpacity>
 
         {/* EXPLORE */}
         <TouchableOpacity style={styles.navItem}>
-          <Ionicons name="compass-outline" size={24} color="#888" />
+          <Ionicons
+            name="compass-outline"
+            size={24}
+            color="#888"
+          />
           <Text style={styles.navText}>Explore</Text>
         </TouchableOpacity>
 
         {/* FAVORITES */}
         <TouchableOpacity style={styles.navItem}>
-          <Ionicons name="heart-outline" size={24} color="#888" />
+          <Ionicons
+            name="heart-outline"
+            size={24}
+            color="#888"
+          />
           <Text style={styles.navText}>Favorites</Text>
         </TouchableOpacity>
 
@@ -73,6 +119,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'transparent',
   },
+
   bottomNav: {
     width: '95%',
     flexDirection: 'row',
@@ -80,12 +127,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#fff',
     borderRadius: 15,
-    paddingVertical: 15,
+    paddingVertical: 12,
     borderTopWidth: 1,
     borderTopColor: '#eee',
     top: 15,
 
-    // Sombras
     elevation: 10,
     shadowColor: '#000',
     shadowOpacity: 0.15,
@@ -94,17 +140,28 @@ const styles = StyleSheet.create({
 
     marginBottom: Platform.OS === 'ios' ? 0 : 0,
   },
+
   navItem: {
     alignItems: 'center',
     justifyContent: 'center',
   },
+
   navText: {
     color: '#888',
     fontSize: 12,
+    marginTop: 3,
   },
+
   navTextActive: {
-    color: '#00b3b3',
-    fontSize: 12,
-    fontWeight: 'bold',
+    color: '#000',
+    fontWeight: '700',
+  },
+
+  activeBar: {
+    width: 40,
+    height: 4,
+    backgroundColor: '#d60000',
+    marginTop: 4,
+    borderRadius: 10,
   },
 });
