@@ -11,12 +11,12 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 
 import MenuBottom from "../../Home/MenuBottom";
-import FiltroCategorias from "./Filtrocategorias"; // ⬅️ IMPORTAÇÃO DO MODAL
+import FiltroCategorias from "./Filtrocategorias";
 
 export default function Categorias() {
   const navigation = useNavigation();
 
-  const [modalVisible, setModalVisible] = useState(false); // ⬅️ CONTROLE DO MODAL
+  const [modalVisible, setModalVisible] = useState(false);
 
   const categories = [
     { id: 1, title: "Eletroportáteis", img: require("../../assets/categoria.png") },
@@ -32,6 +32,8 @@ export default function Categorias() {
 
       {/* 🔵 TOPO FIXO */}
       <View style={styles.header}>
+
+        {/* Botão voltar */}
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={styles.backButton}
@@ -39,24 +41,22 @@ export default function Categorias() {
           <Ionicons name="chevron-back" size={24} color="#111" />
         </TouchableOpacity>
 
-        {/* 🔵 TÍTULO + BOTÃO DE FILTRO */}
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Text style={styles.headerTitle}>Category</Text>
+        {/* Título central */}
+        <Text style={styles.headerTitle}>Category</Text>
 
-          <TouchableOpacity
-            onPress={() => setModalVisible(true)}
-            style={{ marginLeft: 10 }}
-          >
-            <Ionicons name="filter-outline" size={24} color="#f12222" />
-          </TouchableOpacity>
-        </View>
-
-        <View style={{ width: 24 }} />
+        {/* 🔴 Botão Filtro FIXO no canto direito */}
+        <TouchableOpacity
+          onPress={() => setModalVisible(true)}
+          style={styles.filterButton}
+        >
+          <Ionicons name="filter-outline" size={24} color="#111" />
+        </TouchableOpacity>
       </View>
 
+      {/* 🔵 Conteúdo */}
       <ScrollView contentContainerStyle={styles.container}>
-        
-        {/* 🔵 CARROSSEL */}
+
+        {/* Carrossel */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -65,15 +65,17 @@ export default function Categorias() {
           <Image
             source={require("../../assets/bannerCategorias.png")}
             style={styles.banner}
+            resizeMode="cover"
           />
 
           <Image
             source={require("../../assets/bannerCategorias2.png")}
             style={[styles.banner, { marginLeft: 12 }]}
+            resizeMode="cover"
           />
         </ScrollView>
 
-        {/* 🔵 Best Categories */}
+        {/* Best Categories */}
         <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 10 }}>
           <Ionicons
             name="trending-up-outline"
@@ -84,7 +86,7 @@ export default function Categorias() {
           <Text style={styles.bestTitle}> Best Categories</Text>
         </View>
 
-        {/* 🔵 CARDS */}
+        {/* GRID */}
         <View style={styles.grid}>
           {categories.map((item) => (
             <TouchableOpacity key={item.id} style={styles.card}>
@@ -94,8 +96,10 @@ export default function Categorias() {
             </TouchableOpacity>
           ))}
         </View>
+
       </ScrollView>
 
+      {/* Menu inferior */}
       <MenuBottom />
 
       {/* 🔵 MODAL DO FILTRO */}
@@ -103,7 +107,6 @@ export default function Categorias() {
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
       />
-
     </View>
   );
 }
@@ -131,13 +134,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
 
+  filterButton: {
+    padding: 8,
+    backgroundColor: "#fff",
+  },
+
   headerTitle: {
     fontSize: 18,
     fontWeight: "600",
+    textAlign: "center",
   },
 
   container: {
     padding: 12,
+    paddingBottom: 0,
   },
 
   banner: {
