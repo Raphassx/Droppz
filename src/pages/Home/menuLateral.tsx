@@ -1,7 +1,16 @@
 // src/components/menuLateral.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity, Modal, StyleSheet, ScrollView, Image } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Modal,
+  StyleSheet,
+  ScrollView,
+  Image
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 
 type MenuLateralProps = {
   visible: boolean;
@@ -9,13 +18,15 @@ type MenuLateralProps = {
 };
 
 export default function MenuLateral({ visible, onClose }: MenuLateralProps) {
+  const navigation = useNavigation();
+
   return (
     <Modal transparent animationType="slide" visible={visible} onRequestClose={onClose}>
       {/* Fundo escuro ao abrir o menu */}
       <TouchableOpacity style={styles.overlay} onPress={onClose} />
 
       <View style={styles.menuContainer}>
-        {/* -------------------- TOPO COM LOGO + X -------------------- */}
+        {/* -------------------- TOPO -------------------- */}
         <View style={styles.header}>
           <Image
             source={require('../assets/logoDroppzLogin.png')}
@@ -45,28 +56,51 @@ export default function MenuLateral({ visible, onClose }: MenuLateralProps) {
         {/* -------------------- FIXO NO FINAL -------------------- */}
         <View style={styles.footer}>
           <MenuItem icon="star-outline" label="Rate App" color="#666" />
-          <MenuItem icon="lock-closed-outline" label="Privacy Policy" color="#666" />
-          <MenuItem icon="document-text-outline" label="Terms of Use" color="#666" />
+
+          <MenuItem
+            icon="lock-closed-outline"
+            label="Privacy Policy"
+            color="#666"
+            onPress={() => {
+              onClose();
+              navigation.navigate("Privacidade" as never);
+            }}
+          />
+
+          <MenuItem
+            icon="document-text-outline"
+            label="Terms of Use"
+            color="#666"
+            onPress={() => {
+              onClose();
+              navigation.navigate("Termos" as never); // vai para termos.tsx
+            }}
+          />
         </View>
       </View>
     </Modal>
   );
 }
 
-// -------------------- COMPONENTE DE ITEM --------------------
+// -------------------- COMPONENTE ITEM --------------------
 function MenuItem({
   icon,
   label,
   active = false,
   color = '#666',
+  onPress,
 }: {
   icon: string;
   label: string;
   active?: boolean;
   color?: string;
+  onPress?: () => void;
 }) {
   return (
-    <TouchableOpacity style={[styles.menuItem, active && styles.activeItem]}>
+    <TouchableOpacity
+      style={[styles.menuItem, active && styles.activeItem]}
+      onPress={onPress}
+    >
       <View style={styles.iconLabel}>
         <Ionicons name={icon as any} size={20} color={active ? '#06d6d6ff' : color} />
         <Text style={[styles.menuText, active && styles.activeText]}>{label}</Text>
@@ -91,7 +125,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     paddingHorizontal: 18,
     elevation: 8,
-    justifyContent: 'space-between', // garante que o footer fique no fim
+    justifyContent: 'space-between',
   },
   scrollContent: {
     paddingBottom: 20,
@@ -102,9 +136,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 20,
     marginTop: 10,
-    borderBottomWidth:1,
-     borderBottomColor: '#d8d8d8ff',
-   
+    borderBottomWidth: 1,
+    borderBottomColor: '#d8d8d8ff',
   },
   logo: {
     width: 110,
