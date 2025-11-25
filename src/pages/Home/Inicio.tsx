@@ -67,26 +67,41 @@ export default function Inicio() {
           <BannerDestaques />
 
     
-<View style={{ marginLeft: 15, marginTop: 10 }}>
-  <Text style={{ 
-    fontSize: 25, 
-    fontWeight: 'bold', 
+<Text
+  style={{
+    fontSize: 25,
+    fontWeight: 'bold',
+    marginLeft: 15,
+    marginTop: 10,
     color: '#000',
-    marginTop:10 
-  }}>
-    Recently viewed
-  </Text>
+  }}
+>
+  Recently viewed
+</Text>
 
-  <Text style={{ 
-    fontSize: 15, 
+<Text
+  style={{
+    fontSize: 15,
     color: '#777',
+    marginLeft: 15,
 
-  }}>
-    Your last views
-  </Text>
+  }}
+>
+  Your last views
+</Text>
 
+<ScrollView
+  horizontal
+  showsHorizontalScrollIndicator={false}
+  contentContainerStyle={{ paddingLeft: 15, paddingRight: 10 }}
+>
   <VisitadoRecente image={require('../assets/freezer.png')} />
-</View>
+  <VisitadoRecente image={require('../assets/freezer.png')} />
+  <VisitadoRecente image={require('../assets/freezer.png')} />
+  <VisitadoRecente image={require('../assets/freezer.png')} />
+  <VisitadoRecente image={require('../assets/freezer.png')} />
+</ScrollView>
+
 
           {/* 🔥 RENDERIZAÇÃO CONDICIONAL */}
           {activeMenu === 'alerts' && (
