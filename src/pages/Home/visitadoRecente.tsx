@@ -24,13 +24,13 @@ export default function VisitadoRecente({ image }: Props) {
 
         {/* TEXTOS */}
         <View style={styles.infoArea}>
-         <Text
-  style={styles.productName}
-  numberOfLines={2}
-  ellipsizeMode="tail"
->
-  Freezer Industrial Horizontal 1 Porta Mid...
-</Text>
+          <Text
+            style={styles.productName}
+            numberOfLines={2}
+            ellipsizeMode="tail"
+          >
+            Freezer Industrial Horizontal 1 Porta Mid...
+          </Text>
 
           <View style={styles.priceRow}>
             <Text style={styles.priceCurrent}>R$ 1.142</Text>
@@ -82,14 +82,14 @@ const styles = StyleSheet.create({
   },
 
   productName: {
-  fontSize: 15,
-  fontWeight: "600",
-  color: "#333",
-  marginBottom: 6,
-  
-  flexShrink: 1,     // permite o texto encolher
-  minWidth: 0,       // 🔥 ESSENCIAL: impede estourar o card
-},
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#333",
+    marginBottom: 6,
+    // permite quebrar linhas e encolher quando necessário
+    flexShrink: 1,
+    flexWrap: "wrap",
+  },
 
   priceRow: {
     flexDirection: "row",
