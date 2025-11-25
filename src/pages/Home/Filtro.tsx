@@ -299,7 +299,7 @@ modalBackground: {
 
 modalContainer: {
   width: "100%",         // ⬅ ocupa toda a largura
-  height: "45%",         // ⬅ ajuste como quiser
+  height: "60%",         // ⬅ ajuste como quiser
   backgroundColor: "#fff",
   borderTopLeftRadius: 24,
   borderTopRightRadius: 24,
@@ -309,13 +309,20 @@ modalContainer: {
   borderBottomLeftRadius: 50,
   borderBottomRightRadius: 50,
 },
-  modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  modalTitle: { fontSize: 20, fontWeight: "700" },
-  clearText: { color: "#E74C3C", fontWeight: "600" },
+ modalHeader: {
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center", // centro geral
+  position: "relative",     // permite posicionar o Clear
+  paddingBottom: 10,
+},
+  modalTitle: { fontSize: 28, fontWeight: "700", },
+  clearText: {
+  color: "#ff4444",
+  fontSize: 16,
+  position: "absolute",
+  left: 110,    // ⬅ fixa à direita
+},
   sectionTitle: {
     fontWeight: "600",
     fontSize: 16,
