@@ -290,19 +290,25 @@ export default function Filtro({
 }
 
 const styles = StyleSheet.create({
-  modalBackground: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.3)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalContainer: {
-    width: "92%",
-    height: "85%",
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 20,
-  },
+modalBackground: {
+  flex: 1,
+  backgroundColor: "rgba(0,0,0,0.3)",
+  justifyContent: "flex-end", // ⬅ empurra o modal para baixo
+  alignItems: "center",
+},
+
+modalContainer: {
+  width: "100%",         // ⬅ ocupa toda a largura
+  height: "45%",         // ⬅ ajuste como quiser
+  backgroundColor: "#fff",
+  borderTopLeftRadius: 24,
+  borderTopRightRadius: 24,
+  padding: 20,
+  
+  // extra recomendado:
+  borderBottomLeftRadius: 50,
+  borderBottomRightRadius: 50,
+},
   modalHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -352,11 +358,17 @@ const styles = StyleSheet.create({
     justifyContent: "space-around",
     marginTop: 10,
     marginBottom: 20,
+   
   },
+  
   iconPair: {
     flexDirection: "row",
     justifyContent: "space-between",
     width: 130,
+     borderColor:'#bdbdbdff',
+    borderWidth:1,
+    borderRadius:25,
+    padding:5,
   },
   iconWithIndicator: {
     flexDirection: "row",
