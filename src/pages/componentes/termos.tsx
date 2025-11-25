@@ -25,7 +25,7 @@ export default function Termos() {
           <Ionicons name="chevron-back" size={26} color="#111" />
         </TouchableOpacity>
 
-        <Text style={styles.headerTitle}>Termos e Condições</Text>
+        <Text style={styles.headerTitle}>Terms and Conditions</Text>
 
         {/* espaço vazio para centralizar o título */}
         <View style={{ width: 26 }} />
@@ -106,10 +106,11 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     borderBottomWidth: 1,
     borderBottomColor: "#eee",
+    top:25,
   },
 
   backButton: {
-    padding: 4,
+    padding: 10,
   },
 
   headerTitle: {
@@ -123,6 +124,7 @@ const styles = StyleSheet.create({
   /* CONTEÚDO */
   content: {
     padding: 20,
+    top:10,
   },
 
   text: {
