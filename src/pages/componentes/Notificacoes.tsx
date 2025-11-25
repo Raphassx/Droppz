@@ -299,26 +299,33 @@ const styles = StyleSheet.create({
   /* ---------------- FILTROS ---------------- */
   filterRow: {
     flexDirection: 'row',
-    paddingHorizontal: 16,
+    paddingHorizontal: 15,
     marginBottom: 10,
+    padding:10,
   },
   filterButton: {
     paddingVertical: 6,
-    paddingHorizontal: 16,
+    paddingHorizontal: 25,
     borderRadius: 20,
-    backgroundColor: '#f3f3f3',
+    backgroundColor: '#fff',
     marginRight: 8,
+    borderColor:'#ddddddff',
+    borderWidth:1,
+
   },
   filterButtonActive: {
-    backgroundColor: '#111',
+  borderColor:'#ddddddff',
+    borderWidth:1,
+    backgroundColor:'#bd0c0cff'
+  
   },
   filterText: {
-    fontSize: 13,
+    fontSize: 15,
     color: '#777',
     fontWeight: '600',
   },
   filterTextActive: {
-    color: '#fff',
+    color: '#ffffffff',
   },
 
   notificacaoCard: {
