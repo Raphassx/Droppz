@@ -16,6 +16,8 @@ import TopoHome from './TopoHome';
 import BannerDestaques from './BannerDestaques';
 import MenuProdutosPrincipal from './MenuProdutosPrincipal';
 import { Ionicons } from '@expo/vector-icons';
+import VisitadoRecente from './visitadoRecente';
+
 
 export default function Inicio() {
   const [showMoreOffers, setShowMoreOffers] = useState(false);
@@ -63,6 +65,9 @@ export default function Inicio() {
 
           <StoryHome />
           <BannerDestaques />
+
+    
+<VisitadoRecente image={require('../assets/freezer.png')} />
 
           {/* 🔥 RENDERIZAÇÃO CONDICIONAL */}
           {activeMenu === 'alerts' && (

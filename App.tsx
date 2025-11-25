@@ -15,6 +15,7 @@ import Perfil from './src/pages/componentes/Perfil';
 import Produto from './src/pages/componentes/Produtos/Produto';
 import Categorias from './src/pages/componentes/Categorias/categorias';
 
+
 const Stack = createNativeStackNavigator();
 
 export default function App() {
