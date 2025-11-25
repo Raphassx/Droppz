@@ -112,6 +112,8 @@ export default function FiltroCategorias({ visible, onClose }: Props) {
   );
 }
 
+
+
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
