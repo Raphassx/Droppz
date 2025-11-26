@@ -7,25 +7,30 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
+  Dimensions,
+  Modal,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 
 import MenuBottom from "../../Home/MenuBottom";
 
+const screenWidth = Dimensions.get("window").width;
+const cardWidth = (screenWidth - 48) / 3; // 12 padding + 12*3 spacing entre cards
+
 export default function Marcas() {
   const navigation = useNavigation();
-
   const [modalVisible, setModalVisible] = useState(false);
+  const [searchText, setSearchText] = useState("");
 
   const stores = Array(9).fill({
     name: "Bemol Eletrônicos",
     promo: "3485 Active Promotions",
-    logo: require("../../assets/bemol-icon.png"), // ajuste se necessário
+    logo: require("../../assets/bemol-icon.png"),
   });
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#fff" }}>
+    <View style={styles.container}>
       {/* 🔵 TOPO FIXO */}
       <View style={styles.header}>
         <TouchableOpacity
@@ -45,13 +50,11 @@ export default function Marcas() {
         </TouchableOpacity>
       </View>
 
-      {/* 🔵 Conteúdo */}
+      {/* 🔵 CONTEÚDO */}
       <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={styles.container}
+        contentContainerStyle={{ padding: 12, paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* TITLES */}
         <Text style={styles.title}>Offers from the Best Stores</Text>
         <Text style={styles.subtitle}>Find the deals from all stores</Text>
 
@@ -61,6 +64,8 @@ export default function Marcas() {
             placeholder="What are you looking for?"
             placeholderTextColor="#999"
             style={styles.searchInput}
+            value={searchText}
+            onChangeText={setSearchText}
           />
           <Ionicons name="search-outline" size={22} color="#555" />
         </View>
@@ -68,9 +73,8 @@ export default function Marcas() {
         {/* GRID DE LOJAS */}
         <View style={styles.grid}>
           {stores.map((item, index) => (
-            <TouchableOpacity key={index} style={styles.card}>
+            <TouchableOpacity key={index} style={[styles.card, { width: cardWidth }]}>
               <Image source={item.logo} style={styles.logo} />
-
               <Text style={styles.storeName}>{item.name}</Text>
               <Text style={styles.storePromo}>{item.promo}</Text>
             </TouchableOpacity>
@@ -82,16 +86,36 @@ export default function Marcas() {
           <Text style={styles.btnSeeAllText}>See all stores</Text>
           <Ionicons name="chevron-down" size={18} color="#000" />
         </TouchableOpacity>
-
-      
       </ScrollView>
- 
+
+      {/* 🔵 MENU FIXO */}
       <MenuBottom />
+
+      {/* 🔵 MODAL DE FILTRO */}
+      <Modal
+        visible={modalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={{ fontSize: 18, fontWeight: "700", marginBottom: 20 }}>
+              Filter Stores
+            </Text>
+            <TouchableOpacity onPress={() => setModalVisible(false)} style={styles.modalButton}>
+              <Text style={{ color: "#fff", fontWeight: "600" }}>Close</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: "#fff" },
+
   header: {
     height: 100,
     flexDirection: "row",
@@ -103,9 +127,8 @@ const styles = StyleSheet.create({
     shadowColor: "#000",
     shadowOpacity: 0.1,
     shadowRadius: 3,
-    paddingTop: 30,
+    paddingTop: 10,
   },
-
   backButton: {
     borderRadius: 10,
     backgroundColor: "#fff",
@@ -113,36 +136,11 @@ const styles = StyleSheet.create({
     borderColor: "#eee",
     borderWidth: 1,
   },
+  filterButton: { padding: 8, backgroundColor: "#fff" },
+  headerTitle: { fontSize: 18, fontWeight: "600", textAlign: "center" },
 
-  filterButton: {
-    padding: 8,
-    backgroundColor: "#fff",
-  },
-
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    textAlign: "center",
-  },
-
-  container: {
-    padding: 12,
-    paddingBottom: 0,
-  },
-
-  title: {
-    fontSize: 22,
-    fontWeight: "700",
-    textAlign: "center",
-    marginTop: 0,
-  },
-
-  subtitle: {
-    fontSize: 14,
-    color: "#666",
-    textAlign: "center",
-    marginBottom: 20,
-  },
+  title: { fontSize: 22, fontWeight: "700", textAlign: "center", marginTop: 0 },
+  subtitle: { fontSize: 14, color: "#666", textAlign: "center", marginBottom: 20 },
 
   searchContainer: {
     backgroundColor: "#fff",
@@ -158,49 +156,20 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     marginBottom: 20,
   },
+  searchInput: { flex: 1, fontSize: 14, paddingVertical: 10 },
 
-  searchInput: {
-    flex: 1,
-    fontSize: 14,
-    paddingVertical: 10,
-  },
-
-  grid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-  },
-
+  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" },
   card: {
-    width: "32%",
     backgroundColor: "#fff",
     paddingVertical: 10,
-    paddingHorizontal: 0,
     borderRadius: 12,
     elevation: 2,
     alignItems: "center",
     marginBottom: 20,
   },
-
-  logo: {
-    width: 40,
-    height: 40,
-    marginBottom: 8,
-    borderRadius: 50,
-  },
-
-  storeName: {
-    fontSize: 13,
-    fontWeight: "700",
-    textAlign: "center",
-  },
-
-  storePromo: {
-    fontSize: 11,
-    color: "#888",
-    textAlign: "center",
-    marginTop: 4,
-  },
+  logo: { width: 40, height: 40, marginBottom: 8, borderRadius: 50 },
+  storeName: { fontSize: 13, fontWeight: "700", textAlign: "center" },
+  storePromo: { fontSize: 11, color: "#888", textAlign: "center", marginTop: 4 },
 
   btnSeeAll: {
     flexDirection: "row",
@@ -212,10 +181,26 @@ const styles = StyleSheet.create({
     elevation: 2,
     marginTop: 10,
   },
+  btnSeeAllText: { fontSize: 14, fontWeight: "600", marginRight: 5 },
 
-  btnSeeAllText: {
-    fontSize: 14,
-    fontWeight: "600",
-    marginRight: 5,
+  modalOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContent: {
+    width: "80%",
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    padding: 20,
+    alignItems: "center",
+  },
+  modalButton: {
+    marginTop: 20,
+    backgroundColor: "#111",
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 8,
   },
 });
