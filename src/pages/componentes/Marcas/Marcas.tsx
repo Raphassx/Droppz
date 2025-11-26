@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   View,
   Text,
@@ -16,18 +16,32 @@ import { useNavigation } from "@react-navigation/native";
 import MenuBottom from "../../Home/MenuBottom";
 
 const screenWidth = Dimensions.get("window").width;
-const cardWidth = (screenWidth - 48) / 3; // 12 padding + 12*3 spacing entre cards
+const cardWidth = (screenWidth - 48) / 3;
 
 export default function Marcas() {
   const navigation = useNavigation();
+  const scrollRef = useRef<ScrollView>(null);
+
   const [modalVisible, setModalVisible] = useState(false);
   const [searchText, setSearchText] = useState("");
+  const [showAll, setShowAll] = useState(false);
 
-  const stores = Array(9).fill({
+  const stores = Array(30).fill({
     name: "Bemol Eletrônicos",
     promo: "3485 Active Promotions",
     logo: require("../../assets/bemol-icon.png"),
   });
+
+  // quantidade padrão de itens antes do "ver mais"
+  const visibleStores = showAll ? stores : stores.slice(0, 9);
+
+  const toggleShowAll = () => {
+    if (showAll) {
+      // voltar ao topo ao retornar
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+    }
+    setShowAll(!showAll);
+  };
 
   return (
     <View style={styles.container}>
@@ -41,13 +55,12 @@ export default function Marcas() {
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>Stores</Text>
-
-       
       </View>
 
       {/* 🔵 CONTEÚDO */}
       <ScrollView
-        contentContainerStyle={{ padding: 12, paddingBottom: 120 }}
+        ref={scrollRef}
+        contentContainerStyle={{ padding: 12, paddingBottom: 150 }}
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.title}>Offers from the Best Stores</Text>
@@ -67,7 +80,7 @@ export default function Marcas() {
 
         {/* GRID DE LOJAS */}
         <View style={styles.grid}>
-          {stores.map((item, index) => (
+          {visibleStores.map((item, index) => (
             <TouchableOpacity key={index} style={[styles.card, { width: cardWidth }]}>
               <Image source={item.logo} style={styles.logo} />
               <Text style={styles.storeName}>{item.name}</Text>
@@ -76,17 +89,24 @@ export default function Marcas() {
           ))}
         </View>
 
-        {/* BOTÃO SEE ALL */}
-        <TouchableOpacity style={styles.btnSeeAll}>
-          <Text style={styles.btnSeeAllText}>See all stores</Text>
-          <Ionicons name="chevron-down" size={18} color="#000" />
+        {/* BOTÃO SEE ALL / RETURN */}
+        <TouchableOpacity style={styles.btnSeeAll} onPress={toggleShowAll}>
+          <Text style={styles.btnSeeAllText}>
+            {showAll ? "Back to top" : "See all stores"}
+          </Text>
+
+          <Ionicons
+            name={showAll ? "chevron-up" : "chevron-down"}
+            size={18}
+            color="#000"
+          />
         </TouchableOpacity>
       </ScrollView>
 
-      {/* 🔵 MENU FIXO */}
-      <MenuBottom />
-
-     
+      {/* 🔵 MENU FLUTUANTE */}
+      <View style={styles.menuFloating}>
+        <MenuBottom />
+      </View>
     </View>
   );
 }
@@ -98,7 +118,7 @@ const styles = StyleSheet.create({
     height: 100,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "center",
     paddingHorizontal: 15,
     backgroundColor: "#fff",
     elevation: 4,
@@ -108,21 +128,19 @@ const styles = StyleSheet.create({
     paddingTop: 10,
   },
   backButton: {
+    position: "absolute",
+    left: 15,
     borderRadius: 10,
     backgroundColor: "#fff",
     padding: 8,
     borderColor: "#eee",
     borderWidth: 1,
   },
-  filterButton: { padding: 8, backgroundColor: "#fff" },
-  headerTitle: { 
-  fontSize: 18, 
-  fontWeight: "700", 
-  textAlign: "center",
-  flex: 1, 
-  textAlignVertical: "center",
-  right:15
-},
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    textAlign: "center",
+  },
 
   title: { fontSize: 22, fontWeight: "700", textAlign: "center", marginTop: 0 },
   subtitle: { fontSize: 14, color: "#666", textAlign: "center", marginBottom: 20 },
@@ -143,7 +161,11 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, fontSize: 14, paddingVertical: 10 },
 
-  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" },
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
   card: {
     backgroundColor: "#fff",
     paddingVertical: 10,
@@ -168,24 +190,15 @@ const styles = StyleSheet.create({
   },
   btnSeeAllText: { fontSize: 14, fontWeight: "600", marginRight: 5 },
 
-  modalOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(0,0,0,0.5)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalContent: {
-    width: "80%",
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 20,
-    alignItems: "center",
-  },
-  modalButton: {
-    marginTop: 20,
-    backgroundColor: "#111",
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 8,
+  menuFloating: {
+    position: "absolute",
+    bottom: 30,
+    left: 3,
+    right: 3,
+    borderRadius: 20,
+    elevation: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
 });
