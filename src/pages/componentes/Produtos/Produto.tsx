@@ -16,62 +16,44 @@ import MenuProdutoInterno from './MenuProdutoInterno';
 import ModalWppMenu from './modalWppMenu';
 
 const { width } = Dimensions.get("window");
-
-// =====================================================
-// === MODAL DE CONFIRMAÇÃO DE DESATIVAÇÃO =============
-// =====================================================
-
-type ModalConfirmProps = {
-  visible: boolean;
-  onCancel: () => void;
-  onConfirm: () => void;
-};
-
-function ModalConfirm({ visible, onCancel, onConfirm }: ModalConfirmProps) {
-  return (
-    <Modal transparent visible={visible} animationType="fade">
-      <View style={flagModalStyles.overlay}>
-        <View style={flagModalStyles.container}>
-
-          <Text style={[flagModalStyles.title, { textAlign: "center" }]}>
-            Deseja realmente desativar o alerta?
-          </Text>
-
-          <View style={[flagModalStyles.footer, { marginTop: 20 }]}>
-            <TouchableOpacity style={flagModalStyles.cancelBtn} onPress={onCancel}>
-              <Text style={flagModalStyles.cancelText}>Cancel</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={flagModalStyles.okBtn} onPress={onConfirm}>
-              <Text style={flagModalStyles.okText}>Yes</Text>
-            </TouchableOpacity>
-          </View>
-
-        </View>
-      </View>
-    </Modal>
-  );
-}
-
-// =====================================================
-// === MODAL PRINCIPAL DO ALERTA FLAG ==================
-// =====================================================
-
+// TIPAGEM DAS PROPS DO MODAL
 type ModalFlagAlertProps = {
   visible: boolean;
-  flagged: boolean;
   onClose: () => void;
-  onActivate: () => void;
-  onRequestDeactivate: () => void;
+  flagged: boolean;
+  onToggle: () => void;
 };
 
-function ModalFlagAlert({
-  visible,
-  flagged,
-  onClose,
-  onActivate,
-  onRequestDeactivate
-}: ModalFlagAlertProps) {
+// === Modal de Flag AJUSTADO ===
+function ModalFlagAlert({ visible, onClose, flagged, onToggle }: ModalFlagAlertProps) {
+  const [confirmDisable, setConfirmDisable] = React.useState(false);
+
+  // toda vez que o modal abre, resetar confirmação
+  React.useEffect(() => {
+    if (visible) setConfirmDisable(false);
+  }, [visible]);
+
+  const handlePrimary = () => {
+    if (!flagged) {
+      // fluxo: ativar
+      onToggle();     // ativa
+      onClose();      // fecha modal
+      return;
+    }
+
+    if (flagged && !confirmDisable) {
+      // fluxo: primeiro clique -> pedir confirmação
+      setConfirmDisable(true);
+      return;
+    }
+
+    if (flagged && confirmDisable) {
+      // segundo clique (YES) -> desativar
+      onToggle();     // desativa
+      onClose();      // fecha modal
+      return;
+    }
+  };
 
   return (
     <Modal transparent visible={visible} animationType="fade">
@@ -82,11 +64,12 @@ function ModalFlagAlert({
           <View style={flagModalStyles.header}>
             <View style={{ flexDirection: "row", alignItems: "center" }}>
               <Ionicons name="checkmark-circle-outline" size={20} color="#d00" />
-
-              <Text style={flagModalStyles.title}>
-                Ative o alerta de{"\n"}
-                <Text style={{ fontWeight: "700", fontSize: 25 }}>Freezers</Text>
-              </Text>
+              <Text style={[flagModalStyles.title,]}>
+  {flagged
+    ? <>Alerts ativos{"\n"}<Text style={{ fontWeight: "bold",fontSize:25 }}>Freezers</Text></>
+    : <>Ativar alertas{"\n"}<Text style={{ fontWeight: "bold",fontSize:25 }}>Freezers?</Text></>
+  }
+</Text>
             </View>
 
             <TouchableOpacity onPress={onClose}>
@@ -101,25 +84,30 @@ function ModalFlagAlert({
             resizeMode="contain"
           />
 
-          {/* RODAPÉ COM BOTÕES */}
-          <View style={flagModalStyles.footer}>
+          {/* TEXTO DE CONFIRMAÇÃO */}
+          {flagged && confirmDisable && (
+            <Text style={{
+              marginBottom: 12,
+              fontSize: 18,
+              color: "#444",
+              textAlign: "center",
+              fontWeight:'700'
+            }}>
+              Do you really want to disable the alerts?
+            </Text>
+          )}
 
+          {/* BOTÕES */}
+          <View style={flagModalStyles.footer}>
             <TouchableOpacity style={flagModalStyles.cancelBtn} onPress={onClose}>
               <Text style={flagModalStyles.cancelText}>Cancel</Text>
             </TouchableOpacity>
 
-            {/* Se ainda não está ativado → Activate */}
-            {!flagged ? (
-              <TouchableOpacity style={flagModalStyles.okBtn} onPress={onActivate}>
-                <Text style={flagModalStyles.okText}>Activate</Text>
-              </TouchableOpacity>
-            ) : (
-              /* Se já está ativado → Deactivate */
-              <TouchableOpacity style={flagModalStyles.okBtn} onPress={onRequestDeactivate}>
-                <Text style={flagModalStyles.okText}>Deactivate</Text>
-              </TouchableOpacity>
-            )}
-
+            <TouchableOpacity style={flagModalStyles.okBtn} onPress={handlePrimary}>
+              <Text style={flagModalStyles.okText}>
+                {!flagged ? "Activate" : !confirmDisable ? "Deactivate" : "Yes"}
+              </Text>
+            </TouchableOpacity>
           </View>
 
         </View>
@@ -128,21 +116,17 @@ function ModalFlagAlert({
   );
 }
 
-// =====================================================
-// === SEÇÃO EXTRA DO PRODUTO ==========================
-// =====================================================
 
+
+
+// === Seção Extra com botão WhatsApp e FLAG ===
 function ProductExtraSection() {
   const [likes, setLikes] = React.useState(2154);
   const [liked, setLiked] = React.useState(false);
   const [disliked, setDisliked] = React.useState(false);
-
-  // controle do alerta flag
   const [flagged, setFlagged] = React.useState(false);
 
-  // modais
   const [flagModal, setFlagModal] = React.useState(false);
-  const [confirmDeactivate, setConfirmDeactivate] = React.useState(false);
   const [modalVisible, setModalVisible] = React.useState(false);
 
   return (
@@ -212,43 +196,27 @@ function ProductExtraSection() {
       {/* MENU INTERNO */}
       <MenuProdutoInterno />
 
-      {/* Modal WhatsApp */}
+      {/* MODAL DE WHATSAPP */}
       {modalVisible && (
         <ModalWppMenu modalVisible={modalVisible} setModalVisible={setModalVisible} />
       )}
 
-      {/* Modal principal do alerta */}
+      {/* MODAL DE FLAG (NOVO) */}
       <ModalFlagAlert
         visible={flagModal}
         flagged={flagged}
         onClose={() => setFlagModal(false)}
-        onActivate={() => {
-          setFlagged(true);
-          setFlagModal(false);
-        }}
-        onRequestDeactivate={() => {
-          setFlagModal(false);
-          setConfirmDeactivate(true);
-        }}
-      />
-
-      {/* Confirmação de desativar */}
-      <ModalConfirm
-        visible={confirmDeactivate}
-        onCancel={() => setConfirmDeactivate(false)}
-        onConfirm={() => {
-          setFlagged(false);
-          setConfirmDeactivate(false);
+        onToggle={() => {
+          setFlagged(!flagged);
         }}
       />
     </View>
   );
 }
 
-// =====================================================
-// === PÁGINA PRINCIPAL PRODUTO ========================
-// =====================================================
 
+
+// === Página Principal ===
 export default function Produto() {
   const route = useRoute();
   const navigation = useNavigation();
@@ -362,10 +330,9 @@ export default function Produto() {
   );
 }
 
-// =====================================================
-// === ESTILOS ORIGINAIS ===============================
-// =====================================================
 
+
+// === ESTILOS ORIGINAIS ===
 const styles = StyleSheet.create({
   topHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 15, paddingVertical: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#eee', marginBottom: 5 },
   backButton: { borderRadius: 10, backgroundColor: '#fff', padding: 8, borderColor: '#eee', borderWidth: 1 },
@@ -397,10 +364,8 @@ const styles = StyleSheet.create({
   progressThumb: { position: 'absolute', top: -2, width: 13, height: 13, borderRadius: 8.5, backgroundColor: '#fff', borderWidth: 2, borderColor: '#ff2d2d', transform: [{ translateX: -8.5 }] },
 });
 
-// =====================================================
-// === ESTILOS DA SEÇÃO EXTRA ==========================
-// =====================================================
 
+// === ESTILOS EXTRAS ===
 const extraStyles = StyleSheet.create({
   container: { marginTop: 15, paddingHorizontal: 15 },
   actionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -418,10 +383,8 @@ const extraStyles = StyleSheet.create({
   whatsappButton: { borderRadius: 25, borderWidth: 1, borderColor: '#ececec', padding: 8, justifyContent: 'center', alignItems: 'center' },
 });
 
-// =====================================================
-// === ESTILOS DO MODAL FLAG ===========================
-// =====================================================
 
+// === ESTILOS MODAL FLAG ===
 const flagModalStyles = StyleSheet.create({
   overlay: {
     flex: 1,
@@ -443,12 +406,7 @@ const flagModalStyles = StyleSheet.create({
     marginBottom: 10,
     alignItems: "center",
   },
-  title: { 
-    fontSize: 16, 
-    fontWeight: "600", 
-    marginLeft: 6, 
-    color: "#222" 
-  },
+  title: { fontSize: 16, fontWeight: "600", marginLeft: 6, color: "#222" },
   image: { width: 170, height: 140, marginVertical: 15 },
   footer: { flexDirection: "row", width: "100%", justifyContent: "space-between" },
   cancelBtn: {
