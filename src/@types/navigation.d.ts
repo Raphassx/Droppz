@@ -10,7 +10,7 @@ export type RootStackParamList = {
   Perfil: undefined;
   Produto: undefined;
   Categorias: undefined;
-  CategoriaSub: { title: string }; // 🔥 AQUI PASSAMOS O PARAM
+  CategoriaSub: { title: string };
   Termos: undefined;
 };
 
