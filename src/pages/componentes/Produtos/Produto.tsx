@@ -1,28 +1,158 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Dimensions } from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Dimensions,
+  Modal
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import MenuProdutoInterno from './MenuProdutoInterno';
-import ModalWppMenu from './modalWppMenu'; // Corrigido para maiúscula
+import ModalWppMenu from './modalWppMenu';
 
 const { width } = Dimensions.get("window");
 
-// === Seção Extra com botão WhatsApp e modal ===
+// =====================================================
+// === MODAL DE CONFIRMAÇÃO DE DESATIVAÇÃO =============
+// =====================================================
+
+type ModalConfirmProps = {
+  visible: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+};
+
+function ModalConfirm({ visible, onCancel, onConfirm }: ModalConfirmProps) {
+  return (
+    <Modal transparent visible={visible} animationType="fade">
+      <View style={flagModalStyles.overlay}>
+        <View style={flagModalStyles.container}>
+
+          <Text style={[flagModalStyles.title, { textAlign: "center" }]}>
+            Deseja realmente desativar o alerta?
+          </Text>
+
+          <View style={[flagModalStyles.footer, { marginTop: 20 }]}>
+            <TouchableOpacity style={flagModalStyles.cancelBtn} onPress={onCancel}>
+              <Text style={flagModalStyles.cancelText}>Cancel</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={flagModalStyles.okBtn} onPress={onConfirm}>
+              <Text style={flagModalStyles.okText}>Yes</Text>
+            </TouchableOpacity>
+          </View>
+
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
+// =====================================================
+// === MODAL PRINCIPAL DO ALERTA FLAG ==================
+// =====================================================
+
+type ModalFlagAlertProps = {
+  visible: boolean;
+  flagged: boolean;
+  onClose: () => void;
+  onActivate: () => void;
+  onRequestDeactivate: () => void;
+};
+
+function ModalFlagAlert({
+  visible,
+  flagged,
+  onClose,
+  onActivate,
+  onRequestDeactivate
+}: ModalFlagAlertProps) {
+
+  return (
+    <Modal transparent visible={visible} animationType="fade">
+      <View style={flagModalStyles.overlay}>
+        <View style={flagModalStyles.container}>
+
+          {/* HEADER */}
+          <View style={flagModalStyles.header}>
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <Ionicons name="checkmark-circle-outline" size={20} color="#d00" />
+
+              <Text style={flagModalStyles.title}>
+                Ative o alerta de{"\n"}
+                <Text style={{ fontWeight: "700", fontSize: 25 }}>Freezers</Text>
+              </Text>
+            </View>
+
+            <TouchableOpacity onPress={onClose}>
+              <Ionicons name="close" size={22} color="#333" />
+            </TouchableOpacity>
+          </View>
+
+          {/* IMAGEM */}
+          <Image
+            source={require("../../assets/freezer.png")}
+            style={flagModalStyles.image}
+            resizeMode="contain"
+          />
+
+          {/* RODAPÉ COM BOTÕES */}
+          <View style={flagModalStyles.footer}>
+
+            <TouchableOpacity style={flagModalStyles.cancelBtn} onPress={onClose}>
+              <Text style={flagModalStyles.cancelText}>Cancel</Text>
+            </TouchableOpacity>
+
+            {/* Se ainda não está ativado → Activate */}
+            {!flagged ? (
+              <TouchableOpacity style={flagModalStyles.okBtn} onPress={onActivate}>
+                <Text style={flagModalStyles.okText}>Activate</Text>
+              </TouchableOpacity>
+            ) : (
+              /* Se já está ativado → Deactivate */
+              <TouchableOpacity style={flagModalStyles.okBtn} onPress={onRequestDeactivate}>
+                <Text style={flagModalStyles.okText}>Deactivate</Text>
+              </TouchableOpacity>
+            )}
+
+          </View>
+
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
+// =====================================================
+// === SEÇÃO EXTRA DO PRODUTO ==========================
+// =====================================================
+
 function ProductExtraSection() {
   const [likes, setLikes] = React.useState(2154);
   const [liked, setLiked] = React.useState(false);
   const [disliked, setDisliked] = React.useState(false);
+
+  // controle do alerta flag
   const [flagged, setFlagged] = React.useState(false);
+
+  // modais
+  const [flagModal, setFlagModal] = React.useState(false);
+  const [confirmDeactivate, setConfirmDeactivate] = React.useState(false);
   const [modalVisible, setModalVisible] = React.useState(false);
 
   return (
     <View style={extraStyles.container}>
       <View style={extraStyles.actionRow}>
+
         {/* FLAG */}
         <TouchableOpacity
           style={extraStyles.flagButton}
-          onPress={() => setFlagged(!flagged)}
+          onPress={() => setFlagModal(true)}
         >
           <Ionicons
             name={flagged ? "flag" : "flag-outline"}
@@ -79,28 +209,53 @@ function ProductExtraSection() {
         </TouchableOpacity>
       </View>
 
-      {/* Menu do produto */}
+      {/* MENU INTERNO */}
       <MenuProdutoInterno />
 
       {/* Modal WhatsApp */}
       {modalVisible && (
-        <ModalWppMenu
-          modalVisible={modalVisible}
-          setModalVisible={setModalVisible}
-        />
+        <ModalWppMenu modalVisible={modalVisible} setModalVisible={setModalVisible} />
       )}
+
+      {/* Modal principal do alerta */}
+      <ModalFlagAlert
+        visible={flagModal}
+        flagged={flagged}
+        onClose={() => setFlagModal(false)}
+        onActivate={() => {
+          setFlagged(true);
+          setFlagModal(false);
+        }}
+        onRequestDeactivate={() => {
+          setFlagModal(false);
+          setConfirmDeactivate(true);
+        }}
+      />
+
+      {/* Confirmação de desativar */}
+      <ModalConfirm
+        visible={confirmDeactivate}
+        onCancel={() => setConfirmDeactivate(false)}
+        onConfirm={() => {
+          setFlagged(false);
+          setConfirmDeactivate(false);
+        }}
+      />
     </View>
   );
 }
 
-// === Componente Produto ===
+// =====================================================
+// === PÁGINA PRINCIPAL PRODUTO ========================
+// =====================================================
+
 export default function Produto() {
   const route = useRoute();
   const navigation = useNavigation();
   const { produto } = route.params as any;
 
   const [currentIndex, setCurrentIndex] = React.useState(0);
-  const [progress, setProgress] = React.useState(0.10);
+  const [progress] = React.useState(0.10);
   const [favorito, setFavorito] = React.useState(false);
 
   return (
@@ -109,7 +264,7 @@ export default function Produto() {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{ paddingBottom: 40 }}
     >
-      {/* 🔵 TOPO */}
+      {/* HEADER */}
       <View style={styles.topHeader}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={26} color="#222" />
@@ -132,26 +287,25 @@ export default function Produto() {
         </View>
       </View>
 
-      {/* 🔻 CARD PRINCIPAL */}
+      {/* CARD PRINCIPAL */}
       <View style={styles.card}>
         <View style={styles.headerRow}>
           <View style={styles.headerInfo}>
             <Text style={styles.store}>Portable electrics</Text>
           </View>
           <Text style={styles.categoryRight}>
-            <Ionicons name="trending-down-outline" size={18} color="#000000ff" /> Lowest price
+            <Ionicons name="trending-down-outline" size={18} color="#000" /> Lowest price
           </Text>
         </View>
 
-        {/* 🎠 Carrossel */}
+        {/* Carrossel */}
         <View style={styles.imageWrapper}>
           <ScrollView
             horizontal
             pagingEnabled
             showsHorizontalScrollIndicator={false}
             onScroll={(e) => {
-              const scrollX = e.nativeEvent.contentOffset.x;
-              const index = Math.round(scrollX / width);
+              const index = Math.round(e.nativeEvent.contentOffset.x / width);
               setCurrentIndex(index);
             }}
             scrollEventThrottle={16}
@@ -175,11 +329,16 @@ export default function Produto() {
 
         <View style={styles.lowestRow}>
           <Ionicons name="trending-down-outline" size={18} color="#20c997" />
-          <Text style={styles.lowestText}> Lowest price in the last 90 days!</Text>
+          <Text style={styles.lowestText}>Lowest price in the last 90 days!</Text>
         </View>
 
         <View style={styles.progressBarContainer}>
-          <LinearGradient colors={['#ff6700', '#3b82f6', '#20c997']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.progressFill} />
+          <LinearGradient
+            colors={['#ff6700', '#3b82f6', '#20c997']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.progressFill}
+          />
           <View style={[styles.progressThumb, { left: `${progress * 100}%` }]} />
         </View>
 
@@ -187,21 +346,26 @@ export default function Produto() {
 
         <View style={styles.pricesRow}>
           <Text style={styles.price}>R$ {produto.price.toFixed(3)}</Text>
-          {produto.oldPrice > 0 && <Text style={styles.oldPrice}>R$ {produto.oldPrice.toFixed(3)}</Text>}
+          {produto.oldPrice > 0 && (
+            <Text style={styles.oldPrice}>R$ {produto.oldPrice.toFixed(3)}</Text>
+          )}
         </View>
 
         <TouchableOpacity style={styles.btn}>
           <Text style={styles.btnText}>Get Promotion</Text>
         </TouchableOpacity>
 
-        {/* Seção extra com WhatsApp */}
+        {/* Seção extra */}
         <ProductExtraSection />
       </View>
     </ScrollView>
   );
 }
 
-// === ESTILOS ===
+// =====================================================
+// === ESTILOS ORIGINAIS ===============================
+// =====================================================
+
 const styles = StyleSheet.create({
   topHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 15, paddingVertical: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#eee', marginBottom: 5 },
   backButton: { borderRadius: 10, backgroundColor: '#fff', padding: 8, borderColor: '#eee', borderWidth: 1 },
@@ -233,12 +397,77 @@ const styles = StyleSheet.create({
   progressThumb: { position: 'absolute', top: -2, width: 13, height: 13, borderRadius: 8.5, backgroundColor: '#fff', borderWidth: 2, borderColor: '#ff2d2d', transform: [{ translateX: -8.5 }] },
 });
 
+// =====================================================
+// === ESTILOS DA SEÇÃO EXTRA ==========================
+// =====================================================
+
 const extraStyles = StyleSheet.create({
   container: { marginTop: 15, paddingHorizontal: 15 },
   actionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  flagButton: { borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, justifyContent: 'center', alignItems: 'center' },
-  likeDislikeContainer: { flexDirection: 'row', justifyContent: 'space-around', borderRadius: 25, paddingVertical: 10, borderWidth: 1, borderColor: '#ecececff' },
+  flagButton: { borderRadius: 25, borderWidth: 1, borderColor: '#ececec', padding: 8, justifyContent: 'center', alignItems: 'center' },
+  likeDislikeContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    borderRadius: 25,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderColor: '#ececec'
+  },
   iconButtonRound: { justifyContent: 'center', alignItems: 'center', marginHorizontal: 10 },
   likeCount: { fontSize: 16, fontWeight: '600', color: '#555', marginHorizontal: 8, alignSelf: 'center' },
-  whatsappButton: { borderRadius: 25, borderWidth: 1, borderColor: '#ecececff', padding: 8, justifyContent: 'center', alignItems: 'center' },
+  whatsappButton: { borderRadius: 25, borderWidth: 1, borderColor: '#ececec', padding: 8, justifyContent: 'center', alignItems: 'center' },
+});
+
+// =====================================================
+// === ESTILOS DO MODAL FLAG ===========================
+// =====================================================
+
+const flagModalStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.45)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  container: {
+    width: "80%",
+    backgroundColor: "#fff",
+    borderRadius: 18,
+    padding: 20,
+    alignItems: "center",
+  },
+  header: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 10,
+    alignItems: "center",
+  },
+  title: { 
+    fontSize: 16, 
+    fontWeight: "600", 
+    marginLeft: 6, 
+    color: "#222" 
+  },
+  image: { width: 170, height: 140, marginVertical: 15 },
+  footer: { flexDirection: "row", width: "100%", justifyContent: "space-between" },
+  cancelBtn: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 25,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    marginRight: 10,
+    alignItems: "center",
+  },
+  okBtn: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 25,
+    backgroundColor: "#d00",
+    marginLeft: 10,
+    alignItems: "center",
+  },
+  cancelText: { color: "#333", fontSize: 16 },
+  okText: { color: "#fff", fontSize: 16, fontWeight: "700" },
 });
