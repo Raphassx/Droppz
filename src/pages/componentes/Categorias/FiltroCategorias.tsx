@@ -123,11 +123,11 @@ const styles = StyleSheet.create({
 
   modalBox: {
     backgroundColor: "#fff",
-    borderTopLeftRadius: 25,
-    borderTopRightRadius: 25,
+    borderRadius: 25,
     paddingHorizontal: 20,
     paddingTop: 20,
     maxHeight: "90%",
+    margin:25,
   },
 
   header: {
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 22,
+    fontSize: 28,
     fontWeight: "bold",
   },
 
