@@ -53,7 +53,7 @@ export default function Categorias() {
       {/* 🔵 Conteúdo */}
       <ScrollView contentContainerStyle={styles.container}>
 
-        {/* 🔥 BANNERS EXTRAÍDOS PARA OUTRO ARQUIVO */}
+       
         <BannerCategoriaSub />
 
         {/* Best Categories */}

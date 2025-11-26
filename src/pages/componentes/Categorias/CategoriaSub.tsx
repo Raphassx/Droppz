@@ -6,6 +6,7 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../../../@types/navigation"; 
 import ProdutosRecentes from '../../Home/ProdutosRecentes';
 import RecentlyViewed from "../../componentes/RecentlyViewed";
+import BannerCategoriaSub from "./BannerCategoriaSub";
 
 type CategoriaSubRouteProp = RouteProp<RootStackParamList, "CategoriaSub">;
 type CategoriaSubNavProp = NativeStackNavigationProp<RootStackParamList, "CategoriaSub">;
@@ -76,6 +77,8 @@ export default function CategoriaSub() {
         })}
       </ScrollView>
 
+ {/* BANNERS EXTRAÍDOS PARA OUTRO ARQUIVO */}
+        <BannerCategoriaSub />
 
       {/* RECENTLY VIEWED */}
      <View style={styles.espacosubir}>
