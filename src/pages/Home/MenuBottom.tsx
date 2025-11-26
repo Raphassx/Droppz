@@ -90,15 +90,27 @@ export default function MenuBottom() {
         </TouchableOpacity>
 
         {/* EXPLORE */}
-        <TouchableOpacity style={styles.navItem}>
-          <Ionicons
-            name="compass-outline"
-            size={24}
-            color="#888"
-          />
-          <Text style={styles.navText}>Explore</Text>
-        </TouchableOpacity>
+<TouchableOpacity
+  style={styles.navItem}
+  onPress={() => navigation.navigate("Explorar")}
+>
+  <Ionicons
+    name="compass-outline"
+    size={24}
+    color={currentRoute === "Explorar" ? "#d60000" : "#888"}
+  />
 
+  <Text
+    style={[
+      styles.navText,
+      currentRoute === "Explorar" && styles.navTextActive
+    ]}
+  >
+    Explore
+  </Text>
+
+  {currentRoute === "Explorar" && <View style={styles.activeBar} />}
+</TouchableOpacity>
         {/* FAVORITES */}
         <TouchableOpacity style={styles.navItem}>
           <Ionicons

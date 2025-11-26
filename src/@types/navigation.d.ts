@@ -13,6 +13,7 @@ export type RootStackParamList = {
   CategoriaSub: { title: string };
   Termos: undefined;
   Marcas: undefined;
+  Explorar:undefined;
 };
 
 declare global {

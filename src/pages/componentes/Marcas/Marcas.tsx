@@ -119,10 +119,10 @@ export default function Marcas() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
+  container: { flex: 1, backgroundColor: "#fff", },
 
   header: {
-    height: 100,
+    height: 120,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -133,6 +133,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 3,
     paddingTop: 10,
+  
   },
   backButton: {
     position: "absolute",
