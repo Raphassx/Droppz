@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 
 import MenuBottom from "../../Home/MenuBottom";
 import FiltroCategorias from "./FiltroCategorias";
-import BannerCategoriaSub from "./BannerCategoriaSub";   // ⬅️ IMPORTADO
+import BannerCategoriaSub from "./BannerCategoriaSub";
 
 export default function Categorias() {
   const navigation = useNavigation();
