@@ -42,12 +42,7 @@ export default function Marcas() {
 
         <Text style={styles.headerTitle}>Stores</Text>
 
-        <TouchableOpacity
-          onPress={() => setModalVisible(true)}
-          style={styles.filterButton}
-        >
-          <Ionicons name="filter-outline" size={24} color="#111" />
-        </TouchableOpacity>
+       
       </View>
 
       {/* 🔵 CONTEÚDO */}
@@ -91,24 +86,7 @@ export default function Marcas() {
       {/* 🔵 MENU FIXO */}
       <MenuBottom />
 
-      {/* 🔵 MODAL DE FILTRO */}
-      <Modal
-        visible={modalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setModalVisible(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <Text style={{ fontSize: 18, fontWeight: "700", marginBottom: 20 }}>
-              Filter Stores
-            </Text>
-            <TouchableOpacity onPress={() => setModalVisible(false)} style={styles.modalButton}>
-              <Text style={{ color: "#fff", fontWeight: "600" }}>Close</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+     
     </View>
   );
 }
@@ -137,7 +115,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   filterButton: { padding: 8, backgroundColor: "#fff" },
-  headerTitle: { fontSize: 18, fontWeight: "600", textAlign: "center" },
+  headerTitle: { 
+  fontSize: 18, 
+  fontWeight: "700", 
+  textAlign: "center",
+  flex: 1, 
+  textAlignVertical: "center",
+  right:15
+},
 
   title: { fontSize: 22, fontWeight: "700", textAlign: "center", marginTop: 0 },
   subtitle: { fontSize: 14, color: "#666", textAlign: "center", marginBottom: 20 },

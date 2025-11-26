@@ -42,12 +42,7 @@ export default function Categorias() {
 
         <Text style={styles.headerTitle}>Category</Text>
 
-        <TouchableOpacity
-          onPress={() => setModalVisible(true)}
-          style={styles.filterButton}
-        >
-          <Ionicons name="filter-outline" size={24} color="#111" />
-        </TouchableOpacity>
+        
       </View>
 
       {/* 🔵 Conteúdo */}
@@ -125,11 +120,14 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
   },
 
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    textAlign: "center",
-  },
+   headerTitle: { 
+  fontSize: 18, 
+  fontWeight: "700", 
+  textAlign: "center",
+  flex: 1, 
+  textAlignVertical: "center",
+  right:15
+},
 
   container: {
     padding: 12,
