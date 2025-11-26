@@ -89,11 +89,17 @@ export default function Categorias() {
         {/* GRID */}
         <View style={styles.grid}>
           {categories.map((item) => (
-            <TouchableOpacity key={item.id} style={styles.card}>
-              <Image source={item.img} style={styles.cardImage} />
-              <Text style={styles.cardTitle}>{item.title}</Text>
-              <Text style={styles.cardSub}>3485 Active Promotions</Text>
-            </TouchableOpacity>
+           <TouchableOpacity
+  key={item.id}
+  style={styles.card}
+  onPress={() =>
+  navigation.navigate("CategoriaSub", { title: item.title })
+}
+>
+  <Image source={item.img} style={styles.cardImage} />
+  <Text style={styles.cardTitle}>{item.title}</Text>
+  <Text style={styles.cardSub}>3485 Active Promotions</Text>
+</TouchableOpacity>
           ))}
         </View>
 
