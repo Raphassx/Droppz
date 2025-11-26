@@ -12,6 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 
 import MenuBottom from "../../Home/MenuBottom";
 import FiltroCategorias from "./FiltroCategorias";
+import BannerCategoriaSub from "./BannerCategoriaSub";   // ⬅️ IMPORTADO
 
 export default function Categorias() {
   const navigation = useNavigation();
@@ -32,8 +33,6 @@ export default function Categorias() {
 
       {/* 🔵 TOPO FIXO */}
       <View style={styles.header}>
-
-        {/* Botão voltar */}
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={styles.backButton}
@@ -41,10 +40,8 @@ export default function Categorias() {
           <Ionicons name="chevron-back" size={24} color="#111" />
         </TouchableOpacity>
 
-        {/* Título central */}
         <Text style={styles.headerTitle}>Category</Text>
 
-        {/* 🔴 Botão Filtro FIXO no canto direito */}
         <TouchableOpacity
           onPress={() => setModalVisible(true)}
           style={styles.filterButton}
@@ -56,24 +53,8 @@ export default function Categorias() {
       {/* 🔵 Conteúdo */}
       <ScrollView contentContainerStyle={styles.container}>
 
-        {/* Carrossel */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={{ marginBottom: 20 }}
-        >
-          <Image
-            source={require("../../assets/bannerCategorias.png")}
-            style={styles.banner}
-            resizeMode="cover"
-          />
-
-          <Image
-            source={require("../../assets/bannerCategorias2.png")}
-            style={[styles.banner, { marginLeft: 12 }]}
-            resizeMode="cover"
-          />
-        </ScrollView>
+        {/* 🔥 BANNERS EXTRAÍDOS PARA OUTRO ARQUIVO */}
+        <BannerCategoriaSub />
 
         {/* Best Categories */}
         <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 10 }}>
@@ -89,26 +70,24 @@ export default function Categorias() {
         {/* GRID */}
         <View style={styles.grid}>
           {categories.map((item) => (
-           <TouchableOpacity
-  key={item.id}
-  style={styles.card}
-  onPress={() =>
-  navigation.navigate("CategoriaSub", { title: item.title })
-}
->
-  <Image source={item.img} style={styles.cardImage} />
-  <Text style={styles.cardTitle}>{item.title}</Text>
-  <Text style={styles.cardSub}>3485 Active Promotions</Text>
-</TouchableOpacity>
+            <TouchableOpacity
+              key={item.id}
+              style={styles.card}
+              onPress={() =>
+                navigation.navigate("CategoriaSub", { title: item.title })
+              }
+            >
+              <Image source={item.img} style={styles.cardImage} />
+              <Text style={styles.cardTitle}>{item.title}</Text>
+              <Text style={styles.cardSub}>3485 Active Promotions</Text>
+            </TouchableOpacity>
           ))}
         </View>
 
       </ScrollView>
 
-      {/* Menu inferior */}
       <MenuBottom />
 
-      {/* 🔵 MODAL DO FILTRO */}
       <FiltroCategorias
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
@@ -116,6 +95,7 @@ export default function Categorias() {
     </View>
   );
 }
+
 
 const styles = StyleSheet.create({
   header: {
