@@ -9,48 +9,43 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, NavigationProp, useRoute } from '@react-navigation/native';
-
-type RootStackParamList = {
-  Inicio: undefined;
-  Categorias: undefined;
-};
+import { RootStackParamList } from "../../@types/navigation";
 
 export default function MenuBottom() {
+  // 👉 Agora o TS sabe que existe Inicio, Categorias, Marcas, etc
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const route = useRoute();
 
-  const currentRoute = route.name; // <-- Descobre qual tela está ativa
+  const currentRoute = route.name;
 
   return (
     <View style={styles.wrapper}>
       <View style={styles.bottomNav}>
-{/* INICIO */}
-<TouchableOpacity
-  style={styles.navItem}
-  onPress={() => {
-    // Se já estiver na tela Inicio, não faz nada
-    if (currentRoute !== "Inicio") {
-      navigation.navigate("Inicio");
-    }
-  }}
->
-  <Ionicons
-    name="logo-usd"
-    size={32}
-    color={currentRoute === "Inicio" ? "#d60000" : "#888"}
-  />
 
-  <Text
-    style={[
-      styles.navText,
-      currentRoute === "Inicio" && styles.navTextActive
-    ]}
-  >
-    Droppz
-  </Text>
+        {/* INICIO */}
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => {
+            if (currentRoute !== "Inicio") {
+              navigation.navigate("Inicio");
+            }
+          }}
+        >
+          <Ionicons
+            name="logo-usd"
+            size={32}
+            color={currentRoute === "Inicio" ? "#d60000" : "#888"}
+          />
 
-  {currentRoute === "Inicio" && <View style={styles.activeBar} />}
-</TouchableOpacity>
+          <Text style={[
+            styles.navText,
+            currentRoute === "Inicio" && styles.navTextActive
+          ]}>
+            Droppz
+          </Text>
+
+          {currentRoute === "Inicio" && <View style={styles.activeBar} />}
+        </TouchableOpacity>
 
         {/* CATEGORY */}
         <TouchableOpacity
@@ -63,12 +58,10 @@ export default function MenuBottom() {
             color={currentRoute === "Categorias" ? "#d60000" : "#888"}
           />
 
-          <Text
-            style={[
-              styles.navText,
-              currentRoute === "Categorias" && styles.navTextActive
-            ]}
-          >
+          <Text style={[
+            styles.navText,
+            currentRoute === "Categorias" && styles.navTextActive
+          ]}>
             Category
           </Text>
 
@@ -76,13 +69,24 @@ export default function MenuBottom() {
         </TouchableOpacity>
 
         {/* STORES */}
-        <TouchableOpacity style={styles.navItem}>
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => navigation.navigate("Marcas")}
+        >
           <Ionicons
             name="storefront-outline"
             size={24}
-            color="#888"
+            color={currentRoute === "Marcas" ? "#d60000" : "#888"}
           />
-          <Text style={styles.navText}>Stores</Text>
+
+          <Text style={[
+            styles.navText,
+            currentRoute === "Marcas" && styles.navTextActive
+          ]}>
+            Stores
+          </Text>
+
+          {currentRoute === "Marcas" && <View style={styles.activeBar} />}
         </TouchableOpacity>
 
         {/* EXPLORE */}

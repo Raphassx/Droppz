@@ -16,6 +16,7 @@ import Produto from './src/pages/componentes/Produtos/Produto';
 import Categorias from './src/pages/componentes/Categorias/categorias';
 import CategoriaSub from './src/pages/componentes/Categorias/CategoriaSub';
 import Termos from './src/pages/componentes/termos';
+import Marcas from './src/pages/componentes/Marcas/Marcas';
 
 const Stack = createNativeStackNavigator();
 
@@ -39,6 +40,7 @@ export default function App() {
         <Stack.Screen name="Categorias" component={Categorias} />
         <Stack.Screen name="CategoriaSub" component={CategoriaSub} /> 
         <Stack.Screen name="Termos" component={Termos} />
+         <Stack.Screen name="Marcas" component={Marcas} />
       </Stack.Navigator>
     </NavigationContainer>
   );
