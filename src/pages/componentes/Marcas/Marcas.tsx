@@ -6,6 +6,7 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
+  TextInput,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -17,18 +18,14 @@ export default function Marcas() {
 
   const [modalVisible, setModalVisible] = useState(false);
 
-  const categories = [
-    { id: 1, title: "Eletroportáteis", img: require("../../assets/categoria.png") },
-    { id: 2, title: "Camas e Bebês", img: require("../../assets/categoria.png") },
-    { id: 3, title: "Eletrônicos", img: require("../../assets/categoria.png") },
-    { id: 4, title: "Casa Inteligente", img: require("../../assets/categoria.png") },
-    { id: 5, title: "Ferramentas", img: require("../../assets/categoria.png") },
-    { id: 6, title: "Automotivo", img: require("../../assets/categoria.png") },
-  ];
+  const stores = Array(9).fill({
+    name: "Bemol Eletrônicos",
+    promo: "3485 Active Promotions",
+    logo: require("../../assets/bemol-icon.png"), // ajuste se necessário
+  });
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#fff", bottom: 30 }}>
-
+    <View style={{ flex: 1, backgroundColor: "#fff" }}>
       {/* 🔵 TOPO FIXO */}
       <View style={styles.header}>
         <TouchableOpacity
@@ -49,20 +46,54 @@ export default function Marcas() {
       </View>
 
       {/* 🔵 Conteúdo */}
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* TITLES */}
+        <Text style={styles.title}>Offers from the Best Stores</Text>
+        <Text style={styles.subtitle}>Find the deals from all stores</Text>
 
+        {/* SEARCH BAR */}
+        <View style={styles.searchContainer}>
+          <TextInput
+            placeholder="What are you looking for?"
+            placeholderTextColor="#999"
+            style={styles.searchInput}
+          />
+          <Ionicons name="search-outline" size={22} color="#555" />
+        </View>
 
+        {/* GRID DE LOJAS */}
+        <View style={styles.grid}>
+          {stores.map((item, index) => (
+            <TouchableOpacity key={index} style={styles.card}>
+              <Image source={item.logo} style={styles.logo} />
+
+              <Text style={styles.storeName}>{item.name}</Text>
+              <Text style={styles.storePromo}>{item.promo}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* BOTÃO SEE ALL */}
+        <TouchableOpacity style={styles.btnSeeAll}>
+          <Text style={styles.btnSeeAllText}>See all stores</Text>
+          <Ionicons name="chevron-down" size={18} color="#000" />
+        </TouchableOpacity>
+
+      
       </ScrollView>
-
+ 
       <MenuBottom />
     </View>
   );
 }
 
-
 const styles = StyleSheet.create({
   header: {
-    height: 120,
+    height: 100,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -72,7 +103,7 @@ const styles = StyleSheet.create({
     shadowColor: "#000",
     shadowOpacity: 0.1,
     shadowRadius: 3,
-    top: 35,
+    paddingTop: 30,
   },
 
   backButton: {
@@ -99,4 +130,92 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
   },
 
+  title: {
+    fontSize: 22,
+    fontWeight: "700",
+    textAlign: "center",
+    marginTop: 0,
+  },
+
+  subtitle: {
+    fontSize: 14,
+    color: "#666",
+    textAlign: "center",
+    marginBottom: 20,
+  },
+
+  searchContainer: {
+    backgroundColor: "#fff",
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    height: 48,
+    elevation: 1,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    marginBottom: 20,
+  },
+
+  searchInput: {
+    flex: 1,
+    fontSize: 14,
+    paddingVertical: 10,
+  },
+
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
+
+  card: {
+    width: "32%",
+    backgroundColor: "#fff",
+    paddingVertical: 10,
+    paddingHorizontal: 0,
+    borderRadius: 12,
+    elevation: 2,
+    alignItems: "center",
+    marginBottom: 20,
+  },
+
+  logo: {
+    width: 40,
+    height: 40,
+    marginBottom: 8,
+    borderRadius: 50,
+  },
+
+  storeName: {
+    fontSize: 13,
+    fontWeight: "700",
+    textAlign: "center",
+  },
+
+  storePromo: {
+    fontSize: 11,
+    color: "#888",
+    textAlign: "center",
+    marginTop: 4,
+  },
+
+  btnSeeAll: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: "#fff",
+    elevation: 2,
+    marginTop: 10,
+  },
+
+  btnSeeAllText: {
+    fontSize: 14,
+    fontWeight: "600",
+    marginRight: 5,
+  },
 });
