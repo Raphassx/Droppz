@@ -114,11 +114,11 @@ export default function MenuBottom() {
         {/* FAVORITES */}
         <TouchableOpacity style={styles.navItem}>
           <Ionicons
-            name="heart-outline"
+            name="flag-outline"
             size={24}
             color="#888"
           />
-          <Text style={styles.navText}>Favorites</Text>
+          <Text style={styles.navText}>Alerts</Text>
         </TouchableOpacity>
 
       </View>
