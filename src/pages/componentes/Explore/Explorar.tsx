@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff" },
 
   header: {
-    height: 100,
+    height: 120,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
