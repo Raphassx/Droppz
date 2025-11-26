@@ -79,9 +79,16 @@ export default function Marcas() {
         </View>
 
         {/* GRID DE LOJAS */}
+        
         <View style={styles.grid}>
           {visibleStores.map((item, index) => (
-            <TouchableOpacity key={index} style={[styles.card, { width: cardWidth }]}>
+          <TouchableOpacity
+  key={index}
+  style={[styles.card, { width: cardWidth }]}
+ onPress={() =>
+  navigation.navigate("CategoriaSub", { title: item.name })
+}
+>
               <Image source={item.logo} style={styles.logo} />
               <Text style={styles.storeName}>{item.name}</Text>
               <Text style={styles.storePromo}>{item.promo}</Text>
