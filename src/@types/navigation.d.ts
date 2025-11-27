@@ -8,7 +8,12 @@ export type RootStackParamList = {
   Favoritos: undefined;
   Notificacoes: undefined;
   Perfil: undefined;
-  Produto: undefined;
+  Produto: { produto: {
+    title: string;
+    price: number;
+    oldPrice: number;
+    store: string;
+}};
   Categorias: undefined;
   CategoriaSub: { title: string };
   Termos: undefined;

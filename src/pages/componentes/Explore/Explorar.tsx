@@ -18,6 +18,14 @@ const screenWidth = Dimensions.get("window").width;
 export default function Explorar() {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
 
+  // 🔵 PRODUTO PADRÃO PARA ENVIAR AO Produto.tsx
+  const produtoFake = {
+    title: "Refrigerator Frost Free 310L",
+    price: 2999.99,
+    oldPrice: 3499.99,
+    store: "Bemol",
+  };
+
   return (
     <View style={styles.container}>
 
@@ -48,7 +56,7 @@ export default function Explorar() {
               <TouchableOpacity
                 key={index}
                 style={styles.photoCard}
-                onPress={() => navigation.navigate("Produto")}
+                onPress={() => navigation.navigate("Produto", { produto: produtoFake })}
               >
                 <Image
                   source={require("../../assets/explorar2.png")}
