@@ -7,6 +7,7 @@ import { RootStackParamList } from "../../../@types/navigation";
 import ProdutosRecentes from '../../Home/ProdutosRecentes';
 import RecentlyViewed from "../../componentes/RecentlyViewed";
 import BannerCategoriaSub from "./BannerCategoriaSub";
+import MenuBottom from "../../Home/MenuBottom";
 
 type CategoriaSubRouteProp = RouteProp<RootStackParamList, "CategoriaSub">;
 type CategoriaSubNavProp = NativeStackNavigationProp<RootStackParamList, "CategoriaSub">;
@@ -15,6 +16,7 @@ export default function CategoriaSub() {
   const navigation = useNavigation<CategoriaSubNavProp>();
   const route = useRoute<CategoriaSubRouteProp>();
   const { title } = route.params;
+
 
   const submenuItems = [
     "Ar Condicionado",
@@ -106,7 +108,9 @@ export default function CategoriaSub() {
 
       {/* PRODUTOS RECENTES */}
       <ProdutosRecentes />
-      
+  <View style={styles.menuFloating}>
+         <MenuBottom />
+       </View>
     </View>
   );
 }
@@ -200,5 +204,16 @@ const styles = StyleSheet.create({
     padding: 8,
     borderColor: "#eee",
     borderWidth: 1,
+  },
+  menuFloating: {
+    position: "absolute",
+    bottom: 30,
+    left: 3,
+    right: 3,
+    borderRadius: 20,
+    elevation: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
 });
