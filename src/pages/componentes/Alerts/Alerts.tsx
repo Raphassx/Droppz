@@ -54,13 +54,106 @@ export default function Alerts() {
           <Ionicons name="chevron-back" size={24} color="#111" />
         </TouchableOpacity>
 
-        <Text style={styles.headerTitle}>Alerts</Text>
+        <Text style={styles.headerTitle}>My Alerts</Text>
       </View>
 
-      {/* 🔵 CONTEÚDO */}
-      <ScrollView>
-       
-      </ScrollView>
+    {/* 🔵 CONTEÚDO */}
+<ScrollView contentContainerStyle={{ padding: 20,backgroundColor:'#F1F5F8' }}>
+
+  {/* 🔴 Título principal */}
+ 
+  <Text style={{ fontSize: 26, fontWeight: "800", color: "#d60000" }}>
+     <Ionicons
+      name="flag-outline"
+      size={22}
+      color='#d60000'
+    />Craving
+  </Text>
+  <Text style={{ fontSize: 26, fontWeight: "800", marginTop: -5,left:25 }}>
+    alerts
+  </Text>
+
+  {/* 🔵 Alert suggestions */}
+  <Text style={{ fontSize: 18, fontWeight: "700", marginTop: 25, marginBottom: 10 }}>
+    Alert suggestions
+  </Text>
+
+  {/* 🔵 Cards horizontais */}
+  <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+    {[1, 2, 3, 4, 5].map((item) => (
+      <View
+        key={item}
+        style={{
+          backgroundColor: "#fff",
+          borderRadius: 12,
+          elevation: 3,
+          width: 120,
+          padding: 12,
+          marginRight: 18,
+          alignItems: "center",
+        }}
+      >
+        <Image
+          source={require("../../assets/freezer.png")}
+          style={{ width: 60, height: 60 }}
+          resizeMode="contain"
+        />
+        <Text style={{ fontSize: 13, fontWeight: "600", marginTop: 8 }}>
+          Smartphone
+        </Text>
+
+        <TouchableOpacity
+          style={{
+            backgroundColor: "#04A251",
+            marginTop: 0,
+            width: 25,
+            height: 25,
+            borderRadius: 14,
+            alignItems: "center",
+            justifyContent: "center",
+            left:55,
+            top:15,
+            marginBottom:4,
+          }}
+        >
+          <Ionicons name="add" size={20} color="#fff" />
+        </TouchableOpacity>
+      </View>
+    ))}
+  </ScrollView>
+
+  {/* 🔵 My List */}
+  <Text style={{ fontSize: 18, fontWeight: "700", marginTop: 30, marginBottom: 10 }}>
+    ✔ My list
+  </Text>
+
+  {["Shoes", "TV", "Kit"].map((item, index) => (
+    <View
+      key={index}
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        backgroundColor: "#fff",
+        padding: 15,
+        borderRadius: 12,
+        elevation: 2,
+        marginBottom: 12,
+      }}
+    >
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <Ionicons name="flag" size={20} color="#00c853" style={{ marginRight: 10 }} />
+        <Text style={{ fontSize: 16 }}>{item}</Text>
+      </View>
+
+      <TouchableOpacity>
+        <Ionicons name="trash-outline" size={22} color="#444" />
+      </TouchableOpacity>
+    </View>
+  ))}
+
+</ScrollView>
+
 
       {/* 🔵 MENU FLUTUANTE */}
       <View style={styles.menuFloating}>
@@ -128,7 +221,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: "#fff",
-    paddingVertical: 10,
+    paddingVertical: 22,
     borderRadius: 12,
     elevation: 2,
     alignItems: "center",
