@@ -11,12 +11,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, NavigationProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from "../../@types/navigation";
 
-export default function MenuBottom() {
-  // 👉 Agora o TS sabe que existe Inicio, Categorias, Marcas, etc
+type MenuBottomProps = {
+  forceActive?: string;
+};
+
+export default function MenuBottom({ forceActive }: MenuBottomProps) {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const route = useRoute();
 
-  const currentRoute = route.name;
+  const currentRoute = forceActive || route.name;
 
   return (
     <View style={styles.wrapper}>

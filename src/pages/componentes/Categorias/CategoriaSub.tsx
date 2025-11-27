@@ -109,7 +109,7 @@ export default function CategoriaSub() {
       {/* PRODUTOS RECENTES */}
       <ProdutosRecentes />
   <View style={styles.menuFloating}>
-         <MenuBottom />
+        <MenuBottom forceActive="Categorias" />
        </View>
     </View>
   );
