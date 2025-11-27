@@ -6,7 +6,6 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
-  TextInput,
   Dimensions,
   Modal,
 } from "react-native";
@@ -16,36 +15,35 @@ import { useNavigation } from "@react-navigation/native";
 import MenuBottom from "../../Home/MenuBottom";
 
 const screenWidth = Dimensions.get("window").width;
-const cardWidth = (screenWidth - 48) / 3;
 
 export default function Alerts() {
   const navigation = useNavigation();
   const scrollRef = useRef<ScrollView>(null);
 
   const [modalVisible, setModalVisible] = useState(false);
-  const [searchText, setSearchText] = useState("");
-  const [showAll, setShowAll] = useState(false);
+  const [deleteModalVisible, setDeleteModalVisible] = useState(false);
 
-  const stores = Array(30).fill({
-    name: "Bemol Eletrônicos",
-    promo: "3485 Active Promotions",
-    logo: require("../../assets/bemol-icon.png"),
-  });
+  const [selectedAlert, setSelectedAlert] = useState("");
+  const [selectedToDelete, setSelectedToDelete] = useState("");
 
-  // quantidade padrão de itens antes do "ver mais"
-  const visibleStores = showAll ? stores : stores.slice(0, 9);
+  const [myList, setMyList] = useState([
+    "Shoes",
+    "TV",
+    "Eletronics",
+    "Kitchen",
+  ]);
 
-  const toggleShowAll = () => {
-    if (showAll) {
-      // voltar ao topo ao retornar
-      scrollRef.current?.scrollTo({ y: 0, animated: true });
-    }
-    setShowAll(!showAll);
-  };
+  const suggestions = [
+    { name: "Sneakers", img: require("../../assets/freezer.png") },
+    { name: "Smartphone", img: require("../../assets/freezer.png") },
+    { name: "Laptop", img: require("../../assets/freezer.png") },
+    { name: "Watch", img: require("../../assets/freezer.png") },
+    { name: "Air Fryer", img: require("../../assets/freezer.png") },
+  ];
 
   return (
     <View style={styles.container}>
-      {/* 🔵 TOPO FIXO */}
+      {/* 🔵 HEADER */}
       <View style={styles.header}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
@@ -57,103 +55,142 @@ export default function Alerts() {
         <Text style={styles.headerTitle}>My Alerts</Text>
       </View>
 
-    {/* 🔵 CONTEÚDO */}
-<ScrollView contentContainerStyle={{ padding: 20,backgroundColor:'#F1F5F8' }}>
+      {/* 🔵 CONTEÚDO */}
+      <ScrollView contentContainerStyle={{ padding: 20, backgroundColor: "#F1F5F8" }}>
 
-  {/* 🔴 Título principal */}
- 
-  <Text style={{ fontSize: 26, fontWeight: "800", color: "#d60000" }}>
-     <Ionicons
-      name="flag-outline"
-      size={22}
-      color='#d60000'
-    />Craving
-  </Text>
-  <Text style={{ fontSize: 26, fontWeight: "800", marginTop: -5,left:25 }}>
-    alerts
-  </Text>
-
-  {/* 🔵 Alert suggestions */}
-  <Text style={{ fontSize: 18, fontWeight: "700", marginTop: 25, marginBottom: 10 }}>
-    Alert suggestions
-  </Text>
-
-  {/* 🔵 Cards horizontais */}
-  <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-    {[1, 2, 3, 4, 5].map((item) => (
-      <View
-        key={item}
-        style={{
-          backgroundColor: "#fff",
-          borderRadius: 12,
-          elevation: 3,
-          width: 120,
-          padding: 12,
-          marginRight: 18,
-          alignItems: "center",
-        }}
-      >
-        <Image
-          source={require("../../assets/freezer.png")}
-          style={{ width: 60, height: 60 }}
-          resizeMode="contain"
-        />
-        <Text style={{ fontSize: 13, fontWeight: "600", marginTop: 8 }}>
-          Smartphone
+        {/* 🔴 Título principal */}
+        <Text style={{ fontSize: 26, fontWeight: "800", color: "#d60000" }}>
+          <Ionicons name="flag-outline" size={22} color="#d60000" /> Craving
+        </Text>
+        <Text style={{ fontSize: 26, fontWeight: "800", marginTop: -5, left: 25 }}>
+          alerts
         </Text>
 
-        <TouchableOpacity
-          style={{
-            backgroundColor: "#04A251",
-            marginTop: 0,
-            width: 25,
-            height: 25,
-            borderRadius: 14,
-            alignItems: "center",
-            justifyContent: "center",
-            left:55,
-            top:15,
-            marginBottom:4,
-          }}
-        >
-          <Ionicons name="add" size={20} color="#fff" />
-        </TouchableOpacity>
-      </View>
-    ))}
-  </ScrollView>
+        {/* 🔵 Alert Suggestions */}
+        <Text style={{ fontSize: 18, fontWeight: "700", marginTop: 25, marginBottom: 10 }}>
+          Alert suggestions
+        </Text>
 
-  {/* 🔵 My List */}
-  <Text style={{ fontSize: 18, fontWeight: "700", marginTop: 30, marginBottom: 10 }}>
-    ✔ My list
-  </Text>
+        {/* Cards horizontais */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          {suggestions.map((item, index) => (
+            <View
+              key={index}
+              style={styles.suggestionCard}
+            >
+              <Image
+                source={item.img}
+                style={{ width: 60, height: 60 }}
+                resizeMode="contain"
+              />
+              <Text style={{ fontSize: 13, fontWeight: "600", marginTop: 8 }}>
+                {item.name}
+              </Text>
 
-  {["Shoes", "TV", "Kit", "Eletronics","Cleaning","Kitchen"].map((item, index) => (
-    <View
-      key={index}
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        backgroundColor: "#fff",
-        padding: 15,
-        borderRadius: 12,
-        elevation: 2,
-        marginBottom: 12,
-      }}
-    >
-      <View style={{ flexDirection: "row", alignItems: "center" }}>
-        <Ionicons name="flag" size={20} color="#00c853" style={{ marginRight: 10 }} />
-        <Text style={{ fontSize: 16 }}>{item}</Text>
-      </View>
+              <TouchableOpacity
+                onPress={() => {
+                  setSelectedAlert(item.name);
+                  setModalVisible(true);
+                }}
+                style={styles.addButton}
+              >
+                <Ionicons name="add" size={20} color="#fff" />
+              </TouchableOpacity>
+            </View>
+          ))}
+        </ScrollView>
 
-      <TouchableOpacity>
-        <Ionicons name="trash-outline" size={22} color="#444" />
-      </TouchableOpacity>
-    </View>
-  ))}
+        {/* 🔵 My List */}
+        <Text style={{ fontSize: 18, fontWeight: "700", marginTop: 30, marginBottom: 10 }}>
+          ✔ My list
+        </Text>
 
-</ScrollView>
+        {myList.map((item, index) => (
+          <View key={index} style={styles.listItem}>
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <Ionicons name="flag" size={20} color="#00c853" style={{ marginRight: 10 }} />
+              <Text style={{ fontSize: 16 }}>{item}</Text>
+            </View>
 
+            <TouchableOpacity
+              onPress={() => {
+                setSelectedToDelete(item);
+                setDeleteModalVisible(true);
+              }}
+            >
+              <Ionicons name="trash-outline" size={22} color="#444" />
+            </TouchableOpacity>
+          </View>
+        ))}
+      </ScrollView>
+
+      {/* 🔵 MODAL DE ADIÇÃO */}
+      <Modal transparent visible={modalVisible} animationType="slide">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalBox}>
+            <View style={styles.iconCircle}>
+              <Ionicons name="flag" size={20} color="#fff" />
+            </View>
+
+            <Text style={styles.modalText}>
+              Do you want to add this "
+              <Text style={{ fontWeight: "bold" }}>{selectedAlert}</Text>
+              " alert to your list?
+            </Text>
+
+            <TouchableOpacity
+              onPress={() => setModalVisible(false)}
+              style={styles.btnCancel}
+            >
+              <Text style={styles.btnCancelText}>Cancel</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={() => {
+                setMyList((prev) => [...prev, selectedAlert]);
+                setModalVisible(false);
+              }}
+              style={styles.btnSave}
+            >
+              <Text style={styles.btnSaveText}>Save</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+      {/* 🔵 MODAL DE REMOÇÃO */}
+      <Modal transparent visible={deleteModalVisible} animationType="slide">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalBox}>
+            <View style={styles.iconCircle}>
+              <Ionicons name="trash" size={20} color="#fff" />
+            </View>
+
+            <Text style={styles.modalText}>
+              Do you want to remove this "
+              <Text style={{ fontWeight: "bold" }}>{selectedToDelete}</Text>
+              " alert from your list?
+            </Text>
+
+            <TouchableOpacity
+              onPress={() => setDeleteModalVisible(false)}
+              style={styles.btnCancel}
+            >
+              <Text style={styles.btnCancelText}>Cancel</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={() => {
+                setMyList(prev => prev.filter(item => item !== selectedToDelete));
+                setDeleteModalVisible(false);
+              }}
+              style={styles.btnSave}
+            >
+              <Text style={styles.btnSaveText}>Remove</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
 
       {/* 🔵 MENU FLUTUANTE */}
       <View style={styles.menuFloating}>
@@ -164,7 +201,7 @@ export default function Alerts() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff", },
+  container: { flex: 1, backgroundColor: "#fff" },
 
   header: {
     height: 120,
@@ -178,7 +215,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 3,
     paddingTop: 10,
-  
   },
   backButton: {
     position: "absolute",
@@ -189,59 +225,93 @@ const styles = StyleSheet.create({
     borderColor: "#eee",
     borderWidth: 1,
   },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    textAlign: "center",
-  },
+  headerTitle: { fontSize: 18, fontWeight: "600" },
 
-  title: { fontSize: 22, fontWeight: "700", textAlign: "center", marginTop: 0 },
-  subtitle: { fontSize: 14, color: "#666", textAlign: "center", marginBottom: 20 },
-
-  searchContainer: {
+  suggestionCard: {
     backgroundColor: "#fff",
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 12,
     borderRadius: 12,
-    height: 48,
-    elevation: 1,
-    shadowColor: "#000",
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    marginBottom: 20,
-  },
-  searchInput: { flex: 1, fontSize: 14, paddingVertical: 10 },
-
-  grid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-  },
-  card: {
-    backgroundColor: "#fff",
-    paddingVertical: 22,
-    borderRadius: 12,
-    elevation: 2,
+    elevation: 3,
+    width: 120,
+    padding: 12,
+    marginRight: 18,
     alignItems: "center",
-    marginBottom: 20,
   },
-  logo: { width: 40, height: 40, marginBottom: 8, borderRadius: 50 },
-  storeName: { fontSize: 13, fontWeight: "700", textAlign: "center" },
-  storePromo: { fontSize: 11, color: "#888", textAlign: "center", marginTop: 4 },
-
-  btnSeeAll: {
-    flexDirection: "row",
+  addButton: {
+    backgroundColor: "#04A251",
+    width: 25,
+    height: 25,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: 8,
-    borderRadius: 10,
-    backgroundColor: "#fff",
-    elevation: 2,
-    marginTop: 10,
+    left: 55,
+    top: 15,
   },
-  btnSeeAllText: { fontSize: 14, fontWeight: "600", marginRight: 5 },
+
+  listItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: "#fff",
+    padding: 15,
+    borderRadius: 12,
+    elevation: 2,
+    marginBottom: 12,
+  },
+
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.4)",
+    justifyContent: "flex-end",
+  },
+  modalBox: {
+    backgroundColor: "#fff",
+    borderTopLeftRadius: 25,
+    borderTopRightRadius: 25,
+    padding: 25,
+    alignItems: "center",
+  },
+
+  iconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 30,
+    backgroundColor: "#d60000",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 15,
+  },
+
+  modalText: {
+    fontSize: 18,
+    textAlign: "center",
+    marginBottom: 25,
+  },
+
+  btnCancel: {
+    backgroundColor: "#ffd6d6",
+    paddingVertical: 14,
+    width: "100%",
+    borderRadius: 30,
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  btnCancelText: {
+    color: "#c30000",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  btnSave: {
+    backgroundColor: "#d60000",
+    paddingVertical: 14,
+    width: "100%",
+    borderRadius: 30,
+    alignItems: "center",
+  },
+  btnSaveText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "700",
+  },
 
   menuFloating: {
     position: "absolute",
