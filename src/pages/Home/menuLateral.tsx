@@ -43,11 +43,50 @@ export default function MenuLateral({ visible, onClose }: MenuLateralProps) {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <MenuItem icon="person-outline" label="Login or Register" />
-          <MenuItem icon="compass-outline" label="Explore" />
-          <MenuItem icon="grid-outline" label="Category" />
-          <MenuItem icon="storefront-outline" label="Stores" />
-          <MenuItem icon="chatbubble-ellipses-outline" label="Leave your feedback" />
+          <MenuItem
+            icon="person-outline"
+            label="Login or Register"
+            onPress={() => {
+              onClose();
+              navigation.navigate('Perfil' as never);
+            }}
+          />
+
+          <MenuItem
+            icon="compass-outline"
+            label="Explore"
+            onPress={() => {
+              onClose();
+              navigation.navigate('Explorar' as never);
+            }}
+          />
+
+          <MenuItem
+            icon="grid-outline"
+            label="Category"
+            onPress={() => {
+              onClose();
+              navigation.navigate('Categorias' as never);
+            }}
+          />
+
+          <MenuItem
+            icon="storefront-outline"
+            label="Stores"
+            onPress={() => {
+              onClose();
+              navigation.navigate('Marcas' as never);
+            }}
+          />
+
+          <MenuItem
+            icon="chatbubble-ellipses-outline"
+            label="Leave your feedback"
+            onPress={() => {
+              // Você pode adicionar uma ação aqui se desejar
+              onClose();
+            }}
+          />
         </ScrollView>
 
         {/* -------------------- DIVISOR -------------------- */}
@@ -55,7 +94,7 @@ export default function MenuLateral({ visible, onClose }: MenuLateralProps) {
 
         {/* -------------------- FIXO NO FINAL -------------------- */}
         <View style={styles.footer}>
-          <MenuItem icon="star-outline" label="Rate App" color="#666" />
+          <MenuItem icon="star-outline" label="Rate App" color="#666" onPress={() => {}} />
 
           <MenuItem
             icon="lock-closed-outline"
@@ -73,7 +112,7 @@ export default function MenuLateral({ visible, onClose }: MenuLateralProps) {
             color="#666"
             onPress={() => {
               onClose();
-              navigation.navigate("Termos" as never); // vai para termos.tsx
+              navigation.navigate("Termos" as never);
             }}
           />
         </View>
