@@ -127,7 +127,7 @@ export default function Alerts() {
     ✔ My list
   </Text>
 
-  {["Shoes", "TV", "Kit"].map((item, index) => (
+  {["Shoes", "TV", "Kit", "Eletronics","Cleaning","Kitchen"].map((item, index) => (
     <View
       key={index}
       style={{
