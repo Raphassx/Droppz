@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     left: 55,
-    top: 15,
+    top: 12,
   },
 
   listItem: {
