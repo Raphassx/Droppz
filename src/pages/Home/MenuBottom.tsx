@@ -111,15 +111,31 @@ export default function MenuBottom() {
 
   {currentRoute === "Explorar" && <View style={styles.activeBar} />}
 </TouchableOpacity>
-        {/* FAVORITES */}
-        <TouchableOpacity style={styles.navItem}>
-          <Ionicons
-            name="flag-outline"
-            size={24}
-            color="#888"
-          />
-          <Text style={styles.navText}>Alerts</Text>
-        </TouchableOpacity>
+
+
+        {/* ALERTS */}
+       
+        <TouchableOpacity
+  style={styles.navItem}
+  onPress={() => navigation.navigate("Alerts")}
+>
+  <Ionicons
+    name="flag-outline"
+    size={24}
+    color={currentRoute === "Alerts" ? "#d60000" : "#888"}
+  />
+
+  <Text
+    style={[
+      styles.navText,
+      currentRoute === "Alerts" && styles.navTextActive
+    ]}
+  >
+    Alerts
+  </Text>
+
+  {currentRoute === "Alerts" && <View style={styles.activeBar} />}
+</TouchableOpacity>
 
       </View>
     </View>

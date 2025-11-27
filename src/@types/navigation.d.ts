@@ -19,6 +19,7 @@ export type RootStackParamList = {
   Termos: undefined;
   Marcas: undefined;
   Explorar:undefined;
+  Alerts:undefined;
 };
 
 declare global {
