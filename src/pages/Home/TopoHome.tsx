@@ -5,16 +5,17 @@ import {
   Text,
   StyleSheet,
   Image,
-  TextInput,
   TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native'; // 👈 import
+import { useNavigation } from '@react-navigation/native';
+
 import MenuLateral from './menuLateral';
+import Busca from '../componentes/Busca'; // 👈 importado
 
 export default function TopoHome() {
   const [menuVisible, setMenuVisible] = useState(false);
-  const navigation = useNavigation<any>(); // 👈 permite navegar
+  const navigation = useNavigation<any>();
 
   return (
     <>
@@ -22,12 +23,10 @@ export default function TopoHome() {
 
       {/* -------------------- HEADER -------------------- */}
       <View style={styles.header}>
-        {/* Botão de Menu */}
         <TouchableOpacity onPress={() => setMenuVisible(true)} style={styles.menuButton}>
           <Ionicons name="menu" size={26} color="#333" />
         </TouchableOpacity>
 
-        {/* Logo + texto */}
         <View style={styles.headerLeft}>
           <Image
             source={require('../assets/simboloDroppz.png')}
@@ -39,46 +38,36 @@ export default function TopoHome() {
           </View>
         </View>
 
-        {/* ÍCONES à direita */}
+        {/* Ícones */}
         <View style={styles.iconsContainer}>
-          {/* ❤️ Favoritos */}
           <TouchableOpacity
             style={styles.iconCircle}
-            onPress={() => navigation.navigate('Favoritos')} // 👈 navega para Favorito.tsx
+            onPress={() => navigation.navigate('Favoritos')}
           >
             <Ionicons name="heart-outline" size={20} color="#333" />
           </TouchableOpacity>
 
-         {/* 🔔 Notificações */}
-<TouchableOpacity
-  style={[styles.iconCircle, { position: 'relative' }]}
-  onPress={() => navigation.navigate('Notificacoes')} // 👈 abre Notificacoes.tsx
->
-  <Ionicons name="notifications-outline" size={20} color="#333" />
-  <View style={styles.badge}>
-    <Text style={styles.badgeText}>9</Text>
-  </View>
-</TouchableOpacity>
-
-          {/* 👤 Perfil */}
           <TouchableOpacity
-    style={styles.iconCircle}
-    onPress={() => navigation.navigate('Perfil')} // 👈 vai para Perfil.tsx
-  >
-    <Ionicons name="person-outline" size={20} color="#333" />
-  </TouchableOpacity>
+            style={[styles.iconCircle, { position: 'relative' }]}
+            onPress={() => navigation.navigate('Notificacoes')}
+          >
+            <Ionicons name="notifications-outline" size={20} color="#333" />
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>9</Text>
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.iconCircle}
+            onPress={() => navigation.navigate('Perfil')}
+          >
+            <Ionicons name="person-outline" size={20} color="#333" />
+          </TouchableOpacity>
         </View>
       </View>
 
-      {/* -------------------- SEARCH BAR -------------------- */}
-      <View style={styles.searchContainer}>
-        <TextInput
-          style={styles.searchInput}
-          placeholder="What are you looking for?"
-          placeholderTextColor="#999"
-        />
-        <Ionicons name="search" size={20} color="#555" style={styles.searchIcon} />
-      </View>
+      {/* 🔍 Barra de Busca agora vem do novo componente */}
+      <Busca />
     </>
   );
 }
@@ -121,6 +110,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   badge: {
     backgroundColor: 'red',
     width: 16,
@@ -133,17 +123,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   badgeText: { color: '#fff', fontSize: 9, fontWeight: 'bold' },
-
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5',
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    marginHorizontal: 15,
-    marginTop: 12,
-    height: 40,
-  },
-  searchInput: { flex: 1, fontSize: 14, color: '#333' },
-  searchIcon: { marginLeft: 5 },
 });
